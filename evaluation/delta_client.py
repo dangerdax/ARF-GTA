@@ -16,6 +16,21 @@ class DeltaCache:
         self.max_scopes=max_scopes;self.max_bytes=max_bytes
     def hints(self,scope):
         return [[key,digest] for key,(digest,_) in sorted(self.scopes.get(scope,{}).items())]
+    def remember_union(self,scope,records):
+        # Called only after successful union expansion from the current source.
+        # Hashes will be checked against current source refs before future reuse.
+        entries={}
+        for obj in records:
+            if type(obj) is not dict or obj.get("scope")!=scope or type(obj.get("id")) is not str or obj["id"] in entries:
+                raise ValueError("union cache scope/id")
+            raw=encode(obj);entries[obj["id"]]=(hashlib.sha256(raw).hexdigest(),raw)
+        self._remember(scope,entries)
+    def _remember(self,scope,new):
+        merged=dict(self.scopes.get(scope,{}));merged.update(new)
+        if len(merged)>512:merged=dict(new)
+        self.scopes[scope]=merged;self.scopes.move_to_end(scope)
+        while len(self.scopes)>self.max_scopes or sum(len(v[1]) for m in self.scopes.values() for v in m.values())>self.max_bytes:
+            self.scopes.popitem(last=False)
     def expand(self,scope,response,count):
         if type(response) is not dict or set(response)!={"ok","version","format","summary","refs","records","selections"} or response["ok"] is not True or response["version"]!="arf/1" or response["format"]!="delta.v1":
             raise ValueError("delta envelope")
@@ -46,9 +61,5 @@ class DeltaCache:
         expanded=expand_union(dict(ok=True,version="arf/1",format="union.v1",summary=response["summary"],records=found,selections=response["selections"]),count)
         # Cache only after complete structural/digest validation. Records are
         # canonical bytes, independent of mutable consumer response objects.
-        merged=dict(old);merged.update(new)
-        if len(merged)>512:merged=dict(new)
-        self.scopes[scope]=merged;self.scopes.move_to_end(scope)
-        while len(self.scopes)>self.max_scopes or sum(len(v[1]) for m in self.scopes.values() for v in m.values())>self.max_bytes:
-            self.scopes.popitem(last=False)
+        self._remember(scope,new)
         return expanded,hits,len(refs)

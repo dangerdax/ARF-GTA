@@ -26,6 +26,8 @@ class Demand:
 class Broker:
     def __init__(self,worker,cache=False,window_ms=2):
         self.worker=worker;self.cache=DeltaCache() if cache else None
+        self.strategy="reference" if cache else "retransmit"
+        self.learn_union=False
         self.window=window_ms/1000;self.q=queue.Queue(maxsize=128)
         self.stats=[];self.active=True
     def __enter__(self):
@@ -83,12 +85,13 @@ class Broker:
                 else:pending.append(item)
             try:
                 demands=[x.request for x in batch]
-                if self.cache:
+                if self.strategy=="reference" and self.cache is not None:
                     sample=self.worker.call(first.scope,"fanout",demands=demands,format="delta",known=self.cache.hints(first.scope))
                     results,hits,refs=self.cache.expand(first.scope,sample.result,len(batch))
                 else:
                     sample=self.worker.call(first.scope,"fanout",demands=demands,format="union")
                     results=expand_union(sample.result,len(batch));hits=0;refs=len(sample.result["records"])
+                    if self.learn_union and self.cache is not None:self.cache.remember_union(first.scope,sample.result["records"])
                 self.stats.append(dict(consumers=len(batch),sent=sample.sent,received=sample.received,hits=hits,refs=refs))
                 for item,result in zip(batch,results):item.result=result
             except Exception:

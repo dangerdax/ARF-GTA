@@ -13,7 +13,7 @@ import time
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--backend", choices=("source","arf","lean","projection","projected_source","projected_fused","shared_arf","shared_projected","shared_raw"), required=True)
+    p.add_argument("--backend", choices=("source","arf","lean","projection","projected_source","projected_fused","shared_arf","shared_projected","shared_raw","direct_bypass"), required=True)
     p.add_argument("--db", required=True)
     p.add_argument("--timings", required=True)
     a=p.parse_args()
@@ -36,7 +36,10 @@ def main():
             engine=DataPlane(store, token, prefix)
     else:
         from .direct_source import DirectSource, handle_direct
-        if a.backend.startswith("shared_"):
+        if a.backend=="direct_bypass":
+            from .negotiation import AuthorizedDirectSource
+            engine=AuthorizedDirectSource(a.db,token,prefix,json.loads(os.environ["EVAL_FANOUT_TOKENS"]))
+        elif a.backend.startswith("shared_"):
             from .shared_snapshot import SharedSnapshot
             engine=SharedSnapshot(a.db,token,prefix,json.loads(os.environ["EVAL_FANOUT_TOKENS"]),a.backend)
         elif a.backend in ("projected_source","projected_fused"):
@@ -45,7 +48,12 @@ def main():
         else:
             engine=DirectSource(a.db,token,prefix)
         store=engine
-        Server=socketserver.TCPServer
+        if a.backend=="direct_bypass":
+            class DirectServer(socketserver.TCPServer):
+                request_queue_size=64
+            Server=DirectServer
+        else:
+            Server=socketserver.TCPServer
         base=socketserver.BaseRequestHandler
         def handler(instance):
             handle_direct(instance.server, instance.request)

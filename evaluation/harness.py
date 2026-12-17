@@ -14,7 +14,7 @@ class Worker:
         self.backend, self.db, self.log, self.prefix=backend, Path(db), Path(timing_log),prefix
         self.token=token or secrets.token_hex(24)
         self.proc=None
-        self.consumer_tokens={secrets.token_hex(24):prefix for _ in range(32)} if backend.startswith("shared_") else {}
+        self.consumer_tokens={secrets.token_hex(24):prefix for _ in range(32)} if backend.startswith("shared_") or backend=="direct_bypass" else {}
         if self.consumer_tokens:
             self.restricted_token=secrets.token_hex(24)
             self.consumer_tokens[self.restricted_token]="cell-restricted-"
