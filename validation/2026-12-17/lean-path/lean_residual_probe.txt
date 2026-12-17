@@ -1,0 +1,58 @@
+=== telemetry: 64 lean in-process query calls; cProfile overhead included
+         233717 function calls in 0.146 seconds
+
+   Ordered by: cumulative time
+   List reduced from 50 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       64    0.022    0.000    0.146    0.002 lean_candidate.py:27(process)
+     4224    0.002    0.000    0.038    0.000 core.py:14(encode)
+     4224    0.004    0.000    0.035    0.000 __init__.py:183(dumps)
+     4096    0.007    0.000    0.033    0.000 core.py:23(validate)
+     4096    0.004    0.000    0.031    0.000 __init__.py:299(loads)
+     4224    0.004    0.000    0.030    0.000 encoder.py:183(encode)
+     4224    0.025    0.000    0.025    0.000 encoder.py:205(iterencode)
+     8256    0.004    0.000    0.025    0.000 {built-in method builtins.any}
+     4096    0.004    0.000    0.020    0.000 decoder.py:333(decode)
+    16384    0.007    0.000    0.018    0.000 core.py:28(<genexpr>)
+     4096    0.013    0.000    0.013    0.000 decoder.py:344(raw_decode)
+     4160    0.002    0.000    0.010    0.000 core.py:17(digest)
+    12352    0.009    0.000    0.009    0.000 {method 'isprintable' of 'str' objects}
+       64    0.000    0.000    0.008    0.000 service.py:47(compressed)
+     4160    0.007    0.000    0.007    0.000 {built-in method _hashlib.openssl_sha256}
+       64    0.000    0.000    0.006    0.000 gzip.py:619(compress)
+       64    0.006    0.000    0.006    0.000 {built-in method zlib.compress}
+     4096    0.003    0.000    0.005    0.000 __init__.py:244(detect_encoding)
+    33321    0.003    0.000    0.003    0.000 {built-in method builtins.isinstance}
+    16384    0.002    0.000    0.002    0.000 core.py:30(<genexpr>)
+
+
+=== small_records: 64 lean in-process query calls; cProfile overhead included
+         233717 function calls in 0.092 seconds
+
+   Ordered by: cumulative time
+   List reduced from 50 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       64    0.014    0.000    0.092    0.001 lean_candidate.py:27(process)
+     4096    0.006    0.000    0.024    0.000 core.py:23(validate)
+     4224    0.003    0.000    0.022    0.000 core.py:14(encode)
+     4096    0.004    0.000    0.022    0.000 __init__.py:299(loads)
+     4224    0.004    0.000    0.018    0.000 __init__.py:183(dumps)
+     8256    0.004    0.000    0.017    0.000 {built-in method builtins.any}
+     4224    0.003    0.000    0.014    0.000 encoder.py:183(encode)
+     4096    0.004    0.000    0.012    0.000 decoder.py:333(decode)
+    16384    0.007    0.000    0.010    0.000 core.py:28(<genexpr>)
+     4224    0.009    0.000    0.009    0.000 encoder.py:205(iterencode)
+     4096    0.003    0.000    0.005    0.000 __init__.py:244(detect_encoding)
+     4096    0.005    0.000    0.005    0.000 decoder.py:344(raw_decode)
+     4160    0.002    0.000    0.005    0.000 core.py:17(digest)
+    33321    0.003    0.000    0.003    0.000 {built-in method builtins.isinstance}
+    16384    0.002    0.000    0.002    0.000 core.py:30(<genexpr>)
+       64    0.000    0.000    0.002    0.000 service.py:47(compressed)
+     8192    0.002    0.000    0.002    0.000 {method 'match' of 're.Pattern' objects}
+    16849    0.002    0.000    0.002    0.000 {built-in method builtins.len}
+    12352    0.002    0.000    0.002    0.000 {method 'isprintable' of 'str' objects}
+    12288    0.001    0.000    0.001    0.000 {method 'startswith' of 'bytes' objects}
+
+

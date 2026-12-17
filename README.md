@@ -1,5 +1,7 @@
 # ARF-GTA | Allen Relay Fabric
 
+> **Research branch: lean-path experiment only.** Product v0.3.0 remains unchanged; no release or economic superiority claim. See [overhead diagnosis](docs/ARF_OVERHEAD_DIAGNOSIS_2026-12-17.md).
+
 **Principal researcher: Greg Thomas Allen (GTA)**  
 **Current imported prototype: v0.3.0 | Preserved baseline: v0.2.0**
 

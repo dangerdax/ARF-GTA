@@ -1,0 +1,1 @@
+Synthetic one-scope offline replay only. Absent consent flag refused with nonzero exit and no report. Explicit flag plus --include-lean produced aggregate-only output, no fixture scope IDs or raw samples. No real data supplied.

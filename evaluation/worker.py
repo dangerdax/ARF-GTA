@@ -2,7 +2,7 @@
 
 Instrument only evaluation wrappers; leave production services unmodified.
 The direct process never imports relayfabric. The ARF process uses its original
-Handler and DataPlane. Server CPU covers request-handler work, excluding startup,
+Handler and DataPlane; lean is explicitly test-only and uses the same Handler. Server CPU covers request-handler work, excluding startup,
 accept-loop CPU and instrumentation/logging, not a complete machine power metric.
 """
 import argparse
@@ -13,20 +13,24 @@ import time
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--backend", choices=("source","arf"), required=True)
+    p.add_argument("--backend", choices=("source","arf","lean"), required=True)
     p.add_argument("--db", required=True)
     p.add_argument("--timings", required=True)
     a=p.parse_args()
     token=os.environ["EVAL_TOKEN"]
     prefix=os.environ.get("EVAL_SCOPE_PREFIX","cell-")
-    if a.backend=="arf":
+    if a.backend in ("arf","lean"):
         from relayfabric.service import Handler, Server, DataPlane
         from relayfabric.core import Store
         store=Store(a.db)
         base=Handler
         def handler(instance):
             base.handle(instance)
-        engine=DataPlane(store, token, prefix)
+        if a.backend=="lean":
+            from evaluation.lean_candidate import LeanDataPlane
+            engine=LeanDataPlane(store,token,prefix)
+        else:
+            engine=DataPlane(store, token, prefix)
     else:
         from .direct_source import DirectSource, handle_direct
         engine=DirectSource(a.db,token,prefix)
@@ -45,7 +49,7 @@ def main():
                     finally:
                         log.write(str(time.process_time_ns()-t)+"\n")
             with Server(("127.0.0.1",0),Timed) as server:
-                if a.backend=="arf": server.plane=engine
+                if a.backend in ("arf","lean"): server.plane=engine
                 else: server.source=engine
                 print(json.dumps({"port":server.server_address[1],"pid":os.getpid(),"backend":a.backend}),flush=True)
                 server.serve_forever()

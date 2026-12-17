@@ -35,13 +35,14 @@ def main():
     p.add_argument("--fixture",required=True)
     p.add_argument("--output",required=True)
     p.add_argument("--repeats",type=int,default=3)
+    p.add_argument("--include-lean",action="store_true",help="include the isolated lean candidate")
     p.add_argument("--confirm-consented-and-sanitized",action="store_true")
     a=p.parse_args()
     if not a.confirm_consented_and_sanitized:
         p.error("explicit operator consent and sanitization confirmation required")
     if not 1<=a.repeats<=100: p.error("repeat bounds")
     groups=load_groups(a.fixture)
-    result=run_case(sum(len(g[1]) for g in groups),"consented_offline_fixture",a.repeats,2026,groups)
+    result=run_case(sum(len(g[1]) for g in groups),"consented_offline_fixture",a.repeats,2026,groups,include_lean=a.include_lean)
     # Keep aggregate measurements only; no fixture identifiers or individual samples.
     del result["samples"]
     report={"status":"offline replay, not a live shadow installation",

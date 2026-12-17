@@ -1,0 +1,11 @@
+seed,workload,logical_sources,scopes,queries_per_arm,oracle_passed,tuned_query_bytes,original_query_bytes,lean_query_bytes,original_cpu_ms_query,lean_cpu_ms_query,tuned_cpu_ms_query,lean_cpu_reduction_pct,lean_to_tuned_cpu_ratio,tuned_p95_ms,original_p95_ms,lean_p95_ms,lean_vs_tuned_query,lean_vs_tuned_replacement,lean_vs_tuned_mirror
+2026,telemetry,4096,64,192,768,373506,373506,373506,11.705236,2.201485,1.044858,81.1923,2.10697,1.574516,17.859124,4.162931,baseline_dominates,baseline_dominates,baseline_dominates
+2026,compressible,4096,64,192,768,86487,86487,86487,6.693207,2.002964,1.020182,70.0747,1.96334,1.554054,10.631369,2.914037,baseline_dominates,baseline_dominates,baseline_dominates
+2026,high_alert,4096,64,192,768,4262646,4262646,4262646,12.434645,3.628783,2.640241,70.8172,1.374413,3.860785,16.520334,5.428109,baseline_dominates,baseline_dominates,baseline_dominates
+2026,full_retrieval,4096,64,192,768,15080352,15080352,15080352,12.425467,8.60776,7.612905,30.7249,1.13068,9.25969,16.780828,11.154307,baseline_dominates,baseline_dominates,baseline_dominates
+2026,small_records,4096,64,192,768,88104,88104,88104,1.571974,0.988251,0.528054,37.1331,1.871497,0.767177,2.311627,1.399,baseline_dominates,baseline_dominates,baseline_dominates
+2027,telemetry,4096,64,192,768,377367,377367,377367,12.134846,2.053383,1.177529,83.0786,1.743807,1.645458,16.193341,3.139642,baseline_dominates,baseline_dominates,baseline_dominates
+2027,compressible,4096,64,192,768,86883,86883,86883,6.987616,2.090488,1.072381,70.083,1.94939,1.700915,10.003302,3.205285,baseline_dominates,baseline_dominates,baseline_dominates
+2027,high_alert,4096,64,192,768,4332303,4332303,4332303,14.221455,3.84203,2.865312,72.9843,1.340877,4.72575,19.576691,6.159985,baseline_dominates,baseline_dominates,baseline_dominates
+2027,full_retrieval,4096,64,192,768,15079383,15079383,15079383,13.245507,8.569256,8.389943,35.3044,1.021372,10.733922,17.638528,11.547089,baseline_dominates,baseline_dominates,baseline_dominates
+2027,small_records,4096,64,192,768,88410,88410,88410,1.572845,1.021926,0.523372,35.0269,1.952581,0.755249,2.071876,1.415626,baseline_dominates,baseline_dominates,baseline_dominates
