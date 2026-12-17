@@ -1,6 +1,6 @@
 # ARF-GTA | Allen Relay Fabric
 
-> **Research branch: shared verified snapshot experiment.** Product v0.3.0 remains unchanged; no release or superiority claim. See [research protocol](docs/SHARED_SNAPSHOT_RESEARCH_PROTOCOL_2026-12-17.md), [measured results](validation/2026-12-17/shared-snapshot/README.md), [projection results](validation/2026-12-17/projection/README.md) and [deferred routing specification](docs/ROUTING_STABILITY_RESEARCH_SPEC_2026-12-17.md).
+> **Research branch: verified cache freshness and concurrent consumer delivery.** Product v0.3.0 remains unchanged. See [freshness protocol](docs/FRESHNESS_LIVE_BROKER_PROTOCOL_2026-12-17.md), [measured results](validation/2026-12-17/fresh-broker/README.md), [shared-snapshot results](validation/2026-12-17/shared-snapshot/README.md), and [deferred routing specification](docs/ROUTING_STABILITY_RESEARCH_SPEC_2026-12-17.md).
 
 **Principal researcher: Greg Thomas Allen (GTA)**  
 **Current imported prototype: v0.3.0 | Preserved baseline: v0.2.0**
@@ -15,7 +15,7 @@ ARF-GTA is an independent research program, not QuasarOS, a production security 
 | --- | --- |
 | [relayfabric/](relayfabric/) | Original v0.3.0 Python implementation |
 | [adapters/](adapters/) | Node.js interoperability clients |
-| [tests/](tests/) | Original and independent research tests; 49 passed |
+| [tests/](tests/) | Original and independent research tests; 54 passed |
 | [evaluation/](evaluation/) | Independent contract oracle, tuned direct SQL source and controlled proof harness |
 | [results/](results/) | Original captured and historical synthetic results |
 | [docs/SPEC.md](docs/SPEC.md) | v0.3 technical specification |

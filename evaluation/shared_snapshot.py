@@ -49,10 +49,19 @@ class SharedSnapshot:
                 import gzip
                 return json.loads(gzip.decompress(result))
             return result
-        if q.get("op")!="fanout" or set(q) not in ({"version","token","scope","op","demands"},{"version","token","scope","op","demands","format"}):
+        if q.get("op")!="fanout" or set(q) not in ({"version","token","scope","op","demands"},{"version","token","scope","op","demands","format"},{"version","token","scope","op","demands","format","known"}):
             raise ValueError("fanout contract")
         format=q.get("format","expanded")
-        if format not in ("expanded","union"): raise ValueError("unknown fanout format")
+        if format not in ("expanded","union","delta"): raise ValueError("unknown fanout format")
+        if ("known" in q) != (format=="delta"): raise ValueError("invalid cache hint")
+        known={}
+        if format=="delta":
+            hints=q["known"]
+            if type(hints) is not list or len(hints)>512: raise ValueError("hint bound")
+            for pair in hints:
+                if type(pair) is not list or len(pair)!=2 or type(pair[0]) is not str or type(pair[1]) is not str or len(pair[1])!=64 or any(c not in "0123456789abcdef" for c in pair[1]) or pair[0] in known:
+                    raise ValueError("invalid cache hint")
+                known[pair[0]]=pair[1]
         demands=q["demands"]
         if type(demands) is not list or not 1<=len(demands)<=MAX_CONSUMERS: raise ValueError("batch limit")
         # Authorize every demand before taking any evidence snapshot. Tokens and
@@ -108,11 +117,20 @@ class SharedSnapshot:
             # Union retrieval and JSON decoding happen exactly once per record in
             # this snapshot. No result reused across authorization boundaries:
             # each consumer receives only its own chosen records.
+            digests={r.id:r.digest for r in rows if r.id in union}
+            missing={key for key in union if known.get(key)!=digests[key]} if format=="delta" else union
             if self.ledger:
-                materialized=self.ledger.retrieve(scope,sorted(union))
+                materialized=self.ledger.retrieve(scope,sorted(missing))
                 decoded={r["id"]:r for r in materialized}
             else:
-                decoded={key:json.loads(raw_by_id[key]) for key in union}
+                decoded={key:json.loads(raw_by_id[key]) for key in missing}
+            if format=="delta":
+                # Hints are untrusted, not evidence. Entire raw scope is still
+                # authenticated/hashed in the current pinned source transaction.
+                return dict(ok=True,version="arf/1",format="delta.v1",summary=summary,
+                            refs=[[key,digests[key]] for key in sorted(union)],
+                            records=[decoded[key] for key in sorted(missing)],
+                            selections=[dict(route=route,ids=keys) for route,keys in plans])
             if format=="union":
                 # Lossless broker representation. The same feature is available
                 # to both conventional comparators. No credentials in response.

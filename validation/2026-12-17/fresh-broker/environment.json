@@ -1,0 +1,20 @@
+[
+  {
+    "seed": 2026,
+    "window_ms": 2,
+    "environment": {
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "boundary": "Two actual framed loopback TCP legs; consumer concurrent waves, exclusive committed append barriers between waves; no WAN or real arrival trace, no concurrent writers in measured run. Source verifies every raw scope per cohort including cache hits. Total caller/broker process CPU + source handler CPU; oracle excluded; kernel/startup excluded."
+  },
+  {
+    "seed": 2027,
+    "window_ms": 2,
+    "environment": {
+      "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+    },
+    "boundary": "Two actual framed loopback TCP legs; consumer concurrent waves, exclusive committed append barriers between waves; no WAN or real arrival trace, no concurrent writers in measured run. Source verifies every raw scope per cohort including cache hits. Total caller/broker process CPU + source handler CPU; oracle excluded; kernel/startup excluded."
+  }
+]
