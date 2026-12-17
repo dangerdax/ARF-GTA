@@ -1,0 +1,699 @@
+{
+  "experiment": "ARF v0.3 immutable code vs independent SQL direct baselines",
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "hostname_omitted": true
+  },
+  "seed": 2027,
+  "boundary": {
+    "network": "successful request and response application TCP frame bytes including 4-byte prefixes; no TCP/IP headers, retransmits or failure bytes",
+    "cpu": "client serialization/transport/decompression/parse process CPU plus server request handler process CPU; excludes processes startup, accept-loop CPU, instrumentation, oracle (measured separately), and OS/kernel overhead",
+    "latency": "client elapsed time per request through decoded response; serial loopback, nearest-rank percentiles",
+    "fidelity": "same exact summary and provenance; raw records required by identical contract. Full vs selected representations; oracle computed from immutable fixtures",
+    "ingestion": "source ingestion once vs candidate ingestion once; additionally candidate mirror charged on top of original source ingestion. No ongoing real shadow baseline query cost charged in that mirror comparison; a full concurrent shadow run costs both query paths too.",
+    "limits": "synthetic fixtures, isolated loopback, SQLite FULL/WAL; no production data, concurrency, energy, model calls, or monetary claims"
+  },
+  "rows": [
+    {
+      "workload": "telemetry",
+      "nodes": 4096,
+      "scopes": 64,
+      "query_repeats": 3,
+      "oracle_build_cpu_ns": 1039184431,
+      "oracle_passed_measured_queries": 576,
+      "arms": {
+        "source_ingest": {
+          "count": 64,
+          "sent_bytes": 8895466,
+          "received_bytes": 6080,
+          "wire_bytes": 8901546,
+          "client_cpu_ns": 39885872,
+          "server_cpu_ns": 174204553,
+          "total_cpu_ns": 214090425,
+          "oracle_verify_cpu_ns": 0,
+          "p50_wall_ns": 2475354,
+          "p95_wall_ns": 11745620,
+          "p99_wall_ns": 13364201,
+          "wall_ns_total": 217549475,
+          "full_responses": 0,
+          "selected_responses": 0
+        },
+        "arf_ingest": {
+          "count": 64,
+          "sent_bytes": 8895466,
+          "received_bytes": 6080,
+          "wire_bytes": 8901546,
+          "client_cpu_ns": 47064347,
+          "server_cpu_ns": 311754880,
+          "total_cpu_ns": 358819227,
+          "oracle_verify_cpu_ns": 0,
+          "p50_wall_ns": 4595933,
+          "p95_wall_ns": 16223886,
+          "p99_wall_ns": 19621426,
+          "wall_ns_total": 360642052,
+          "full_responses": 0,
+          "selected_responses": 0
+        },
+        "source_full": {
+          "count": 192,
+          "sent_bytes": 30243,
+          "received_bytes": 14745495,
+          "wire_bytes": 14775738,
+          "client_cpu_ns": 239676210,
+          "server_cpu_ns": 1277126571,
+          "total_cpu_ns": 1516802781,
+          "oracle_verify_cpu_ns": 106552142,
+          "p50_wall_ns": 7432803,
+          "p95_wall_ns": 11593150,
+          "p99_wall_ns": 15302161,
+          "wall_ns_total": 1527564494,
+          "full_responses": 192,
+          "selected_responses": 0
+        },
+        "source_tuned": {
+          "count": 192,
+          "sent_bytes": 29859,
+          "received_bytes": 347508,
+          "wire_bytes": 377367,
+          "client_cpu_ns": 45369718,
+          "server_cpu_ns": 159170928,
+          "total_cpu_ns": 204540646,
+          "oracle_verify_cpu_ns": 6802092,
+          "p50_wall_ns": 1024115,
+          "p95_wall_ns": 2142903,
+          "p99_wall_ns": 3425758,
+          "wall_ns_total": 221142951,
+          "full_responses": 0,
+          "selected_responses": 192
+        },
+        "arf_auto": {
+          "count": 192,
+          "sent_bytes": 29859,
+          "received_bytes": 347508,
+          "wire_bytes": 377367,
+          "client_cpu_ns": 53384232,
+          "server_cpu_ns": 2283246493,
+          "total_cpu_ns": 2336630725,
+          "oracle_verify_cpu_ns": 8536196,
+          "p50_wall_ns": 11097633,
+          "p95_wall_ns": 17970050,
+          "p99_wall_ns": 31531039,
+          "wall_ns_total": 2351698790,
+          "full_responses": 0,
+          "selected_responses": 192
+        },
+        "warmup": {
+          "count": 3,
+          "sent_bytes": 494,
+          "received_bytes": 79789,
+          "wire_bytes": 80283,
+          "client_cpu_ns": 2799768,
+          "server_cpu_ns": 17849937,
+          "total_cpu_ns": 20649705,
+          "oracle_verify_cpu_ns": 566771,
+          "p50_wall_ns": 9350927,
+          "p95_wall_ns": 10399970,
+          "p99_wall_ns": 10399970,
+          "wall_ns_total": 20788593,
+          "full_responses": 1,
+          "selected_responses": 2
+        }
+      },
+      "comparison": {
+        "arf_vs_full_query": {
+          "wire_bytes_saved": 14398371,
+          "cpu_ns_saved": -819827944,
+          "wire_savings_pct": 97.44604,
+          "cpu_savings_pct": -54.04974,
+          "pareto": "tradeoff_or_equal"
+        },
+        "arf_vs_tuned_query": {
+          "wire_bytes_saved": 0,
+          "cpu_ns_saved": -2132090079,
+          "wire_savings_pct": 0.0,
+          "cpu_savings_pct": -1042.37965,
+          "pareto": "baseline_dominates"
+        },
+        "arf_vs_tuned_replacement_ingest_query": {
+          "wire_bytes_saved": 0,
+          "cpu_ns_saved": -2276818881,
+          "wire_savings_pct": 0.0,
+          "cpu_savings_pct": -543.87241,
+          "pareto": "baseline_dominates"
+        },
+        "arf_vs_tuned_with_incremental_mirror": {
+          "wire_bytes_saved": -8901546,
+          "cpu_ns_saved": -2490909306,
+          "wire_savings_pct": -95.93307,
+          "cpu_savings_pct": -595.013,
+          "pareto": "baseline_dominates"
+        }
+      }
+    },
+    {
+      "workload": "compressible",
+      "nodes": 4096,
+      "scopes": 64,
+      "query_repeats": 3,
+      "oracle_build_cpu_ns": 1012527885,
+      "oracle_passed_measured_queries": 576,
+      "arms": {
+        "source_ingest": {
+          "count": 64,
+          "sent_bytes": 8895466,
+          "received_bytes": 6080,
+          "wire_bytes": 8901546,
+          "client_cpu_ns": 43432704,
+          "server_cpu_ns": 178513284,
+          "total_cpu_ns": 221945988,
+          "oracle_verify_cpu_ns": 0,
+          "p50_wall_ns": 2516456,
+          "p95_wall_ns": 10235522,
+          "p99_wall_ns": 15725750,
+          "wall_ns_total": 224179350,
+          "full_responses": 0,
+          "selected_responses": 0
+        },
+        "arf_ingest": {
+          "count": 64,
+          "sent_bytes": 8895466,
+          "received_bytes": 6080,
+          "wire_bytes": 8901546,
+          "client_cpu_ns": 41142521,
+          "server_cpu_ns": 296278202,
+          "total_cpu_ns": 337420723,
+          "oracle_verify_cpu_ns": 0,
+          "p50_wall_ns": 4552969,
+          "p95_wall_ns": 16061301,
+          "p99_wall_ns": 17419731,
+          "wall_ns_total": 341490279,
+          "full_responses": 0,
+          "selected_responses": 0
+        },
+        "source_full": {
+          "count": 192,
+          "sent_bytes": 30243,
+          "received_bytes": 245964,
+          "wire_bytes": 276207,
+          "client_cpu_ns": 127264765,
+          "server_cpu_ns": 348324280,
+          "total_cpu_ns": 475589045,
+          "oracle_verify_cpu_ns": 93350715,
+          "p50_wall_ns": 2299039,
+          "p95_wall_ns": 3782987,
+          "p99_wall_ns": 5539281,
+          "wall_ns_total": 483557560,
+          "full_responses": 192,
+          "selected_responses": 0
+        },
+        "source_tuned": {
+          "count": 192,
+          "sent_bytes": 29859,
+          "received_bytes": 57024,
+          "wire_bytes": 86883,
+          "client_cpu_ns": 34959364,
+          "server_cpu_ns": 151770350,
+          "total_cpu_ns": 186729714,
+          "oracle_verify_cpu_ns": 6010898,
+          "p50_wall_ns": 934770,
+          "p95_wall_ns": 1546208,
+          "p99_wall_ns": 3199832,
+          "wall_ns_total": 197219717,
+          "full_responses": 0,
+          "selected_responses": 192
+        },
+        "arf_auto": {
+          "count": 192,
+          "sent_bytes": 29859,
+          "received_bytes": 57024,
+          "wire_bytes": 86883,
+          "client_cpu_ns": 36435706,
+          "server_cpu_ns": 1171549815,
+          "total_cpu_ns": 1207985521,
+          "oracle_verify_cpu_ns": 7096736,
+          "p50_wall_ns": 5935314,
+          "p95_wall_ns": 8823551,
+          "p99_wall_ns": 16252569,
+          "wall_ns_total": 1219920648,
+          "full_responses": 0,
+          "selected_responses": 192
+        },
+        "warmup": {
+          "count": 3,
+          "sent_bytes": 494,
+          "received_bytes": 1865,
+          "wire_bytes": 2359,
+          "client_cpu_ns": 1300681,
+          "server_cpu_ns": 12762883,
+          "total_cpu_ns": 14063564,
+          "oracle_verify_cpu_ns": 478191,
+          "p50_wall_ns": 3533962,
+          "p95_wall_ns": 9335074,
+          "p99_wall_ns": 9335074,
+          "wall_ns_total": 14387687,
+          "full_responses": 1,
+          "selected_responses": 2
+        }
+      },
+      "comparison": {
+        "arf_vs_full_query": {
+          "wire_bytes_saved": 189324,
+          "cpu_ns_saved": -732396476,
+          "wire_savings_pct": 68.54424,
+          "cpu_savings_pct": -153.99776,
+          "pareto": "tradeoff_or_equal"
+        },
+        "arf_vs_tuned_query": {
+          "wire_bytes_saved": 0,
+          "cpu_ns_saved": -1021255807,
+          "wire_savings_pct": 0.0,
+          "cpu_savings_pct": -546.9166,
+          "pareto": "baseline_dominates"
+        },
+        "arf_vs_tuned_replacement_ingest_query": {
+          "wire_bytes_saved": 0,
+          "cpu_ns_saved": -1136730542,
+          "wire_savings_pct": 0.0,
+          "cpu_savings_pct": -278.14977,
+          "pareto": "baseline_dominates"
+        },
+        "arf_vs_tuned_with_incremental_mirror": {
+          "wire_bytes_saved": -8901546,
+          "cpu_ns_saved": -1358676530,
+          "wire_savings_pct": -99.03339,
+          "cpu_savings_pct": -332.45836,
+          "pareto": "baseline_dominates"
+        }
+      }
+    },
+    {
+      "workload": "high_alert",
+      "nodes": 4096,
+      "scopes": 64,
+      "query_repeats": 3,
+      "oracle_build_cpu_ns": 973750962,
+      "oracle_passed_measured_queries": 576,
+      "arms": {
+        "source_ingest": {
+          "count": 64,
+          "sent_bytes": 8895485,
+          "received_bytes": 6080,
+          "wire_bytes": 8901565,
+          "client_cpu_ns": 33263923,
+          "server_cpu_ns": 123514722,
+          "total_cpu_ns": 156778645,
+          "oracle_verify_cpu_ns": 0,
+          "p50_wall_ns": 2209383,
+          "p95_wall_ns": 4174718,
+          "p99_wall_ns": 6483662,
+          "wall_ns_total": 158806164,
+          "full_responses": 0,
+          "selected_responses": 0
+        },
+        "arf_ingest": {
+          "count": 64,
+          "sent_bytes": 8895485,
+          "received_bytes": 6080,
+          "wire_bytes": 8901565,
+          "client_cpu_ns": 34685332,
+          "server_cpu_ns": 257435321,
+          "total_cpu_ns": 292120653,
+          "oracle_verify_cpu_ns": 0,
+          "p50_wall_ns": 4460860,
+          "p95_wall_ns": 7610902,
+          "p99_wall_ns": 13304316,
+          "wall_ns_total": 295329578,
+          "full_responses": 0,
+          "selected_responses": 0
+        },
+        "source_full": {
+          "count": 192,
+          "sent_bytes": 57825,
+          "received_bytes": 14748033,
+          "wire_bytes": 14805858,
+          "client_cpu_ns": 229243781,
+          "server_cpu_ns": 1214526796,
+          "total_cpu_ns": 1443770577,
+          "oracle_verify_cpu_ns": 100399499,
+          "p50_wall_ns": 7147223,
+          "p95_wall_ns": 9455616,
+          "p99_wall_ns": 16223580,
+          "wall_ns_total": 1442318796,
+          "full_responses": 192,
+          "selected_responses": 0
+        },
+        "source_tuned": {
+          "count": 192,
+          "sent_bytes": 57441,
+          "received_bytes": 4274862,
+          "wire_bytes": 4332303,
+          "client_cpu_ns": 89744546,
+          "server_cpu_ns": 419708063,
+          "total_cpu_ns": 509452609,
+          "oracle_verify_cpu_ns": 31713172,
+          "p50_wall_ns": 2584249,
+          "p95_wall_ns": 3840945,
+          "p99_wall_ns": 6967626,
+          "wall_ns_total": 519543161,
+          "full_responses": 0,
+          "selected_responses": 192
+        },
+        "arf_auto": {
+          "count": 192,
+          "sent_bytes": 57441,
+          "received_bytes": 4274862,
+          "wire_bytes": 4332303,
+          "client_cpu_ns": 93189841,
+          "server_cpu_ns": 2392387051,
+          "total_cpu_ns": 2485576892,
+          "oracle_verify_cpu_ns": 32258314,
+          "p50_wall_ns": 12160171,
+          "p95_wall_ns": 17731992,
+          "p99_wall_ns": 28684735,
+          "wall_ns_total": 2502997259,
+          "full_responses": 0,
+          "selected_responses": 192
+        },
+        "warmup": {
+          "count": 3,
+          "sent_bytes": 944,
+          "received_bytes": 123564,
+          "wire_bytes": 124508,
+          "client_cpu_ns": 2179899,
+          "server_cpu_ns": 25368021,
+          "total_cpu_ns": 27547920,
+          "oracle_verify_cpu_ns": 857574,
+          "p50_wall_ns": 9265709,
+          "p95_wall_ns": 15283828,
+          "p99_wall_ns": 15283828,
+          "wall_ns_total": 27723545,
+          "full_responses": 1,
+          "selected_responses": 2
+        }
+      },
+      "comparison": {
+        "arf_vs_full_query": {
+          "wire_bytes_saved": 10473555,
+          "cpu_ns_saved": -1041806315,
+          "wire_savings_pct": 70.73926,
+          "cpu_savings_pct": -72.15872,
+          "pareto": "tradeoff_or_equal"
+        },
+        "arf_vs_tuned_query": {
+          "wire_bytes_saved": 0,
+          "cpu_ns_saved": -1976124283,
+          "wire_savings_pct": 0.0,
+          "cpu_savings_pct": -387.89168,
+          "pareto": "baseline_dominates"
+        },
+        "arf_vs_tuned_replacement_ingest_query": {
+          "wire_bytes_saved": 0,
+          "cpu_ns_saved": -2111466291,
+          "wire_savings_pct": 0.0,
+          "cpu_savings_pct": -316.92693,
+          "pareto": "baseline_dominates"
+        },
+        "arf_vs_tuned_with_incremental_mirror": {
+          "wire_bytes_saved": -8901565,
+          "cpu_ns_saved": -2268244936,
+          "wire_savings_pct": -67.26352,
+          "cpu_savings_pct": -340.4591,
+          "pareto": "baseline_dominates"
+        }
+      }
+    },
+    {
+      "workload": "full_retrieval",
+      "nodes": 4096,
+      "scopes": 64,
+      "query_repeats": 3,
+      "oracle_build_cpu_ns": 927142203,
+      "oracle_passed_measured_queries": 576,
+      "arms": {
+        "source_ingest": {
+          "count": 64,
+          "sent_bytes": 8895466,
+          "received_bytes": 6080,
+          "wire_bytes": 8901546,
+          "client_cpu_ns": 37669587,
+          "server_cpu_ns": 160029215,
+          "total_cpu_ns": 197698802,
+          "oracle_verify_cpu_ns": 0,
+          "p50_wall_ns": 2589317,
+          "p95_wall_ns": 5671276,
+          "p99_wall_ns": 11534892,
+          "wall_ns_total": 200955193,
+          "full_responses": 0,
+          "selected_responses": 0
+        },
+        "arf_ingest": {
+          "count": 64,
+          "sent_bytes": 8895466,
+          "received_bytes": 6080,
+          "wire_bytes": 8901546,
+          "client_cpu_ns": 39723057,
+          "server_cpu_ns": 302402430,
+          "total_cpu_ns": 342125487,
+          "oracle_verify_cpu_ns": 0,
+          "p50_wall_ns": 4978591,
+          "p95_wall_ns": 9363275,
+          "p99_wall_ns": 15216672,
+          "wall_ns_total": 344798702,
+          "full_responses": 0,
+          "selected_responses": 0
+        },
+        "source_full": {
+          "count": 192,
+          "sent_bytes": 334272,
+          "received_bytes": 14745495,
+          "wire_bytes": 15079767,
+          "client_cpu_ns": 241550863,
+          "server_cpu_ns": 1295399518,
+          "total_cpu_ns": 1536950381,
+          "oracle_verify_cpu_ns": 95627644,
+          "p50_wall_ns": 7357911,
+          "p95_wall_ns": 11980384,
+          "p99_wall_ns": 21285823,
+          "wall_ns_total": 1548118536,
+          "full_responses": 192,
+          "selected_responses": 0
+        },
+        "source_tuned": {
+          "count": 192,
+          "sent_bytes": 333888,
+          "received_bytes": 14745495,
+          "wire_bytes": 15079383,
+          "client_cpu_ns": 231329458,
+          "server_cpu_ns": 1307492497,
+          "total_cpu_ns": 1538821955,
+          "oracle_verify_cpu_ns": 93054080,
+          "p50_wall_ns": 7313514,
+          "p95_wall_ns": 12868559,
+          "p99_wall_ns": 21221115,
+          "wall_ns_total": 1545065321,
+          "full_responses": 192,
+          "selected_responses": 0
+        },
+        "arf_auto": {
+          "count": 192,
+          "sent_bytes": 333888,
+          "received_bytes": 14745495,
+          "wire_bytes": 15079383,
+          "client_cpu_ns": 238650113,
+          "server_cpu_ns": 2295001335,
+          "total_cpu_ns": 2533651448,
+          "oracle_verify_cpu_ns": 96781074,
+          "p50_wall_ns": 12494450,
+          "p95_wall_ns": 18210914,
+          "p99_wall_ns": 29829977,
+          "wall_ns_total": 2550198193,
+          "full_responses": 192,
+          "selected_responses": 0
+        },
+        "warmup": {
+          "count": 3,
+          "sent_bytes": 5219,
+          "received_bytes": 230493,
+          "wire_bytes": 235712,
+          "client_cpu_ns": 3513437,
+          "server_cpu_ns": 25274963,
+          "total_cpu_ns": 28788400,
+          "oracle_verify_cpu_ns": 1282966,
+          "p50_wall_ns": 9497698,
+          "p95_wall_ns": 12804437,
+          "p99_wall_ns": 12804437,
+          "wall_ns_total": 28953600,
+          "full_responses": 3,
+          "selected_responses": 0
+        }
+      },
+      "comparison": {
+        "arf_vs_full_query": {
+          "wire_bytes_saved": 384,
+          "cpu_ns_saved": -996701067,
+          "wire_savings_pct": 0.00255,
+          "cpu_savings_pct": -64.84927,
+          "pareto": "tradeoff_or_equal"
+        },
+        "arf_vs_tuned_query": {
+          "wire_bytes_saved": 0,
+          "cpu_ns_saved": -994829493,
+          "wire_savings_pct": 0.0,
+          "cpu_savings_pct": -64.64877,
+          "pareto": "baseline_dominates"
+        },
+        "arf_vs_tuned_replacement_ingest_query": {
+          "wire_bytes_saved": 0,
+          "cpu_ns_saved": -1139256178,
+          "wire_savings_pct": 0.0,
+          "cpu_savings_pct": -65.60568,
+          "pareto": "baseline_dominates"
+        },
+        "arf_vs_tuned_with_incremental_mirror": {
+          "wire_bytes_saved": -8901546,
+          "cpu_ns_saved": -1336954980,
+          "wire_savings_pct": -37.11927,
+          "cpu_savings_pct": -76.99044,
+          "pareto": "baseline_dominates"
+        }
+      }
+    },
+    {
+      "workload": "small_records",
+      "nodes": 4096,
+      "scopes": 64,
+      "query_repeats": 3,
+      "oracle_build_cpu_ns": 74063397,
+      "oracle_passed_measured_queries": 576,
+      "arms": {
+        "source_ingest": {
+          "count": 64,
+          "sent_bytes": 637930,
+          "received_bytes": 6080,
+          "wire_bytes": 644010,
+          "client_cpu_ns": 18583915,
+          "server_cpu_ns": 58854419,
+          "total_cpu_ns": 77438334,
+          "oracle_verify_cpu_ns": 0,
+          "p50_wall_ns": 1049694,
+          "p95_wall_ns": 2543136,
+          "p99_wall_ns": 5318654,
+          "wall_ns_total": 80087908,
+          "full_responses": 0,
+          "selected_responses": 0
+        },
+        "arf_ingest": {
+          "count": 64,
+          "sent_bytes": 637930,
+          "received_bytes": 6080,
+          "wire_bytes": 644010,
+          "client_cpu_ns": 14967286,
+          "server_cpu_ns": 73061398,
+          "total_cpu_ns": 88028684,
+          "oracle_verify_cpu_ns": 0,
+          "p50_wall_ns": 1296906,
+          "p95_wall_ns": 2029983,
+          "p99_wall_ns": 3379569,
+          "wall_ns_total": 89977650,
+          "full_responses": 0,
+          "selected_responses": 0
+        },
+        "source_full": {
+          "count": 192,
+          "sent_bytes": 30243,
+          "received_bytes": 419712,
+          "wire_bytes": 449955,
+          "client_cpu_ns": 41531804,
+          "server_cpu_ns": 125656620,
+          "total_cpu_ns": 167188424,
+          "oracle_verify_cpu_ns": 39059438,
+          "p50_wall_ns": 848720,
+          "p95_wall_ns": 1205819,
+          "p99_wall_ns": 2159087,
+          "wall_ns_total": 173541928,
+          "full_responses": 192,
+          "selected_responses": 0
+        },
+        "source_tuned": {
+          "count": 192,
+          "sent_bytes": 29859,
+          "received_bytes": 58551,
+          "wire_bytes": 88410,
+          "client_cpu_ns": 28058252,
+          "server_cpu_ns": 73685865,
+          "total_cpu_ns": 101744117,
+          "oracle_verify_cpu_ns": 3975499,
+          "p50_wall_ns": 536159,
+          "p95_wall_ns": 786176,
+          "p99_wall_ns": 1134912,
+          "wall_ns_total": 109199484,
+          "full_responses": 0,
+          "selected_responses": 192
+        },
+        "arf_auto": {
+          "count": 192,
+          "sent_bytes": 29859,
+          "received_bytes": 58551,
+          "wire_bytes": 88410,
+          "client_cpu_ns": 29173688,
+          "server_cpu_ns": 259672064,
+          "total_cpu_ns": 288845752,
+          "oracle_verify_cpu_ns": 5284847,
+          "p50_wall_ns": 1460854,
+          "p95_wall_ns": 2025446,
+          "p99_wall_ns": 2776379,
+          "wall_ns_total": 298328484,
+          "full_responses": 0,
+          "selected_responses": 192
+        },
+        "warmup": {
+          "count": 3,
+          "sent_bytes": 494,
+          "received_bytes": 2783,
+          "wire_bytes": 3277,
+          "client_cpu_ns": 763944,
+          "server_cpu_ns": 4336119,
+          "total_cpu_ns": 5100063,
+          "oracle_verify_cpu_ns": 225634,
+          "p50_wall_ns": 1448625,
+          "p95_wall_ns": 3164133,
+          "p99_wall_ns": 3164133,
+          "wall_ns_total": 5348448,
+          "full_responses": 1,
+          "selected_responses": 2
+        }
+      },
+      "comparison": {
+        "arf_vs_full_query": {
+          "wire_bytes_saved": 361545,
+          "cpu_ns_saved": -121657328,
+          "wire_savings_pct": 80.35137,
+          "cpu_savings_pct": -72.7666,
+          "pareto": "tradeoff_or_equal"
+        },
+        "arf_vs_tuned_query": {
+          "wire_bytes_saved": 0,
+          "cpu_ns_saved": -187101635,
+          "wire_savings_pct": 0.0,
+          "cpu_savings_pct": -183.8943,
+          "pareto": "baseline_dominates"
+        },
+        "arf_vs_tuned_replacement_ingest_query": {
+          "wire_bytes_saved": 0,
+          "cpu_ns_saved": -197691985,
+          "wire_savings_pct": 0.0,
+          "cpu_savings_pct": -110.32999,
+          "pareto": "baseline_dominates"
+        },
+        "arf_vs_tuned_with_incremental_mirror": {
+          "wire_bytes_saved": -644010,
+          "cpu_ns_saved": -275130319,
+          "wire_savings_pct": -87.92906,
+          "cpu_savings_pct": -153.54758,
+          "pareto": "baseline_dominates"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+workload,logical_sources,scopes,query_repeats,per_arm_queries,correct_measured_queries,full_query_bytes,tuned_query_bytes,arf_query_bytes,arf_vs_full_query_byte_savings_pct,arf_vs_tuned_query_byte_savings_pct,tuned_cpu_ms_per_query,arf_cpu_ms_per_query,arf_to_tuned_cpu_ratio,tuned_p95_ms,arf_p95_ms,source_ingest_bytes,arf_mirror_ingest_bytes,replacement_bytes_saved,additive_mirror_bytes_saved,tuned_comparison
+telemetry,4096,64,3,192,576,14776716,373506,373506,97.47233,0.0,0.95302,10.57229,11.0934,1.4356,13.2411,8901546,8901546,0,-8901546,baseline_dominates
+compressible,4096,64,3,192,576,276222,86487,86487,68.68932,0.0,0.88533,5.13255,5.7973,1.2639,6.0666,8901546,8901546,0,-8901546,baseline_dominates
+high_alert,4096,64,3,192,576,14806737,4262646,4262646,71.21144,0.0,2.6955,13.31069,4.9381,4.0476,17.6965,8901564,8901564,0,-8901564,baseline_dominates
+full_retrieval,4096,64,3,192,576,15080736,15080352,15080352,0.00255,0.0,7.93585,12.9674,1.634,11.6903,18.5022,8901546,8901546,0,-8901546,baseline_dominates
+small_records,4096,64,3,192,576,449967,88104,88104,80.4199,0.0,0.54101,1.60383,2.9645,0.7757,2.2612,644010,644010,0,-644010,baseline_dominates

@@ -1,0 +1,4 @@
+Synthetic replay (one authorized synthetic scope) completed with the explicit consent flag.
+Invocation without consent flag returned nonzero and did not create output.
+Result retained aggregate data only; fixture scope and raw samples omitted.
+No consented customer data was supplied or used.

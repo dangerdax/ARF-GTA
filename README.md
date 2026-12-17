@@ -13,7 +13,8 @@ ARF-GTA is an independent research program, not QuasarOS, a production security 
 | --- | --- |
 | [relayfabric/](relayfabric/) | Original v0.3.0 Python implementation |
 | [adapters/](adapters/) | Node.js interoperability clients |
-| [tests/](tests/) | Original test suites; 22 tests reproduced |
+| [tests/](tests/) | Original 22 tests + independent evaluation tests; 32 passed |
+| [evaluation/](evaluation/) | Independent contract oracle, tuned direct SQL source and controlled proof harness |
 | [results/](results/) | Original captured and historical synthetic results |
 | [docs/SPEC.md](docs/SPEC.md) | v0.3 technical specification |
 | [docs/PRODUCT_DESIGN.md](docs/PRODUCT_DESIGN.md) | v0.3 product architecture |
@@ -21,6 +22,7 @@ ARF-GTA is an independent research program, not QuasarOS, a production security 
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Original proposed roadmap |
 | [research/](research/) | Doctoral-style blueprint, version archives and provenance |
 | [validation/](validation/) | Locally reproduced evidence and review caveats |
+| [Core proof experiment](validation/2026-12-17/core-proof/README.md) | Independent verification and actual byte/CPU comparison; negative economic result |
 | [commercialization/](commercialization/) | Illustrative revenue scenarios and validation plan |
 | [intellectual-property/](intellectual-property/) | Confidentiality and evidence-led IP review register |
 | [ROADMAP.md](ROADMAP.md) | Consolidated next engineering gates |
@@ -43,5 +45,7 @@ See the [unchanged v0.3 release README](docs/RELEASE_README_v0.3.0.md) for start
 - Implemented interfaces, not yet independently validated as a real economic gain: cost model, in-process metrics, schema lifecycle foundation, shadow evaluator and force-direct query option.
 - Not demonstrated: independent external bypass, real customer savings, distributed coordination, model-token/GPU savings, power reduction, production security, hardware acceleration or commercial revenue.
 - Original v0.2 baseline is preserved in commit [4b78070](https://github.com/dangerdax/ARF-GTA/commit/4b780702ad6a466931d29b3175daec17dc373e37), the original archives, and [source provenance](research/SOURCE_PROVENANCE.md).
+
+The independent proof experiment passed correctness on synthetic fixtures, but the tuned direct baseline matched ARF query bytes and required less measured CPU across all five workloads; a total-cost advantage is not demonstrated. See [fidelity contract](docs/FIDELITY_CONTRACT.md). No release source was changed.
 
 Proposals and illustrative revenue models are not measured outcomes or booked sales.
