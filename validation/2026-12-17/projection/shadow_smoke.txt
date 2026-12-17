@@ -1,0 +1,7 @@
+usage: shadow_replay.py [-h] --fixture FIXTURE --output OUTPUT
+                        [--repeats REPEATS] [--include-lean]
+                        [--confirm-consented-and-sanitized]
+                        [--include-projection]
+shadow_replay.py: error: explicit operator consent and sanitization confirmation required
+PASS: unconfirmed replay refused
+PASS: synthetic confirmed offline replay; seven oracle-checked arms; aggregate-only output; no scope IDs or raw observations
