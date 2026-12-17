@@ -1,0 +1,62 @@
+Allen Relay Fabric (ARF) — Full Download Package
+================================================
+Version: 0.3.0
+Date: 2026-12-17
+Status: Local research prototype + architecture specification
+Author lineage: Greg Allen recursive information architecture / GTA-Effect concepts
+Not QuasarOS. No public license grant.
+
+CONTENTS
+--------
+allen-relay-fabric-v0.3/
+  README.md                 Quick start + change summary
+  bootstrap.py              Simple entry helper
+  adapters/
+    summary_worker.mjs      Node.js summary worker (interop proven)
+    tcp_client.mjs          Node.js TCP client
+  docs/
+    SPEC.md                 Full technical specification
+    PRODUCT_DESIGN.md       Product architecture + design rationale
+    ROADMAP.md              Near / mid / long-term development plan
+    RESULTS.md              Evidence log (what was measured / not measured)
+    BLUEPRINT.md            Historical v0.1 baseline (retained)
+  relayfabric/
+    __init__.py             Package version 0.3.0
+    core.py                 Durable store, exact reduction, budget, thermal helper
+    service.py              Local TCP data plane (ingest / query / metrics)
+    cost.py                 Multi-factor cost model + route chooser
+    metrics.py              Counters + latency histograms
+    schema.py               Schema registry + validation
+    shadow.py               Shadow-mode evaluation kit
+    router.py               Capability routing experiment
+    benchmark.py            Offline workload benchmarks
+    wire_benchmark.py       Actual framed byte accounting
+    demo.py                 Small demonstration
+  tests/
+    test_core.py            Core durability / integrity / interop tests
+    test_service.py         Service protocol tests
+    test_v03.py             Cost / schema / shadow / metrics tests
+  results/
+    tests_v0.3.txt          Full test run (22/22 OK)
+    wire_benchmark.*        Byte reduction measurements
+    interop.json            Node ↔ Python summary digest match
+    (other historical artefacts)
+
+HOW TO RUN
+----------
+Python 3.11+ required. Optional Node.js 20+ for JS interop.
+
+  cd allen-relay-fabric-v0.3
+  python3 -m unittest discover -s tests -v
+
+  export ARF_TOKEN="$(python3 -c 'import secrets;print(secrets.token_hex(24))')"
+  python3 -m relayfabric.service --db local.db --port 7878
+
+Service binds 127.0.0.1 only. Do not expose the prototype protocol to untrusted networks.
+
+BOUNDARIES
+----------
+Local prototype. Synthetic workloads. No distributed cluster, no TLS, no production identity.
+No energy-generation claims. Adaptive routing uses cost model (bytes + compute proxy).
+All commercial / performance claims remain evidence-gated.
+

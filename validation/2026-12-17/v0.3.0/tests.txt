@@ -1,0 +1,27 @@
+test_actual_process_exit_after_commit (test_core.CoreTests.test_actual_process_exit_after_commit) ... ok
+test_budget_damping (test_core.CoreTests.test_budget_damping) ... ok
+test_dedup_conflict_access_and_integrity (test_core.CoreTests.test_dedup_conflict_access_and_integrity) ... ok
+test_failed_transaction_rolls_back (test_core.CoreTests.test_failed_transaction_rolls_back) ... ok
+test_node_interop (test_core.CoreTests.test_node_interop) ... ok
+test_replay_after_crash_before_ack (test_core.CoreTests.test_replay_after_crash_before_ack) ... ok
+test_summary_exact_and_mixed_scope_rejected (test_core.CoreTests.test_summary_exact_and_mixed_scope_rejected) ... ok
+test_thermal_accounting (test_core.CoreTests.test_thermal_accounting) ... ok
+test_workloads_targets_and_no_overclaim (test_core.CoreTests.test_workloads_targets_and_no_overclaim) ... ok
+test_direct_path_selector (test_core.RouterTests.test_direct_path_selector) ... ok
+test_scope_version_budget_and_cost (test_core.RouterTests.test_scope_version_budget_and_cost) ... ok
+test_auto_bypasses_when_no_benefit (test_service.ServiceTests.test_auto_bypasses_when_no_benefit) ... ok
+test_protocol_security_integrity_routes_restart_and_node (test_service.ServiceTests.test_protocol_security_integrity_routes_restart_and_node) ... ok
+test_choose_prefers_cheaper (test_v03.CostTests.test_choose_prefers_cheaper) ... ok
+test_from_byte_sizes (test_v03.CostTests.test_from_byte_sizes) ... ok
+test_full_fidelity_forces_direct (test_v03.CostTests.test_full_fidelity_forces_direct) ... ok
+test_margin_prevents_small_gains (test_v03.CostTests.test_margin_prevents_small_gains) ... ok
+test_counters_and_histograms (test_v03.MetricsTests.test_counters_and_histograms) ... ok
+test_list_and_support (test_v03.SchemaTests.test_list_and_support) ... ok
+test_validate_good (test_v03.SchemaTests.test_validate_good) ... ok
+test_validate_rejects_bad (test_v03.SchemaTests.test_validate_rejects_bad) ... ok
+test_evaluate_and_report (test_v03.ShadowTests.test_evaluate_and_report) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.684s
+
+OK

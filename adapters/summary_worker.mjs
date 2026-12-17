@@ -24,7 +24,7 @@ function summarize(r) {
     leaves.push([e.id,hash(canonical(e))]);
   }
   leaves.sort((a,b)=>a[0]<b[0]?-1:(a[0]>b[0]?1:0));
-  return {type:'summary.v1',scope:r.scope,count:ids.size,sum:total,min,max,alerts,threshold:900,manifest_sha256:hash(canonical(leaves))};
+  return {type:'summary.v1',scope:r.scope,count:ids.size,sum:total,min,max,alerts,threshold:900,manifest_sha256:hash(canonical(leaves)),schema:'summary.v1'};
 }
 const lines=createInterface({input:process.stdin,crlfDelay:Infinity});
 for await (const line of lines){

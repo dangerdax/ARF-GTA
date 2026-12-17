@@ -1,9 +1,9 @@
 # ARF-GTA | Allen Relay Fabric
 
 **Principal researcher: Greg Thomas Allen (GTA)**  
-**Engineering baseline: v0.2.0 — standalone local research prototype**
+**Current imported prototype: v0.3.0 | Preserved baseline: v0.2.0**
 
-Allen Relay Fabric (ARF) investigates an adaptive intelligence data plane and information movement / computation placement coprocessor. It aims to minimize the total cost of completing a verified correct task, while retaining local raw evidence and exact provenance. Today, the local prototype chooses between direct and relay query responses according to actual gzip response size and a minimum 5% improvement threshold.
+Allen Relay Fabric (ARF) investigates an adaptive intelligence data plane and information movement / computation placement coprocessor. It aims to minimize total cost per verified correct task while retaining local raw evidence and exact provenance. The local prototype supports exact deterministic reductions, direct and relay query modes, a cost-model interface, schema registry, in-process metrics and an offline shadow evaluator. The current live chooser still compares compressed response sizes.
 
 ARF-GTA is an independent research program, not QuasarOS, a production security system, distributed cluster, AI inference service or energy-generation system. No public release or license grant is implied.
 
@@ -11,34 +11,37 @@ ARF-GTA is an independent research program, not QuasarOS, a production security 
 
 | Location | Purpose |
 | --- | --- |
-| [relayfabric/](relayfabric/) | Original Python v0.2.0 implementation |
-| [adapters/](adapters/) | Original Node.js interoperability clients |
-| [tests/](tests/) | Original automated test suite |
-| [results/](results/) | Original synthetic benchmark and test logs |
-| [docs/PRODUCT_DESIGN.md](docs/PRODUCT_DESIGN.md) | v0.2 product architecture and boundaries |
-| [docs/BLUEPRINT.md](docs/BLUEPRINT.md) | Original v0.1 blueprint and research lineage |
-| [research/](research/) | Doctoral-style research blueprint, historical archives and source provenance |
-| [validation/](validation/) | Fresh reproduction evidence, separate from original results |
-| [commercialization/](commercialization/) | Illustrative revenue scenarios and commercial validation plan |
+| [relayfabric/](relayfabric/) | Original v0.3.0 Python implementation |
+| [adapters/](adapters/) | Node.js interoperability clients |
+| [tests/](tests/) | Original test suites; 22 tests reproduced |
+| [results/](results/) | Original captured and historical synthetic results |
+| [docs/SPEC.md](docs/SPEC.md) | v0.3 technical specification |
+| [docs/PRODUCT_DESIGN.md](docs/PRODUCT_DESIGN.md) | v0.3 product architecture |
+| [docs/RESULTS.md](docs/RESULTS.md) | Original release evidence log |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Original proposed roadmap |
+| [research/](research/) | Doctoral-style blueprint, version archives and provenance |
+| [validation/](validation/) | Locally reproduced evidence and review caveats |
+| [commercialization/](commercialization/) | Illustrative revenue scenarios and validation plan |
 | [intellectual-property/](intellectual-property/) | Confidentiality and evidence-led IP review register |
-| [ROADMAP.md](ROADMAP.md) | Proposed engineering milestones and exit criteria |
-| [SECURITY.md](SECURITY.md) | Local-prototype security limits and pilot hardening plan |
+| [ROADMAP.md](ROADMAP.md) | Consolidated next engineering gates |
+| [SECURITY.md](SECURITY.md) | Local-prototype security limits |
 
 ## Reproduce
 
-Python 3.11+; optional Node.js 20+ (required to exercise Node interoperability tests).
+Python 3.11+; Node.js 20+ to exercise JavaScript interoperability.
 
 ```sh
 python3 -m unittest discover -s tests -v
 python3 -m relayfabric.wire_benchmark --nodes 512 4096 --output results/recheck.json
 ```
 
-For service startup, protocol notes and the original project instructions, see [the unchanged v0.2.0 README](docs/BASELINE_README_v0.2.0.md). Do not expose the loopback protocol to an untrusted network.
+See the [unchanged v0.3 release README](docs/RELEASE_README_v0.3.0.md) for startup and protocol notes. Do not expose the loopback protocol to an untrusted network.
 
 ## Evidence boundaries
 
-- Measured evidence: synthetic, single-process local benchmark; framed gzip application-message sizes; exact-output assertions; restart and local interop tests.
-- Not demonstrated: real customer savings, distributed coordination, AI inference/token savings, power reduction, production security, hardware acceleration or commercial revenue.
-- Proposals and revenue models are hypotheses, not measured outcomes or booked sales.
+- Measured: local synthetic framed gzip application-byte benchmark, exact-output assertions, restart and interoperation tests. See [fresh v0.3 results and verification limits](validation/2026-12-17/v0.3.0/README.md).
+- Implemented interfaces, not yet independently validated as a real economic gain: cost model, in-process metrics, schema lifecycle foundation, shadow evaluator and force-direct query option.
+- Not demonstrated: independent external bypass, real customer savings, distributed coordination, model-token/GPU savings, power reduction, production security, hardware acceleration or commercial revenue.
+- Original v0.2 baseline is preserved in commit [4b78070](https://github.com/dangerdax/ARF-GTA/commit/4b780702ad6a466931d29b3175daec17dc373e37), the original archives, and [source provenance](research/SOURCE_PROVENANCE.md).
 
-Preserve original release artifacts and document all changes. See [source provenance](research/SOURCE_PROVENANCE.md) and [reproduction evidence](validation/2026-12-17/README.md).
+Proposals and illustrative revenue models are not measured outcomes or booked sales.
