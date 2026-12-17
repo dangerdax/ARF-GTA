@@ -1,0 +1,2111 @@
+{
+  "experiment": "shared verification snapshot cohort",
+  "seed": 2026,
+  "environment": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  },
+  "boundary": "Synthetic serial loopback, trusted broker to source only; no downstream consumer legs, no batching wait/concurrent arrivals; actual framed application bytes, caller + handler CPU; oracle separate; no real traffic, dollars or power; no cross-transaction cache.",
+  "rows": [
+    {
+      "workload": "telemetry",
+      "nodes": 512,
+      "scopes": 8,
+      "repeats": 1,
+      "oracle_build_cpu_ns": 952930513,
+      "oracle_passed_consumers": 3816,
+      "ingestion": {
+        "source": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 30490559,
+          "client_cpu_ns": 6366004,
+          "server_cpu_ns": 24124555,
+          "wall_ns": 31109895,
+          "oracle_cpu_ns": 0
+        },
+        "shared_arf": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 38858926,
+          "client_cpu_ns": 6585380,
+          "server_cpu_ns": 32273546,
+          "wall_ns": 39570878,
+          "oracle_cpu_ns": 0
+        },
+        "shared_projected": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 42422884,
+          "client_cpu_ns": 8383081,
+          "server_cpu_ns": 34039803,
+          "wall_ns": 42369424,
+          "oracle_cpu_ns": 0
+        },
+        "shared_raw": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 27928411,
+          "client_cpu_ns": 5518253,
+          "server_cpu_ns": 22410158,
+          "wall_ns": 28681345,
+          "oracle_cpu_ns": 0
+        }
+      },
+      "levels": {
+        "1": {
+          "tuned_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 15406,
+            "cpu_ns": 8096101,
+            "client_cpu_ns": 1193692,
+            "server_cpu_ns": 6902409,
+            "wall_ns": 8878624,
+            "oracle_cpu_ns": 242651
+          },
+          "projected_arf_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 16305,
+            "cpu_ns": 8855000,
+            "client_cpu_ns": 1260431,
+            "server_cpu_ns": 7594569,
+            "wall_ns": 11005305,
+            "oracle_cpu_ns": 219306
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 16305,
+            "cpu_ns": 8542928,
+            "client_cpu_ns": 1236107,
+            "server_cpu_ns": 7306821,
+            "wall_ns": 8937474,
+            "oracle_cpu_ns": 277169
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 16305,
+            "cpu_ns": 9526839,
+            "client_cpu_ns": 1165841,
+            "server_cpu_ns": 8360998,
+            "wall_ns": 10196254,
+            "oracle_cpu_ns": 217454
+          },
+          "raw_conventional_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 16305,
+            "cpu_ns": 6254177,
+            "client_cpu_ns": 1239851,
+            "server_cpu_ns": 5014326,
+            "wall_ns": 6690274,
+            "oracle_cpu_ns": 227218
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 16305,
+            "cpu_ns": 7212739,
+            "client_cpu_ns": 1580706,
+            "server_cpu_ns": 5632033,
+            "wall_ns": 7878441,
+            "oracle_cpu_ns": 269151
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 16567,
+            "cpu_ns": 9821954,
+            "client_cpu_ns": 1634316,
+            "server_cpu_ns": 8187638,
+            "wall_ns": 10313446,
+            "oracle_cpu_ns": 203012
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 16567,
+            "cpu_ns": 8675886,
+            "client_cpu_ns": 1336377,
+            "server_cpu_ns": 7339509,
+            "wall_ns": 9248704,
+            "oracle_cpu_ns": 225675
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 16567,
+            "cpu_ns": 6298211,
+            "client_cpu_ns": 1179871,
+            "server_cpu_ns": 5118340,
+            "wall_ns": 6635813,
+            "oracle_cpu_ns": 297973
+          }
+        },
+        "4": {
+          "tuned_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 61645,
+            "cpu_ns": 27810834,
+            "client_cpu_ns": 5205673,
+            "server_cpu_ns": 22605161,
+            "wall_ns": 29434198,
+            "oracle_cpu_ns": 918201
+          },
+          "projected_arf_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 65244,
+            "cpu_ns": 37387033,
+            "client_cpu_ns": 4973548,
+            "server_cpu_ns": 32413485,
+            "wall_ns": 38518954,
+            "oracle_cpu_ns": 1089807
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 38130,
+            "cpu_ns": 10175711,
+            "client_cpu_ns": 2222000,
+            "server_cpu_ns": 7953711,
+            "wall_ns": 10442784,
+            "oracle_cpu_ns": 549156
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 38130,
+            "cpu_ns": 12574898,
+            "client_cpu_ns": 1850865,
+            "server_cpu_ns": 10724033,
+            "wall_ns": 13112812,
+            "oracle_cpu_ns": 663536
+          },
+          "raw_conventional_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 65244,
+            "cpu_ns": 22959827,
+            "client_cpu_ns": 4486784,
+            "server_cpu_ns": 18473043,
+            "wall_ns": 24022733,
+            "oracle_cpu_ns": 965739
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 38130,
+            "cpu_ns": 7664241,
+            "client_cpu_ns": 1517712,
+            "server_cpu_ns": 6146529,
+            "wall_ns": 7970704,
+            "oracle_cpu_ns": 580361
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 37927,
+            "cpu_ns": 10719535,
+            "client_cpu_ns": 2177060,
+            "server_cpu_ns": 8542475,
+            "wall_ns": 11050601,
+            "oracle_cpu_ns": 576858
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 37927,
+            "cpu_ns": 10743906,
+            "client_cpu_ns": 1772924,
+            "server_cpu_ns": 8970982,
+            "wall_ns": 11375727,
+            "oracle_cpu_ns": 503177
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 37927,
+            "cpu_ns": 7568908,
+            "client_cpu_ns": 1603491,
+            "server_cpu_ns": 5965417,
+            "wall_ns": 7819679,
+            "oracle_cpu_ns": 534222
+          }
+        },
+        "16": {
+          "tuned_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 246564,
+            "cpu_ns": 98325376,
+            "client_cpu_ns": 18920618,
+            "server_cpu_ns": 79404758,
+            "wall_ns": 102192923,
+            "oracle_cpu_ns": 4217088
+          },
+          "projected_arf_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 260981,
+            "cpu_ns": 128014964,
+            "client_cpu_ns": 24863031,
+            "server_cpu_ns": 103151933,
+            "wall_ns": 141315114,
+            "oracle_cpu_ns": 3624317
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 117701,
+            "cpu_ns": 18981106,
+            "client_cpu_ns": 3293069,
+            "server_cpu_ns": 15688037,
+            "wall_ns": 19169885,
+            "oracle_cpu_ns": 2201901
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 117701,
+            "cpu_ns": 19617059,
+            "client_cpu_ns": 3266399,
+            "server_cpu_ns": 16350660,
+            "wall_ns": 20184910,
+            "oracle_cpu_ns": 1737310
+          },
+          "raw_conventional_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 260981,
+            "cpu_ns": 91861347,
+            "client_cpu_ns": 19211126,
+            "server_cpu_ns": 72650221,
+            "wall_ns": 94875226,
+            "oracle_cpu_ns": 3798919
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 117701,
+            "cpu_ns": 17833564,
+            "client_cpu_ns": 3206352,
+            "server_cpu_ns": 14627212,
+            "wall_ns": 17661451,
+            "oracle_cpu_ns": 2303458
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 107283,
+            "cpu_ns": 18819876,
+            "client_cpu_ns": 3215235,
+            "server_cpu_ns": 15604641,
+            "wall_ns": 19206698,
+            "oracle_cpu_ns": 1671703
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 107283,
+            "cpu_ns": 16285315,
+            "client_cpu_ns": 2822241,
+            "server_cpu_ns": 13463074,
+            "wall_ns": 16976595,
+            "oracle_cpu_ns": 2296752
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 107283,
+            "cpu_ns": 13477735,
+            "client_cpu_ns": 2669866,
+            "server_cpu_ns": 10807869,
+            "wall_ns": 14196123,
+            "oracle_cpu_ns": 1820562
+          }
+        },
+        "32": {
+          "tuned_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 493109,
+            "cpu_ns": 219858757,
+            "client_cpu_ns": 43796325,
+            "server_cpu_ns": 176062432,
+            "wall_ns": 234945968,
+            "oracle_cpu_ns": 7448138
+          },
+          "projected_arf_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 521936,
+            "cpu_ns": 240922244,
+            "client_cpu_ns": 48814073,
+            "server_cpu_ns": 192108171,
+            "wall_ns": 249456813,
+            "oracle_cpu_ns": 11731596
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 223837,
+            "cpu_ns": 33704414,
+            "client_cpu_ns": 7336346,
+            "server_cpu_ns": 26368068,
+            "wall_ns": 34179408,
+            "oracle_cpu_ns": 4490017
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 223837,
+            "cpu_ns": 34094252,
+            "client_cpu_ns": 5683010,
+            "server_cpu_ns": 28411242,
+            "wall_ns": 34807161,
+            "oracle_cpu_ns": 3748464
+          },
+          "raw_conventional_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 521936,
+            "cpu_ns": 237438916,
+            "client_cpu_ns": 44254257,
+            "server_cpu_ns": 193184659,
+            "wall_ns": 246066734,
+            "oracle_cpu_ns": 8046834
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 223837,
+            "cpu_ns": 36631408,
+            "client_cpu_ns": 5857709,
+            "server_cpu_ns": 30773699,
+            "wall_ns": 37063317,
+            "oracle_cpu_ns": 3768706
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 183511,
+            "cpu_ns": 23495582,
+            "client_cpu_ns": 4284605,
+            "server_cpu_ns": 19210977,
+            "wall_ns": 24035725,
+            "oracle_cpu_ns": 3750130
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 183511,
+            "cpu_ns": 32733404,
+            "client_cpu_ns": 4566762,
+            "server_cpu_ns": 28166642,
+            "wall_ns": 33297509,
+            "oracle_cpu_ns": 3616209
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 183511,
+            "cpu_ns": 23801380,
+            "client_cpu_ns": 4370187,
+            "server_cpu_ns": 19431193,
+            "wall_ns": 24286415,
+            "oracle_cpu_ns": 3989496
+          }
+        }
+      }
+    },
+    {
+      "workload": "compressible",
+      "nodes": 512,
+      "scopes": 8,
+      "repeats": 1,
+      "oracle_build_cpu_ns": 954772482,
+      "oracle_passed_consumers": 3816,
+      "ingestion": {
+        "source": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 24508995,
+          "client_cpu_ns": 4490287,
+          "server_cpu_ns": 20018708,
+          "wall_ns": 25069041,
+          "oracle_cpu_ns": 0
+        },
+        "shared_arf": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 42399700,
+          "client_cpu_ns": 4496190,
+          "server_cpu_ns": 37903510,
+          "wall_ns": 42989285,
+          "oracle_cpu_ns": 0
+        },
+        "shared_projected": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 36768871,
+          "client_cpu_ns": 4376979,
+          "server_cpu_ns": 32391892,
+          "wall_ns": 37982699,
+          "oracle_cpu_ns": 0
+        },
+        "shared_raw": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 36863000,
+          "client_cpu_ns": 4576835,
+          "server_cpu_ns": 32286165,
+          "wall_ns": 38058201,
+          "oracle_cpu_ns": 0
+        }
+      },
+      "levels": {
+        "1": {
+          "tuned_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 3603,
+            "cpu_ns": 8147988,
+            "client_cpu_ns": 1222504,
+            "server_cpu_ns": 6925484,
+            "wall_ns": 9026154,
+            "oracle_cpu_ns": 204744
+          },
+          "projected_arf_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4486,
+            "cpu_ns": 7852409,
+            "client_cpu_ns": 1070768,
+            "server_cpu_ns": 6781641,
+            "wall_ns": 8272410,
+            "oracle_cpu_ns": 219716
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4486,
+            "cpu_ns": 8957113,
+            "client_cpu_ns": 1427280,
+            "server_cpu_ns": 7529833,
+            "wall_ns": 9402386,
+            "oracle_cpu_ns": 301958
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4486,
+            "cpu_ns": 8730128,
+            "client_cpu_ns": 1223891,
+            "server_cpu_ns": 7506237,
+            "wall_ns": 11509068,
+            "oracle_cpu_ns": 271045
+          },
+          "raw_conventional_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4486,
+            "cpu_ns": 6079707,
+            "client_cpu_ns": 1431686,
+            "server_cpu_ns": 4648021,
+            "wall_ns": 6472038,
+            "oracle_cpu_ns": 222290
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4486,
+            "cpu_ns": 6961398,
+            "client_cpu_ns": 1485587,
+            "server_cpu_ns": 5475811,
+            "wall_ns": 7440586,
+            "oracle_cpu_ns": 218807
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4741,
+            "cpu_ns": 14444128,
+            "client_cpu_ns": 3553418,
+            "server_cpu_ns": 10890710,
+            "wall_ns": 14446747,
+            "oracle_cpu_ns": 211684
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4741,
+            "cpu_ns": 8916490,
+            "client_cpu_ns": 1414820,
+            "server_cpu_ns": 7501670,
+            "wall_ns": 9450806,
+            "oracle_cpu_ns": 243000
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4741,
+            "cpu_ns": 6781680,
+            "client_cpu_ns": 1683858,
+            "server_cpu_ns": 5097822,
+            "wall_ns": 7340113,
+            "oracle_cpu_ns": 220396
+          }
+        },
+        "4": {
+          "tuned_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 14405,
+            "cpu_ns": 27737694,
+            "client_cpu_ns": 4964884,
+            "server_cpu_ns": 22772810,
+            "wall_ns": 29414720,
+            "oracle_cpu_ns": 3515322
+          },
+          "projected_arf_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 17933,
+            "cpu_ns": 28253934,
+            "client_cpu_ns": 4563056,
+            "server_cpu_ns": 23690878,
+            "wall_ns": 32033140,
+            "oracle_cpu_ns": 961139
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8019,
+            "cpu_ns": 9280192,
+            "client_cpu_ns": 1521079,
+            "server_cpu_ns": 7759113,
+            "wall_ns": 9703469,
+            "oracle_cpu_ns": 584568
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8019,
+            "cpu_ns": 9927213,
+            "client_cpu_ns": 1451395,
+            "server_cpu_ns": 8475818,
+            "wall_ns": 10414482,
+            "oracle_cpu_ns": 608895
+          },
+          "raw_conventional_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 17933,
+            "cpu_ns": 23389259,
+            "client_cpu_ns": 4505046,
+            "server_cpu_ns": 18884213,
+            "wall_ns": 24450832,
+            "oracle_cpu_ns": 890884
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8019,
+            "cpu_ns": 7687756,
+            "client_cpu_ns": 1990386,
+            "server_cpu_ns": 5697370,
+            "wall_ns": 8169816,
+            "oracle_cpu_ns": 588284
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8174,
+            "cpu_ns": 9282101,
+            "client_cpu_ns": 1551647,
+            "server_cpu_ns": 7730454,
+            "wall_ns": 9654674,
+            "oracle_cpu_ns": 510187
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8174,
+            "cpu_ns": 9479277,
+            "client_cpu_ns": 1437596,
+            "server_cpu_ns": 8041681,
+            "wall_ns": 10025014,
+            "oracle_cpu_ns": 512331
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8174,
+            "cpu_ns": 6657665,
+            "client_cpu_ns": 1381320,
+            "server_cpu_ns": 5276345,
+            "wall_ns": 7040022,
+            "oracle_cpu_ns": 618330
+          }
+        },
+        "16": {
+          "tuned_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 57607,
+            "cpu_ns": 97701405,
+            "client_cpu_ns": 18387250,
+            "server_cpu_ns": 79314155,
+            "wall_ns": 103491963,
+            "oracle_cpu_ns": 4119357
+          },
+          "projected_arf_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 71734,
+            "cpu_ns": 119690456,
+            "client_cpu_ns": 18726176,
+            "server_cpu_ns": 100964280,
+            "wall_ns": 124897487,
+            "oracle_cpu_ns": 4226191
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 21564,
+            "cpu_ns": 12576485,
+            "client_cpu_ns": 2874067,
+            "server_cpu_ns": 9702418,
+            "wall_ns": 13636624,
+            "oracle_cpu_ns": 2072196
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 21564,
+            "cpu_ns": 13097910,
+            "client_cpu_ns": 2713490,
+            "server_cpu_ns": 10384420,
+            "wall_ns": 13809416,
+            "oracle_cpu_ns": 2090624
+          },
+          "raw_conventional_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 71734,
+            "cpu_ns": 90723092,
+            "client_cpu_ns": 17896610,
+            "server_cpu_ns": 72826482,
+            "wall_ns": 95069558,
+            "oracle_cpu_ns": 4714603
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 21564,
+            "cpu_ns": 12447908,
+            "client_cpu_ns": 2778850,
+            "server_cpu_ns": 9669058,
+            "wall_ns": 13285323,
+            "oracle_cpu_ns": 2012710
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 21256,
+            "cpu_ns": 15102093,
+            "client_cpu_ns": 2186628,
+            "server_cpu_ns": 12915465,
+            "wall_ns": 13763770,
+            "oracle_cpu_ns": 1958069
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 21256,
+            "cpu_ns": 11983677,
+            "client_cpu_ns": 2292925,
+            "server_cpu_ns": 9690752,
+            "wall_ns": 12533724,
+            "oracle_cpu_ns": 1955455
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 21256,
+            "cpu_ns": 8983219,
+            "client_cpu_ns": 2577498,
+            "server_cpu_ns": 6405721,
+            "wall_ns": 9294300,
+            "oracle_cpu_ns": 2443489
+          }
+        },
+        "32": {
+          "tuned_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 115215,
+            "cpu_ns": 203919640,
+            "client_cpu_ns": 37480139,
+            "server_cpu_ns": 166439501,
+            "wall_ns": 218638356,
+            "oracle_cpu_ns": 7382823
+          },
+          "projected_arf_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 143469,
+            "cpu_ns": 217895974,
+            "client_cpu_ns": 35274339,
+            "server_cpu_ns": 182621635,
+            "wall_ns": 224948305,
+            "oracle_cpu_ns": 7544014
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 39458,
+            "cpu_ns": 20853368,
+            "client_cpu_ns": 4763145,
+            "server_cpu_ns": 16090223,
+            "wall_ns": 21125369,
+            "oracle_cpu_ns": 4465251
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 39458,
+            "cpu_ns": 20432433,
+            "client_cpu_ns": 4118516,
+            "server_cpu_ns": 16313917,
+            "wall_ns": 20925499,
+            "oracle_cpu_ns": 3405046
+          },
+          "raw_conventional_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 143469,
+            "cpu_ns": 177156357,
+            "client_cpu_ns": 37862062,
+            "server_cpu_ns": 139294295,
+            "wall_ns": 186398850,
+            "oracle_cpu_ns": 8323289
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 39458,
+            "cpu_ns": 17553018,
+            "client_cpu_ns": 4250454,
+            "server_cpu_ns": 13302564,
+            "wall_ns": 18035589,
+            "oracle_cpu_ns": 3494929
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 38352,
+            "cpu_ns": 17827622,
+            "client_cpu_ns": 3529100,
+            "server_cpu_ns": 14298522,
+            "wall_ns": 18328375,
+            "oracle_cpu_ns": 4840271
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 38352,
+            "cpu_ns": 15816104,
+            "client_cpu_ns": 2977360,
+            "server_cpu_ns": 12838744,
+            "wall_ns": 16539469,
+            "oracle_cpu_ns": 3650116
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 38352,
+            "cpu_ns": 13043395,
+            "client_cpu_ns": 3151686,
+            "server_cpu_ns": 9891709,
+            "wall_ns": 13564823,
+            "oracle_cpu_ns": 3391287
+          }
+        }
+      }
+    },
+    {
+      "workload": "high_alert",
+      "nodes": 512,
+      "scopes": 8,
+      "repeats": 1,
+      "oracle_build_cpu_ns": 2022368006,
+      "oracle_passed_consumers": 3816,
+      "ingestion": {
+        "source": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112213,
+          "cpu_ns": 36413670,
+          "client_cpu_ns": 6332835,
+          "server_cpu_ns": 30080835,
+          "wall_ns": 36754715,
+          "oracle_cpu_ns": 0
+        },
+        "shared_arf": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112213,
+          "cpu_ns": 42103971,
+          "client_cpu_ns": 4791115,
+          "server_cpu_ns": 37312856,
+          "wall_ns": 43525906,
+          "oracle_cpu_ns": 0
+        },
+        "shared_projected": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112213,
+          "cpu_ns": 39725969,
+          "client_cpu_ns": 5431267,
+          "server_cpu_ns": 34294702,
+          "wall_ns": 40222216,
+          "oracle_cpu_ns": 0
+        },
+        "shared_raw": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112213,
+          "cpu_ns": 36853902,
+          "client_cpu_ns": 7359518,
+          "server_cpu_ns": 29494384,
+          "wall_ns": 37258331,
+          "oracle_cpu_ns": 0
+        }
+      },
+      "levels": {
+        "1": {
+          "tuned_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 180526,
+            "cpu_ns": 24210034,
+            "client_cpu_ns": 4023568,
+            "server_cpu_ns": 20186466,
+            "wall_ns": 24737640,
+            "oracle_cpu_ns": 1100845
+          },
+          "projected_arf_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 181446,
+            "cpu_ns": 22112287,
+            "client_cpu_ns": 3413119,
+            "server_cpu_ns": 18699168,
+            "wall_ns": 22562729,
+            "oracle_cpu_ns": 1388233
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 181446,
+            "cpu_ns": 22782771,
+            "client_cpu_ns": 3880422,
+            "server_cpu_ns": 18902349,
+            "wall_ns": 23295033,
+            "oracle_cpu_ns": 1227264
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 181446,
+            "cpu_ns": 25292060,
+            "client_cpu_ns": 3344437,
+            "server_cpu_ns": 21947623,
+            "wall_ns": 26156797,
+            "oracle_cpu_ns": 1261694
+          },
+          "raw_conventional_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 181446,
+            "cpu_ns": 19656152,
+            "client_cpu_ns": 3220242,
+            "server_cpu_ns": 16435910,
+            "wall_ns": 20181717,
+            "oracle_cpu_ns": 1224636
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 181446,
+            "cpu_ns": 20262746,
+            "client_cpu_ns": 4408021,
+            "server_cpu_ns": 15854725,
+            "wall_ns": 21734195,
+            "oracle_cpu_ns": 1357537
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 182201,
+            "cpu_ns": 21518364,
+            "client_cpu_ns": 3610753,
+            "server_cpu_ns": 17907611,
+            "wall_ns": 22040467,
+            "oracle_cpu_ns": 1210897
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 182201,
+            "cpu_ns": 23287791,
+            "client_cpu_ns": 3573343,
+            "server_cpu_ns": 19714448,
+            "wall_ns": 23811069,
+            "oracle_cpu_ns": 1198410
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 182201,
+            "cpu_ns": 19011905,
+            "client_cpu_ns": 3675302,
+            "server_cpu_ns": 15336603,
+            "wall_ns": 19478936,
+            "oracle_cpu_ns": 1212439
+          }
+        },
+        "4": {
+          "tuned_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 713903,
+            "cpu_ns": 81210629,
+            "client_cpu_ns": 13790596,
+            "server_cpu_ns": 67420033,
+            "wall_ns": 83093073,
+            "oracle_cpu_ns": 4722512
+          },
+          "projected_arf_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 717566,
+            "cpu_ns": 84451222,
+            "client_cpu_ns": 14434123,
+            "server_cpu_ns": 70017099,
+            "wall_ns": 85838577,
+            "oracle_cpu_ns": 4620989
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 616764,
+            "cpu_ns": 60444787,
+            "client_cpu_ns": 9520637,
+            "server_cpu_ns": 50924150,
+            "wall_ns": 60868692,
+            "oracle_cpu_ns": 4491078
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 616764,
+            "cpu_ns": 64711856,
+            "client_cpu_ns": 8713950,
+            "server_cpu_ns": 55997906,
+            "wall_ns": 64999893,
+            "oracle_cpu_ns": 4101913
+          },
+          "raw_conventional_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 717566,
+            "cpu_ns": 77007271,
+            "client_cpu_ns": 18068615,
+            "server_cpu_ns": 58938656,
+            "wall_ns": 78836012,
+            "oracle_cpu_ns": 6269437
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 616764,
+            "cpu_ns": 54886350,
+            "client_cpu_ns": 8845617,
+            "server_cpu_ns": 46040733,
+            "wall_ns": 55280190,
+            "oracle_cpu_ns": 4596125
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 301905,
+            "cpu_ns": 34846025,
+            "client_cpu_ns": 5137468,
+            "server_cpu_ns": 29708557,
+            "wall_ns": 35345656,
+            "oracle_cpu_ns": 4572319
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 301905,
+            "cpu_ns": 34882580,
+            "client_cpu_ns": 5281774,
+            "server_cpu_ns": 29600806,
+            "wall_ns": 35663939,
+            "oracle_cpu_ns": 4673463
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 301905,
+            "cpu_ns": 32092064,
+            "client_cpu_ns": 5926360,
+            "server_cpu_ns": 26165704,
+            "wall_ns": 32518278,
+            "oracle_cpu_ns": 5102515
+          }
+        },
+        "16": {
+          "tuned_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 2833579,
+            "cpu_ns": 330691795,
+            "client_cpu_ns": 54264071,
+            "server_cpu_ns": 276427724,
+            "wall_ns": 336263944,
+            "oracle_cpu_ns": 20684086
+          },
+          "projected_arf_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 2848225,
+            "cpu_ns": 328608156,
+            "client_cpu_ns": 51808308,
+            "server_cpu_ns": 276799848,
+            "wall_ns": 335578171,
+            "oracle_cpu_ns": 19296924
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 2346288,
+            "cpu_ns": 218349537,
+            "client_cpu_ns": 32751834,
+            "server_cpu_ns": 185597703,
+            "wall_ns": 218171947,
+            "oracle_cpu_ns": 23058994
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 2346288,
+            "cpu_ns": 215096761,
+            "client_cpu_ns": 34991483,
+            "server_cpu_ns": 180105278,
+            "wall_ns": 214923875,
+            "oracle_cpu_ns": 17890538
+          },
+          "raw_conventional_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 2848225,
+            "cpu_ns": 287682674,
+            "client_cpu_ns": 51959123,
+            "server_cpu_ns": 235723551,
+            "wall_ns": 293685679,
+            "oracle_cpu_ns": 19136000
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 2346288,
+            "cpu_ns": 222686382,
+            "client_cpu_ns": 35195469,
+            "server_cpu_ns": 187490913,
+            "wall_ns": 224589185,
+            "oracle_cpu_ns": 19922827
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 533782,
+            "cpu_ns": 52557700,
+            "client_cpu_ns": 8840548,
+            "server_cpu_ns": 43717152,
+            "wall_ns": 52963718,
+            "oracle_cpu_ns": 17738061
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 533782,
+            "cpu_ns": 53717892,
+            "client_cpu_ns": 9686605,
+            "server_cpu_ns": 44031287,
+            "wall_ns": 54075429,
+            "oracle_cpu_ns": 17206901
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 533782,
+            "cpu_ns": 51994587,
+            "client_cpu_ns": 9070077,
+            "server_cpu_ns": 42924510,
+            "wall_ns": 52117416,
+            "oracle_cpu_ns": 16781361
+          }
+        },
+        "32": {
+          "tuned_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 5672980,
+            "cpu_ns": 604551116,
+            "client_cpu_ns": 103476798,
+            "server_cpu_ns": 501074318,
+            "wall_ns": 613939014,
+            "oracle_cpu_ns": 39822045
+          },
+          "projected_arf_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 5702276,
+            "cpu_ns": 633066296,
+            "client_cpu_ns": 112838362,
+            "server_cpu_ns": 520227934,
+            "wall_ns": 639370801,
+            "oracle_cpu_ns": 39007566
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 4730373,
+            "cpu_ns": 457493318,
+            "client_cpu_ns": 78692118,
+            "server_cpu_ns": 378801200,
+            "wall_ns": 456053957,
+            "oracle_cpu_ns": 36972143
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 4730373,
+            "cpu_ns": 478229946,
+            "client_cpu_ns": 77035680,
+            "server_cpu_ns": 401194266,
+            "wall_ns": 480391912,
+            "oracle_cpu_ns": 50286515
+          },
+          "raw_conventional_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 5702276,
+            "cpu_ns": 568125178,
+            "client_cpu_ns": 109421463,
+            "server_cpu_ns": 458703715,
+            "wall_ns": 578539907,
+            "oracle_cpu_ns": 41067527
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 4730373,
+            "cpu_ns": 439586864,
+            "client_cpu_ns": 71788096,
+            "server_cpu_ns": 367798768,
+            "wall_ns": 438979012,
+            "oracle_cpu_ns": 37893642
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 647143,
+            "cpu_ns": 70877647,
+            "client_cpu_ns": 12473291,
+            "server_cpu_ns": 58404356,
+            "wall_ns": 71358914,
+            "oracle_cpu_ns": 35270579
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 647143,
+            "cpu_ns": 76661348,
+            "client_cpu_ns": 13672714,
+            "server_cpu_ns": 62988634,
+            "wall_ns": 76970146,
+            "oracle_cpu_ns": 34236519
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 647143,
+            "cpu_ns": 66356901,
+            "client_cpu_ns": 13685932,
+            "server_cpu_ns": 52670969,
+            "wall_ns": 66618593,
+            "oracle_cpu_ns": 45500408
+          }
+        }
+      }
+    },
+    {
+      "workload": "full_retrieval",
+      "nodes": 512,
+      "scopes": 8,
+      "repeats": 1,
+      "oracle_build_cpu_ns": 66790728,
+      "oracle_passed_consumers": 3816,
+      "ingestion": {
+        "source": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 23489223,
+          "client_cpu_ns": 5678354,
+          "server_cpu_ns": 17810869,
+          "wall_ns": 24066960,
+          "oracle_cpu_ns": 0
+        },
+        "shared_arf": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 33307766,
+          "client_cpu_ns": 6684339,
+          "server_cpu_ns": 26623427,
+          "wall_ns": 34128231,
+          "oracle_cpu_ns": 0
+        },
+        "shared_projected": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 30972866,
+          "client_cpu_ns": 5197589,
+          "server_cpu_ns": 25775277,
+          "wall_ns": 31443291,
+          "oracle_cpu_ns": 0
+        },
+        "shared_raw": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 1112210,
+          "cpu_ns": 29074265,
+          "client_cpu_ns": 5873424,
+          "server_cpu_ns": 23200841,
+          "wall_ns": 31460144,
+          "oracle_cpu_ns": 0
+        }
+      },
+      "levels": {
+        "1": {
+          "tuned_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 628159,
+            "cpu_ns": 63298015,
+            "client_cpu_ns": 9552564,
+            "server_cpu_ns": 53745451,
+            "wall_ns": 63649174,
+            "oracle_cpu_ns": 4075182
+          },
+          "projected_arf_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 629061,
+            "cpu_ns": 66328741,
+            "client_cpu_ns": 9479879,
+            "server_cpu_ns": 56848862,
+            "wall_ns": 66634043,
+            "oracle_cpu_ns": 4735301
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 629061,
+            "cpu_ns": 66801582,
+            "client_cpu_ns": 10175241,
+            "server_cpu_ns": 56626341,
+            "wall_ns": 67335060,
+            "oracle_cpu_ns": 4366135
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 629061,
+            "cpu_ns": 81015216,
+            "client_cpu_ns": 12580913,
+            "server_cpu_ns": 68434303,
+            "wall_ns": 81570313,
+            "oracle_cpu_ns": 4810503
+          },
+          "raw_conventional_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 629061,
+            "cpu_ns": 60956526,
+            "client_cpu_ns": 9187039,
+            "server_cpu_ns": 51769487,
+            "wall_ns": 61312589,
+            "oracle_cpu_ns": 4118454
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 629061,
+            "cpu_ns": 63610385,
+            "client_cpu_ns": 9194275,
+            "server_cpu_ns": 54416110,
+            "wall_ns": 63785386,
+            "oracle_cpu_ns": 4010436
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 630836,
+            "cpu_ns": 64492644,
+            "client_cpu_ns": 9814626,
+            "server_cpu_ns": 54678018,
+            "wall_ns": 66058307,
+            "oracle_cpu_ns": 4339042
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 630836,
+            "cpu_ns": 82649341,
+            "client_cpu_ns": 10743492,
+            "server_cpu_ns": 71905849,
+            "wall_ns": 82954852,
+            "oracle_cpu_ns": 3989064
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 630836,
+            "cpu_ns": 68004514,
+            "client_cpu_ns": 10787699,
+            "server_cpu_ns": 57216815,
+            "wall_ns": 68287583,
+            "oracle_cpu_ns": 4424401
+          }
+        },
+        "4": {
+          "tuned_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 2512636,
+            "cpu_ns": 255887118,
+            "client_cpu_ns": 37694543,
+            "server_cpu_ns": 218192575,
+            "wall_ns": 259550263,
+            "oracle_cpu_ns": 15866087
+          },
+          "projected_arf_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 2516244,
+            "cpu_ns": 239138111,
+            "client_cpu_ns": 36456871,
+            "server_cpu_ns": 202681240,
+            "wall_ns": 239914824,
+            "oracle_cpu_ns": 15286440
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 2500029,
+            "cpu_ns": 215371254,
+            "client_cpu_ns": 32373617,
+            "server_cpu_ns": 182997637,
+            "wall_ns": 215377182,
+            "oracle_cpu_ns": 15286651
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 2500029,
+            "cpu_ns": 264776298,
+            "client_cpu_ns": 44472550,
+            "server_cpu_ns": 220303748,
+            "wall_ns": 264021623,
+            "oracle_cpu_ns": 16229271
+          },
+          "raw_conventional_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 2516244,
+            "cpu_ns": 232651890,
+            "client_cpu_ns": 39130479,
+            "server_cpu_ns": 193521411,
+            "wall_ns": 233362436,
+            "oracle_cpu_ns": 15306565
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 2500029,
+            "cpu_ns": 213964437,
+            "client_cpu_ns": 31001731,
+            "server_cpu_ns": 182962706,
+            "wall_ns": 213856509,
+            "oracle_cpu_ns": 15704511
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 672348,
+            "cpu_ns": 72235017,
+            "client_cpu_ns": 13908053,
+            "server_cpu_ns": 58326964,
+            "wall_ns": 72764867,
+            "oracle_cpu_ns": 16852696
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 672348,
+            "cpu_ns": 70526069,
+            "client_cpu_ns": 10750933,
+            "server_cpu_ns": 59775136,
+            "wall_ns": 72260605,
+            "oracle_cpu_ns": 14610416
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 672348,
+            "cpu_ns": 75801497,
+            "client_cpu_ns": 15659341,
+            "server_cpu_ns": 60142156,
+            "wall_ns": 75088496,
+            "oracle_cpu_ns": 16757684
+          }
+        },
+        "16": {
+          "tuned_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 10050544,
+            "cpu_ns": 943374027,
+            "client_cpu_ns": 147090595,
+            "server_cpu_ns": 796283432,
+            "wall_ns": 947370974,
+            "oracle_cpu_ns": 63958502
+          },
+          "projected_arf_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 10064976,
+            "cpu_ns": 977013586,
+            "client_cpu_ns": 151652083,
+            "server_cpu_ns": 825361503,
+            "wall_ns": 980556512,
+            "oracle_cpu_ns": 64054662
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 9983485,
+            "cpu_ns": 821230897,
+            "client_cpu_ns": 116879206,
+            "server_cpu_ns": 704351691,
+            "wall_ns": 820102496,
+            "oracle_cpu_ns": 62904343
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 9983485,
+            "cpu_ns": 834595293,
+            "client_cpu_ns": 123995613,
+            "server_cpu_ns": 710599680,
+            "wall_ns": 834364099,
+            "oracle_cpu_ns": 61500868
+          },
+          "raw_conventional_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 10064976,
+            "cpu_ns": 923729310,
+            "client_cpu_ns": 146103430,
+            "server_cpu_ns": 777625880,
+            "wall_ns": 927027339,
+            "oracle_cpu_ns": 61870827
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 9983485,
+            "cpu_ns": 860097007,
+            "client_cpu_ns": 114777843,
+            "server_cpu_ns": 745319164,
+            "wall_ns": 859479806,
+            "oracle_cpu_ns": 63524226
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 837849,
+            "cpu_ns": 70386500,
+            "client_cpu_ns": 13147683,
+            "server_cpu_ns": 57238817,
+            "wall_ns": 70694291,
+            "oracle_cpu_ns": 54503167
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 837849,
+            "cpu_ns": 73070145,
+            "client_cpu_ns": 13612951,
+            "server_cpu_ns": 59457194,
+            "wall_ns": 74333161,
+            "oracle_cpu_ns": 57889848
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 837849,
+            "cpu_ns": 70103692,
+            "client_cpu_ns": 14781231,
+            "server_cpu_ns": 55322461,
+            "wall_ns": 70138901,
+            "oracle_cpu_ns": 56547601
+          }
+        },
+        "32": {
+          "tuned_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 20101088,
+            "cpu_ns": 1891939822,
+            "client_cpu_ns": 297460593,
+            "server_cpu_ns": 1594479229,
+            "wall_ns": 1898858042,
+            "oracle_cpu_ns": 125995233
+          },
+          "projected_arf_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 20129952,
+            "cpu_ns": 1987559088,
+            "client_cpu_ns": 303843030,
+            "server_cpu_ns": 1683716058,
+            "wall_ns": 1994840246,
+            "oracle_cpu_ns": 128692808
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 19961489,
+            "cpu_ns": 1693265610,
+            "client_cpu_ns": 237043361,
+            "server_cpu_ns": 1456222249,
+            "wall_ns": 1689266380,
+            "oracle_cpu_ns": 119852622
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 19961489,
+            "cpu_ns": 1726113796,
+            "client_cpu_ns": 228208198,
+            "server_cpu_ns": 1497905598,
+            "wall_ns": 1724407369,
+            "oracle_cpu_ns": 121751242
+          },
+          "raw_conventional_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 20129952,
+            "cpu_ns": 1921000915,
+            "client_cpu_ns": 308738917,
+            "server_cpu_ns": 1612261998,
+            "wall_ns": 1926177071,
+            "oracle_cpu_ns": 125542675
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 19961489,
+            "cpu_ns": 1674074041,
+            "client_cpu_ns": 226198414,
+            "server_cpu_ns": 1447875627,
+            "wall_ns": 1668928916,
+            "oracle_cpu_ns": 145137756
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 1058370,
+            "cpu_ns": 81534379,
+            "client_cpu_ns": 17663678,
+            "server_cpu_ns": 63870701,
+            "wall_ns": 81818007,
+            "oracle_cpu_ns": 135635212
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 1058370,
+            "cpu_ns": 105409221,
+            "client_cpu_ns": 17042997,
+            "server_cpu_ns": 88366224,
+            "wall_ns": 105636252,
+            "oracle_cpu_ns": 133136102
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 1058370,
+            "cpu_ns": 78220179,
+            "client_cpu_ns": 16003318,
+            "server_cpu_ns": 62216861,
+            "wall_ns": 81294189,
+            "oracle_cpu_ns": 111694992
+          }
+        }
+      }
+    },
+    {
+      "workload": "small_records",
+      "nodes": 512,
+      "scopes": 8,
+      "repeats": 1,
+      "oracle_build_cpu_ns": 70070820,
+      "oracle_passed_consumers": 3816,
+      "ingestion": {
+        "source": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 80018,
+          "cpu_ns": 9316626,
+          "client_cpu_ns": 1834585,
+          "server_cpu_ns": 7482041,
+          "wall_ns": 10165305,
+          "oracle_cpu_ns": 0
+        },
+        "shared_arf": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 80018,
+          "cpu_ns": 17085274,
+          "client_cpu_ns": 2160940,
+          "server_cpu_ns": 14924334,
+          "wall_ns": 17921248,
+          "oracle_cpu_ns": 0
+        },
+        "shared_projected": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 80018,
+          "cpu_ns": 14724315,
+          "client_cpu_ns": 2151075,
+          "server_cpu_ns": 12573240,
+          "wall_ns": 15385692,
+          "oracle_cpu_ns": 0
+        },
+        "shared_raw": {
+          "requests": 8,
+          "consumers": 0,
+          "wire_bytes": 80018,
+          "cpu_ns": 10991046,
+          "client_cpu_ns": 2391030,
+          "server_cpu_ns": 8600016,
+          "wall_ns": 11664457,
+          "oracle_cpu_ns": 0
+        }
+      },
+      "levels": {
+        "1": {
+          "tuned_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 3665,
+            "cpu_ns": 5600926,
+            "client_cpu_ns": 1563782,
+            "server_cpu_ns": 4037144,
+            "wall_ns": 6279274,
+            "oracle_cpu_ns": 147728
+          },
+          "projected_arf_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4547,
+            "cpu_ns": 7180370,
+            "client_cpu_ns": 1088865,
+            "server_cpu_ns": 6091505,
+            "wall_ns": 7585564,
+            "oracle_cpu_ns": 197362
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4547,
+            "cpu_ns": 9824225,
+            "client_cpu_ns": 1412548,
+            "server_cpu_ns": 8411677,
+            "wall_ns": 9887147,
+            "oracle_cpu_ns": 307024
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4547,
+            "cpu_ns": 7529458,
+            "client_cpu_ns": 1112661,
+            "server_cpu_ns": 6416797,
+            "wall_ns": 8029403,
+            "oracle_cpu_ns": 174901
+          },
+          "raw_conventional_serial": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4547,
+            "cpu_ns": 5046797,
+            "client_cpu_ns": 1096580,
+            "server_cpu_ns": 3950217,
+            "wall_ns": 5422501,
+            "oracle_cpu_ns": 298534
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4547,
+            "cpu_ns": 5100124,
+            "client_cpu_ns": 1287633,
+            "server_cpu_ns": 3812491,
+            "wall_ns": 5576294,
+            "oracle_cpu_ns": 179486
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4787,
+            "cpu_ns": 7502735,
+            "client_cpu_ns": 1535895,
+            "server_cpu_ns": 5966840,
+            "wall_ns": 7955370,
+            "oracle_cpu_ns": 176290
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4787,
+            "cpu_ns": 7361933,
+            "client_cpu_ns": 1421131,
+            "server_cpu_ns": 5940802,
+            "wall_ns": 7926631,
+            "oracle_cpu_ns": 157444
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 8,
+            "wire_bytes": 4787,
+            "cpu_ns": 4689993,
+            "client_cpu_ns": 1090769,
+            "server_cpu_ns": 3599224,
+            "wall_ns": 5132450,
+            "oracle_cpu_ns": 165245
+          }
+        },
+        "4": {
+          "tuned_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 14660,
+            "cpu_ns": 18389736,
+            "client_cpu_ns": 3887772,
+            "server_cpu_ns": 14501964,
+            "wall_ns": 20592175,
+            "oracle_cpu_ns": 671057
+          },
+          "projected_arf_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 18184,
+            "cpu_ns": 26668255,
+            "client_cpu_ns": 4949696,
+            "server_cpu_ns": 21718559,
+            "wall_ns": 28731127,
+            "oracle_cpu_ns": 735521
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8164,
+            "cpu_ns": 7391799,
+            "client_cpu_ns": 1275235,
+            "server_cpu_ns": 6116564,
+            "wall_ns": 8087595,
+            "oracle_cpu_ns": 445574
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8164,
+            "cpu_ns": 7466930,
+            "client_cpu_ns": 1641067,
+            "server_cpu_ns": 5825863,
+            "wall_ns": 7906565,
+            "oracle_cpu_ns": 554814
+          },
+          "raw_conventional_serial": {
+            "requests": 32,
+            "consumers": 32,
+            "wire_bytes": 18184,
+            "cpu_ns": 17763645,
+            "client_cpu_ns": 4399873,
+            "server_cpu_ns": 13363772,
+            "wall_ns": 18988294,
+            "oracle_cpu_ns": 652253
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8164,
+            "cpu_ns": 5013777,
+            "client_cpu_ns": 1238250,
+            "server_cpu_ns": 3775527,
+            "wall_ns": 5406806,
+            "oracle_cpu_ns": 452062
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8384,
+            "cpu_ns": 8105270,
+            "client_cpu_ns": 1226946,
+            "server_cpu_ns": 6878324,
+            "wall_ns": 8745760,
+            "oracle_cpu_ns": 412413
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8384,
+            "cpu_ns": 8948218,
+            "client_cpu_ns": 1429392,
+            "server_cpu_ns": 7518826,
+            "wall_ns": 9330405,
+            "oracle_cpu_ns": 382789
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 32,
+            "wire_bytes": 8384,
+            "cpu_ns": 5132639,
+            "client_cpu_ns": 1299098,
+            "server_cpu_ns": 3833541,
+            "wall_ns": 5378946,
+            "oracle_cpu_ns": 392556
+          }
+        },
+        "16": {
+          "tuned_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 58644,
+            "cpu_ns": 61646331,
+            "client_cpu_ns": 14885479,
+            "server_cpu_ns": 46760852,
+            "wall_ns": 64871850,
+            "oracle_cpu_ns": 2475293
+          },
+          "projected_arf_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 72712,
+            "cpu_ns": 102869882,
+            "client_cpu_ns": 19006709,
+            "server_cpu_ns": 83863173,
+            "wall_ns": 107680401,
+            "oracle_cpu_ns": 2792530
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 22002,
+            "cpu_ns": 8965774,
+            "client_cpu_ns": 1724190,
+            "server_cpu_ns": 7241584,
+            "wall_ns": 9191297,
+            "oracle_cpu_ns": 1162286
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 22002,
+            "cpu_ns": 10467134,
+            "client_cpu_ns": 2299015,
+            "server_cpu_ns": 8168119,
+            "wall_ns": 10686737,
+            "oracle_cpu_ns": 1308774
+          },
+          "raw_conventional_serial": {
+            "requests": 128,
+            "consumers": 128,
+            "wire_bytes": 72712,
+            "cpu_ns": 63497188,
+            "client_cpu_ns": 16182718,
+            "server_cpu_ns": 47314470,
+            "wall_ns": 67100960,
+            "oracle_cpu_ns": 3191488
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 22002,
+            "cpu_ns": 7160162,
+            "client_cpu_ns": 1819151,
+            "server_cpu_ns": 5341011,
+            "wall_ns": 7600186,
+            "oracle_cpu_ns": 1079373
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 22094,
+            "cpu_ns": 8694600,
+            "client_cpu_ns": 1937465,
+            "server_cpu_ns": 6757135,
+            "wall_ns": 9014649,
+            "oracle_cpu_ns": 1256787
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 22094,
+            "cpu_ns": 9496600,
+            "client_cpu_ns": 1780982,
+            "server_cpu_ns": 7715618,
+            "wall_ns": 10026752,
+            "oracle_cpu_ns": 1093606
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 128,
+            "wire_bytes": 22094,
+            "cpu_ns": 5766090,
+            "client_cpu_ns": 1755344,
+            "server_cpu_ns": 4010746,
+            "wall_ns": 6064273,
+            "oracle_cpu_ns": 1309545
+          }
+        },
+        "32": {
+          "tuned_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 117282,
+            "cpu_ns": 125033143,
+            "client_cpu_ns": 33063484,
+            "server_cpu_ns": 91969659,
+            "wall_ns": 132243246,
+            "oracle_cpu_ns": 5557018
+          },
+          "projected_arf_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 145416,
+            "cpu_ns": 193556118,
+            "client_cpu_ns": 32640391,
+            "server_cpu_ns": 160915727,
+            "wall_ns": 200198874,
+            "oracle_cpu_ns": 5734152
+          },
+          "projected_arf_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 40002,
+            "cpu_ns": 13008737,
+            "client_cpu_ns": 3032914,
+            "server_cpu_ns": 9975823,
+            "wall_ns": 13413794,
+            "oracle_cpu_ns": 2729465
+          },
+          "projected_conventional_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 40002,
+            "cpu_ns": 16289649,
+            "client_cpu_ns": 2645268,
+            "server_cpu_ns": 13644381,
+            "wall_ns": 16701377,
+            "oracle_cpu_ns": 2128001
+          },
+          "raw_conventional_serial": {
+            "requests": 256,
+            "consumers": 256,
+            "wire_bytes": 145416,
+            "cpu_ns": 129718852,
+            "client_cpu_ns": 32139753,
+            "server_cpu_ns": 97579099,
+            "wall_ns": 141989233,
+            "oracle_cpu_ns": 6018518
+          },
+          "raw_conventional_shared": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 40002,
+            "cpu_ns": 10643994,
+            "client_cpu_ns": 2425428,
+            "server_cpu_ns": 8218566,
+            "wall_ns": 11093186,
+            "oracle_cpu_ns": 2332713
+          },
+          "projected_arf_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 39896,
+            "cpu_ns": 11716251,
+            "client_cpu_ns": 2429779,
+            "server_cpu_ns": 9286472,
+            "wall_ns": 12051010,
+            "oracle_cpu_ns": 2175080
+          },
+          "projected_conventional_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 39896,
+            "cpu_ns": 13606481,
+            "client_cpu_ns": 2433321,
+            "server_cpu_ns": 11173160,
+            "wall_ns": 14227459,
+            "oracle_cpu_ns": 2349427
+          },
+          "raw_conventional_union": {
+            "requests": 8,
+            "consumers": 256,
+            "wire_bytes": 39896,
+            "cpu_ns": 8673138,
+            "client_cpu_ns": 2385292,
+            "server_cpu_ns": 6287846,
+            "wall_ns": 9131005,
+            "oracle_cpu_ns": 2403398
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # ARF-GTA | Allen Relay Fabric
 
+> **Research branch: adaptive cache/reference negotiation.** Preregistered experiment did not meet the go gates; production v0.3.0 unchanged. See [success/kill criteria](docs/ARF_NEGOTIATION_SUCCESS_CRITERIA_2026-12-17.md), [measured results](validation/2026-12-17/adaptive-negotiation/README.md) and [prior freshness results](validation/2026-12-17/fresh-broker/README.md).
+
 **Principal researcher: Greg Thomas Allen (GTA)**  
 **Current imported prototype: v0.3.0 | Preserved baseline: v0.2.0**
 
@@ -13,7 +15,7 @@ ARF-GTA is an independent research program, not QuasarOS, a production security 
 | --- | --- |
 | [relayfabric/](relayfabric/) | Original v0.3.0 Python implementation |
 | [adapters/](adapters/) | Node.js interoperability clients |
-| [tests/](tests/) | Original 22 tests + independent evaluation tests; 32 passed |
+| [tests/](tests/) | Original and independent research tests; 57 passed |
 | [evaluation/](evaluation/) | Independent contract oracle, tuned direct SQL source and controlled proof harness |
 | [results/](results/) | Original captured and historical synthetic results |
 | [docs/SPEC.md](docs/SPEC.md) | v0.3 technical specification |

@@ -1,0 +1,132 @@
+
+==  telemetry
+ARF median unprofiled CPU/ms per query 9.7796 profile total 0.697
+process                                        64 self=    3.45 ms  incl=  695.12 ms  service.py:58
+compressed                                    128 self=    0.21 ms  incl=  329.42 ms  service.py:47
+compress                                      128 self=    0.16 ms  incl=  301.12 ms  gzip.py:619
+<built-in method zlib.compress>               128 self=  300.97 ms  incl=  300.97 ms  ~:0
+events_for_scope                               64 self=  121.18 ms  incl=  274.30 ms  core.py:89
+summary                                        64 self=    3.90 ms  incl=   85.77 ms  core.py:131
+encode                                       4288 self=    3.07 ms  incl=   66.83 ms  core.py:14
+dumps                                        4288 self=    4.14 ms  incl=   62.10 ms  __init__.py:183
+encode                                       4288 self=    3.55 ms  incl=   57.10 ms  encoder.py:183
+loads                                        4096 self=    4.08 ms  incl=   33.02 ms  __init__.py:299
+validate                                     4096 self=    6.54 ms  incl=   31.46 ms  core.py:23
+digest                                       8256 self=    3.47 ms  incl=   20.98 ms  core.py:17
+<method 'hexdigest' of '_hashlib.HASH' objects>   8256 self=    3.69 ms  incl=    3.69 ms  ~:0
+tuned source median unprofiled CPU/ms per query 0.6099 profile total 0.049
+process                                        64 self=    5.05 ms  incl=   39.75 ms  direct_source.py:49
+hashbytes                                    4160 self=    1.52 ms  incl=   10.18 ms  direct_source.py:13
+response                                       64 self=    0.08 ms  incl=    7.20 ms  wire.py:42
+compress                                       64 self=    0.04 ms  incl=    5.70 ms  gzip.py:619
+<built-in method zlib.compress>                64 self=    5.66 ms  incl=    5.66 ms  ~:0
+encode                                        128 self=    0.15 ms  incl=    3.20 ms  wire.py:17
+dumps                                         128 self=    0.34 ms  incl=    2.99 ms  __init__.py:183
+encode                                        128 self=    0.19 ms  incl=    2.61 ms  encoder.py:183
+<method 'hexdigest' of '_hashlib.HASH' objects>   4160 self=    1.59 ms  incl=    1.59 ms  ~:0
+
+==  compressible
+ARF median unprofiled CPU/ms per query 5.1576 profile total 0.4641
+process                                        64 self=    3.38 ms  incl=  462.98 ms  service.py:58
+events_for_scope                               64 self=  129.49 ms  incl=  295.75 ms  core.py:89
+summary                                        64 self=    4.75 ms  incl=  102.60 ms  core.py:131
+encode                                       4288 self=    2.38 ms  incl=   78.16 ms  core.py:14
+dumps                                        4288 self=    4.44 ms  incl=   72.55 ms  __init__.py:183
+encode                                       4288 self=    4.11 ms  incl=   67.11 ms  encoder.py:183
+compressed                                    128 self=    0.29 ms  incl=   59.45 ms  service.py:47
+loads                                        4096 self=    3.94 ms  incl=   33.15 ms  __init__.py:299
+validate                                     4096 self=    7.19 ms  incl=   32.47 ms  core.py:23
+compress                                      128 self=    0.14 ms  incl=   30.15 ms  gzip.py:619
+<built-in method zlib.compress>               128 self=   30.01 ms  incl=   30.01 ms  ~:0
+digest                                       8256 self=    6.51 ms  incl=   28.01 ms  core.py:17
+<method 'hexdigest' of '_hashlib.HASH' objects>   8256 self=    6.13 ms  incl=    6.13 ms  ~:0
+tuned source median unprofiled CPU/ms per query 0.5601 profile total 0.0437
+process                                        64 self=    5.66 ms  incl=   39.94 ms  direct_source.py:49
+hashbytes                                    4160 self=    1.50 ms  incl=    9.15 ms  direct_source.py:13
+response                                       64 self=    0.10 ms  incl=    3.30 ms  wire.py:42
+encode                                        128 self=    0.11 ms  incl=    3.04 ms  wire.py:17
+dumps                                         128 self=    0.25 ms  incl=    2.86 ms  __init__.py:183
+encode                                        128 self=    0.17 ms  incl=    2.57 ms  encoder.py:183
+compress                                       64 self=    0.03 ms  incl=    2.02 ms  gzip.py:619
+<built-in method zlib.compress>                64 self=    1.99 ms  incl=    1.99 ms  ~:0
+<method 'hexdigest' of '_hashlib.HASH' objects>   4160 self=    1.48 ms  incl=    1.48 ms  ~:0
+
+==  high_alert
+ARF median unprofiled CPU/ms per query 10.5747 profile total 0.7638
+process                                        64 self=    3.91 ms  incl=  762.40 ms  service.py:58
+compressed                                    128 self=    0.25 ms  incl=  389.20 ms  service.py:47
+compress                                      128 self=    0.18 ms  incl=  361.32 ms  gzip.py:619
+<built-in method zlib.compress>               128 self=  361.14 ms  incl=  361.14 ms  ~:0
+events_for_scope                               64 self=  123.49 ms  incl=  282.21 ms  core.py:89
+summary                                        64 self=    3.82 ms  incl=   84.62 ms  core.py:131
+encode                                       4288 self=    2.20 ms  incl=   64.60 ms  core.py:14
+dumps                                        4288 self=    4.21 ms  incl=   60.86 ms  __init__.py:183
+encode                                       4288 self=    3.73 ms  incl=   55.81 ms  encoder.py:183
+validate                                     4096 self=    6.23 ms  incl=   32.78 ms  core.py:23
+loads                                        4096 self=    3.93 ms  incl=   32.66 ms  __init__.py:299
+digest                                       8256 self=    3.34 ms  incl=   19.95 ms  core.py:17
+<method 'hexdigest' of '_hashlib.HASH' objects>   8256 self=    3.39 ms  incl=    3.39 ms  ~:0
+tuned source median unprofiled CPU/ms per query 1.8249 profile total 0.1348
+response                                       64 self=    0.13 ms  incl=   79.98 ms  wire.py:42
+compress                                       64 self=    0.06 ms  incl=   72.87 ms  gzip.py:619
+<built-in method zlib.compress>                64 self=   72.80 ms  incl=   72.80 ms  ~:0
+process                                        64 self=   11.12 ms  incl=   53.97 ms  direct_source.py:49
+loads                                        1140 self=    1.10 ms  incl=    9.79 ms  __init__.py:299
+hashbytes                                    4160 self=    1.41 ms  incl=    9.74 ms  direct_source.py:13
+encode                                        128 self=    0.20 ms  incl=    9.19 ms  wire.py:17
+dumps                                         128 self=    0.36 ms  incl=    8.85 ms  __init__.py:183
+encode                                        128 self=    0.30 ms  incl=    8.44 ms  encoder.py:183
+<method 'hexdigest' of '_hashlib.HASH' objects>   4160 self=    1.50 ms  incl=    1.50 ms  ~:0
+
+==  full_retrieval
+ARF median unprofiled CPU/ms per query 10.6806 profile total 0.6919
+process                                        64 self=    3.25 ms  incl=  690.09 ms  service.py:58
+compressed                                     64 self=    0.21 ms  incl=  317.24 ms  service.py:47
+compress                                       64 self=    0.15 ms  incl=  296.10 ms  gzip.py:619
+<built-in method zlib.compress>                64 self=  295.95 ms  incl=  295.95 ms  ~:0
+events_for_scope                               64 self=  119.56 ms  incl=  279.93 ms  core.py:89
+summary                                        64 self=    4.09 ms  incl=   86.87 ms  core.py:131
+encode                                       4224 self=    2.15 ms  incl=   59.51 ms  core.py:14
+dumps                                        4224 self=    4.44 ms  incl=   55.89 ms  __init__.py:183
+encode                                       4224 self=    3.37 ms  incl=   50.58 ms  encoder.py:183
+loads                                        4096 self=    4.30 ms  incl=   34.73 ms  __init__.py:299
+validate                                     4096 self=    6.80 ms  incl=   32.73 ms  core.py:23
+digest                                       8256 self=    3.68 ms  incl=   21.10 ms  core.py:17
+<method 'hexdigest' of '_hashlib.HASH' objects>   8256 self=    3.34 ms  incl=    3.34 ms  ~:0
+tuned source median unprofiled CPU/ms per query 5.9886 profile total 0.4324
+response                                       64 self=    0.19 ms  incl=  351.76 ms  wire.py:42
+compress                                       64 self=    0.09 ms  incl=  329.41 ms  gzip.py:619
+<built-in method zlib.compress>                64 self=  329.33 ms  incl=  329.33 ms  ~:0
+process                                        64 self=    4.94 ms  incl=   75.00 ms  direct_source.py:49
+loads                                        4096 self=    3.60 ms  incl=   31.40 ms  __init__.py:299
+encode                                        128 self=    0.17 ms  incl=   24.17 ms  wire.py:17
+dumps                                         128 self=    0.36 ms  incl=   23.56 ms  __init__.py:183
+encode                                        128 self=    0.30 ms  incl=   23.13 ms  encoder.py:183
+hashbytes                                    4160 self=    3.42 ms  incl=   13.41 ms  direct_source.py:13
+<method 'hexdigest' of '_hashlib.HASH' objects>   4160 self=    1.36 ms  incl=    1.36 ms  ~:0
+
+==  small_records
+ARF median unprofiled CPU/ms per query 1.0886 profile total 0.1264
+process                                        64 self=    1.91 ms  incl=  125.82 ms  service.py:58
+summary                                        64 self=    3.87 ms  incl=   56.41 ms  core.py:131
+events_for_scope                               64 self=   13.93 ms  incl=   49.77 ms  core.py:89
+encode                                       4288 self=    1.93 ms  incl=   29.43 ms  core.py:14
+dumps                                        4288 self=    3.87 ms  incl=   26.76 ms  __init__.py:183
+validate                                     4096 self=    5.89 ms  incl=   23.28 ms  core.py:23
+encode                                       4288 self=    4.17 ms  incl=   21.89 ms  encoder.py:183
+loads                                        4096 self=    3.79 ms  incl=   21.57 ms  __init__.py:299
+compressed                                    128 self=    0.13 ms  incl=   16.50 ms  service.py:47
+compress                                      128 self=    0.08 ms  incl=   10.71 ms  gzip.py:619
+<built-in method zlib.compress>               128 self=   10.62 ms  incl=   10.62 ms  ~:0
+digest                                       8256 self=    3.07 ms  incl=    8.50 ms  core.py:17
+<method 'hexdigest' of '_hashlib.HASH' objects>   8256 self=    2.55 ms  incl=    2.55 ms  ~:0
+tuned source median unprofiled CPU/ms per query 0.2406 profile total 0.0209
+process                                        64 self=    3.29 ms  incl=   18.56 ms  direct_source.py:49
+hashbytes                                    4160 self=    1.31 ms  incl=    3.56 ms  direct_source.py:13
+encode                                        128 self=    0.09 ms  incl=    2.43 ms  wire.py:17
+dumps                                         128 self=    0.17 ms  incl=    2.30 ms  __init__.py:183
+encode                                        128 self=    0.14 ms  incl=    2.09 ms  encoder.py:183
+response                                       64 self=    0.06 ms  incl=    2.04 ms  wire.py:42
+compress                                       64 self=    0.03 ms  incl=    1.20 ms  gzip.py:619
+<built-in method zlib.compress>                64 self=    1.17 ms  incl=    1.17 ms  ~:0
+<method 'hexdigest' of '_hashlib.HASH' objects>   4160 self=    1.05 ms  incl=    1.05 ms  ~:0

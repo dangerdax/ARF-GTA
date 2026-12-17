@@ -1,0 +1,582 @@
+{
+  "boundary": "instrumented in-process valid-query stage replay; process CPU; no socket/auth/metrics/ingest; timing probes and summary monkeypatch overhead included; each response byte-identical to original and checked against independent oracle",
+  "results": [
+    {
+      "workload": "telemetry",
+      "logical_sources": 4096,
+      "queries": 64,
+      "byte_identical_to_original": 64,
+      "oracle_passed": 64,
+      "sqlite_plan": [
+        [
+          4,
+          0,
+          224,
+          "SCAN events USING INDEX sqlite_autoindex_events_1"
+        ]
+      ],
+      "staged_cpu_ns": 691911583,
+      "stages": [
+        {
+          "stage": "direct_gzip",
+          "cpu_ns": 312073395,
+          "calls": 64,
+          "pct": 45.1031
+        },
+        {
+          "stage": "sqlite_read",
+          "cpu_ns": 244988772,
+          "calls": 64,
+          "pct": 35.4075
+        },
+        {
+          "stage": "summary_canonical_json",
+          "cpu_ns": 31767346,
+          "calls": 4160,
+          "pct": 4.5912
+        },
+        {
+          "stage": "observation_json_decode",
+          "cpu_ns": 25885413,
+          "calls": 4096,
+          "pct": 3.7411
+        },
+        {
+          "stage": "direct_json",
+          "cpu_ns": 21659037,
+          "calls": 64,
+          "pct": 3.1303
+        },
+        {
+          "stage": "observation_validate",
+          "cpu_ns": 15662594,
+          "calls": 4096,
+          "pct": 2.2637
+        },
+        {
+          "stage": "summary_other",
+          "cpu_ns": 12594463,
+          "calls": 64,
+          "pct": 1.8202
+        },
+        {
+          "stage": "raw_sha256",
+          "cpu_ns": 9751240,
+          "calls": 4096,
+          "pct": 1.4093
+        },
+        {
+          "stage": "summary_sha256",
+          "cpu_ns": 8919178,
+          "calls": 4160,
+          "pct": 1.2891
+        },
+        {
+          "stage": "relay_gzip",
+          "cpu_ns": 3957138,
+          "calls": 64,
+          "pct": 0.5719
+        },
+        {
+          "stage": "relay_json",
+          "cpu_ns": 1714638,
+          "calls": 64,
+          "pct": 0.2478
+        },
+        {
+          "stage": "relay_object_and_selection",
+          "cpu_ns": 892328,
+          "calls": 64,
+          "pct": 0.129
+        },
+        {
+          "stage": "route_decision",
+          "cpu_ns": 853648,
+          "calls": 64,
+          "pct": 0.1234
+        },
+        {
+          "stage": "query_id_checks",
+          "cpu_ns": 665731,
+          "calls": 64,
+          "pct": 0.0962
+        },
+        {
+          "stage": "frame",
+          "cpu_ns": 409603,
+          "calls": 64,
+          "pct": 0.0592
+        },
+        {
+          "stage": "response_envelope",
+          "cpu_ns": 66949,
+          "calls": 64,
+          "pct": 0.0097
+        },
+        {
+          "stage": "direct_object",
+          "cpu_ns": 50110,
+          "calls": 64,
+          "pct": 0.0072
+        }
+      ]
+    },
+    {
+      "workload": "compressible",
+      "logical_sources": 4096,
+      "queries": 64,
+      "byte_identical_to_original": 64,
+      "oracle_passed": 64,
+      "sqlite_plan": [
+        [
+          4,
+          0,
+          224,
+          "SCAN events USING INDEX sqlite_autoindex_events_1"
+        ]
+      ],
+      "staged_cpu_ns": 402246391,
+      "stages": [
+        {
+          "stage": "sqlite_read",
+          "cpu_ns": 249947921,
+          "calls": 64,
+          "pct": 62.138
+        },
+        {
+          "stage": "summary_canonical_json",
+          "cpu_ns": 30435449,
+          "calls": 4160,
+          "pct": 7.5664
+        },
+        {
+          "stage": "observation_json_decode",
+          "cpu_ns": 25215584,
+          "calls": 4096,
+          "pct": 6.2687
+        },
+        {
+          "stage": "direct_gzip",
+          "cpu_ns": 24631897,
+          "calls": 64,
+          "pct": 6.1236
+        },
+        {
+          "stage": "direct_json",
+          "cpu_ns": 21193384,
+          "calls": 64,
+          "pct": 5.2688
+        },
+        {
+          "stage": "observation_validate",
+          "cpu_ns": 15566660,
+          "calls": 4096,
+          "pct": 3.8699
+        },
+        {
+          "stage": "summary_other",
+          "cpu_ns": 11495112,
+          "calls": 64,
+          "pct": 2.8577
+        },
+        {
+          "stage": "raw_sha256",
+          "cpu_ns": 9527859,
+          "calls": 4096,
+          "pct": 2.3687
+        },
+        {
+          "stage": "summary_sha256",
+          "cpu_ns": 8702518,
+          "calls": 4160,
+          "pct": 2.1635
+        },
+        {
+          "stage": "relay_gzip",
+          "cpu_ns": 1964066,
+          "calls": 64,
+          "pct": 0.4883
+        },
+        {
+          "stage": "relay_json",
+          "cpu_ns": 1171726,
+          "calls": 64,
+          "pct": 0.2913
+        },
+        {
+          "stage": "route_decision",
+          "cpu_ns": 776398,
+          "calls": 64,
+          "pct": 0.193
+        },
+        {
+          "stage": "query_id_checks",
+          "cpu_ns": 671811,
+          "calls": 64,
+          "pct": 0.167
+        },
+        {
+          "stage": "relay_object_and_selection",
+          "cpu_ns": 534769,
+          "calls": 64,
+          "pct": 0.1329
+        },
+        {
+          "stage": "frame",
+          "cpu_ns": 290666,
+          "calls": 64,
+          "pct": 0.0723
+        },
+        {
+          "stage": "response_envelope",
+          "cpu_ns": 68391,
+          "calls": 64,
+          "pct": 0.017
+        },
+        {
+          "stage": "direct_object",
+          "cpu_ns": 52180,
+          "calls": 64,
+          "pct": 0.013
+        }
+      ]
+    },
+    {
+      "workload": "high_alert",
+      "logical_sources": 4096,
+      "queries": 64,
+      "byte_identical_to_original": 64,
+      "oracle_passed": 64,
+      "sqlite_plan": [
+        [
+          4,
+          0,
+          224,
+          "SCAN events USING INDEX sqlite_autoindex_events_1"
+        ]
+      ],
+      "staged_cpu_ns": 756264564,
+      "stages": [
+        {
+          "stage": "direct_gzip",
+          "cpu_ns": 305467211,
+          "calls": 64,
+          "pct": 40.3916
+        },
+        {
+          "stage": "sqlite_read",
+          "cpu_ns": 245658106,
+          "calls": 64,
+          "pct": 32.4831
+        },
+        {
+          "stage": "relay_gzip",
+          "cpu_ns": 72341084,
+          "calls": 64,
+          "pct": 9.5656
+        },
+        {
+          "stage": "summary_canonical_json",
+          "cpu_ns": 31587315,
+          "calls": 4160,
+          "pct": 4.1768
+        },
+        {
+          "stage": "observation_json_decode",
+          "cpu_ns": 23051130,
+          "calls": 4096,
+          "pct": 3.048
+        },
+        {
+          "stage": "direct_json",
+          "cpu_ns": 21060210,
+          "calls": 64,
+          "pct": 2.7848
+        },
+        {
+          "stage": "observation_validate",
+          "cpu_ns": 16399465,
+          "calls": 4096,
+          "pct": 2.1685
+        },
+        {
+          "stage": "summary_other",
+          "cpu_ns": 11824296,
+          "calls": 64,
+          "pct": 1.5635
+        },
+        {
+          "stage": "raw_sha256",
+          "cpu_ns": 9372413,
+          "calls": 4096,
+          "pct": 1.2393
+        },
+        {
+          "stage": "summary_sha256",
+          "cpu_ns": 8782824,
+          "calls": 4160,
+          "pct": 1.1613
+        },
+        {
+          "stage": "relay_json",
+          "cpu_ns": 7153289,
+          "calls": 64,
+          "pct": 0.9459
+        },
+        {
+          "stage": "relay_object_and_selection",
+          "cpu_ns": 1114304,
+          "calls": 64,
+          "pct": 0.1473
+        },
+        {
+          "stage": "query_id_checks",
+          "cpu_ns": 981679,
+          "calls": 64,
+          "pct": 0.1298
+        },
+        {
+          "stage": "route_decision",
+          "cpu_ns": 894747,
+          "calls": 64,
+          "pct": 0.1183
+        },
+        {
+          "stage": "frame",
+          "cpu_ns": 439565,
+          "calls": 64,
+          "pct": 0.0581
+        },
+        {
+          "stage": "response_envelope",
+          "cpu_ns": 77654,
+          "calls": 64,
+          "pct": 0.0103
+        },
+        {
+          "stage": "direct_object",
+          "cpu_ns": 59272,
+          "calls": 64,
+          "pct": 0.0078
+        }
+      ]
+    },
+    {
+      "workload": "full_retrieval",
+      "logical_sources": 4096,
+      "queries": 64,
+      "byte_identical_to_original": 64,
+      "oracle_passed": 64,
+      "sqlite_plan": [
+        [
+          4,
+          0,
+          224,
+          "SCAN events USING INDEX sqlite_autoindex_events_1"
+        ]
+      ],
+      "staged_cpu_ns": 697202355,
+      "stages": [
+        {
+          "stage": "direct_gzip",
+          "cpu_ns": 307943403,
+          "calls": 64,
+          "pct": 44.1684
+        },
+        {
+          "stage": "sqlite_read",
+          "cpu_ns": 262390419,
+          "calls": 64,
+          "pct": 37.6348
+        },
+        {
+          "stage": "summary_canonical_json",
+          "cpu_ns": 31031988,
+          "calls": 4160,
+          "pct": 4.4509
+        },
+        {
+          "stage": "observation_json_decode",
+          "cpu_ns": 23383420,
+          "calls": 4096,
+          "pct": 3.3539
+        },
+        {
+          "stage": "direct_json",
+          "cpu_ns": 23070777,
+          "calls": 64,
+          "pct": 3.3091
+        },
+        {
+          "stage": "observation_validate",
+          "cpu_ns": 16468484,
+          "calls": 4096,
+          "pct": 2.3621
+        },
+        {
+          "stage": "summary_other",
+          "cpu_ns": 11174727,
+          "calls": 64,
+          "pct": 1.6028
+        },
+        {
+          "stage": "raw_sha256",
+          "cpu_ns": 10570250,
+          "calls": 4096,
+          "pct": 1.5161
+        },
+        {
+          "stage": "summary_sha256",
+          "cpu_ns": 9119551,
+          "calls": 4160,
+          "pct": 1.308
+        },
+        {
+          "stage": "query_id_checks",
+          "cpu_ns": 1319496,
+          "calls": 64,
+          "pct": 0.1893
+        },
+        {
+          "stage": "frame",
+          "cpu_ns": 601271,
+          "calls": 64,
+          "pct": 0.0862
+        },
+        {
+          "stage": "response_envelope",
+          "cpu_ns": 72733,
+          "calls": 64,
+          "pct": 0.0104
+        },
+        {
+          "stage": "direct_object",
+          "cpu_ns": 55836,
+          "calls": 64,
+          "pct": 0.008
+        }
+      ]
+    },
+    {
+      "workload": "small_records",
+      "logical_sources": 4096,
+      "queries": 64,
+      "byte_identical_to_original": 64,
+      "oracle_passed": 64,
+      "sqlite_plan": [
+        [
+          4,
+          0,
+          224,
+          "SCAN events USING INDEX sqlite_autoindex_events_1"
+        ]
+      ],
+      "staged_cpu_ns": 86245664,
+      "stages": [
+        {
+          "stage": "sqlite_read",
+          "cpu_ns": 20292693,
+          "calls": 64,
+          "pct": 23.5289
+        },
+        {
+          "stage": "summary_canonical_json",
+          "cpu_ns": 13932304,
+          "calls": 4160,
+          "pct": 16.1542
+        },
+        {
+          "stage": "observation_json_decode",
+          "cpu_ns": 12536756,
+          "calls": 4096,
+          "pct": 14.5361
+        },
+        {
+          "stage": "summary_other",
+          "cpu_ns": 8745192,
+          "calls": 64,
+          "pct": 10.1399
+        },
+        {
+          "stage": "observation_validate",
+          "cpu_ns": 7320574,
+          "calls": 4096,
+          "pct": 8.488
+        },
+        {
+          "stage": "direct_gzip",
+          "cpu_ns": 6568444,
+          "calls": 64,
+          "pct": 7.616
+        },
+        {
+          "stage": "direct_json",
+          "cpu_ns": 4459531,
+          "calls": 64,
+          "pct": 5.1707
+        },
+        {
+          "stage": "raw_sha256",
+          "cpu_ns": 3450184,
+          "calls": 4096,
+          "pct": 4.0004
+        },
+        {
+          "stage": "summary_sha256",
+          "cpu_ns": 3412458,
+          "calls": 4160,
+          "pct": 3.9567
+        },
+        {
+          "stage": "relay_gzip",
+          "cpu_ns": 3304656,
+          "calls": 64,
+          "pct": 3.8317
+        },
+        {
+          "stage": "relay_json",
+          "cpu_ns": 718920,
+          "calls": 64,
+          "pct": 0.8336
+        },
+        {
+          "stage": "query_id_checks",
+          "cpu_ns": 555646,
+          "calls": 64,
+          "pct": 0.6443
+        },
+        {
+          "stage": "route_decision",
+          "cpu_ns": 376071,
+          "calls": 64,
+          "pct": 0.436
+        },
+        {
+          "stage": "relay_object_and_selection",
+          "cpu_ns": 368074,
+          "calls": 64,
+          "pct": 0.4268
+        },
+        {
+          "stage": "frame",
+          "cpu_ns": 100957,
+          "calls": 64,
+          "pct": 0.1171
+        },
+        {
+          "stage": "response_envelope",
+          "cpu_ns": 57249,
+          "calls": 64,
+          "pct": 0.0664
+        },
+        {
+          "stage": "direct_object",
+          "cpu_ns": 45955,
+          "calls": 64,
+          "pct": 0.0533
+        }
+      ]
+    }
+  ],
+  "seed": 2026
+}
