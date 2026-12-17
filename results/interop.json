@@ -1,0 +1,13 @@
+{
+  "chosen_worker": "node",
+  "verified_against": "python",
+  "type": "summary.v1",
+  "scope": "cell-demo",
+  "count": 3,
+  "sum": 1356,
+  "min": 201,
+  "max": 950,
+  "alerts": 1,
+  "threshold": 900,
+  "manifest_sha256": "b3929c9780970af09b56c77f6eca30981a62648391e8d1c345dd26ccc101f269"
+}

@@ -1,0 +1,16 @@
+scenario,year,begin_site_equivalents,new_sites,annual_churn_rate,end_site_equivalents,average_site_equivalents,annual_license_CAD,paid_evaluations,evaluation_fee_CAD,subscription_revenue_CAD,evaluation_revenue_CAD,total_revenue_CAD,base_case_COGS_CAD,base_case_opex_CAD,base_case_EBITDA_proxy_CAD,status
+Conservative,1,0,1,0.12,1.0,0.5,36000,2,12000,18000.0,24000,42000.0,,,,Illustrative assumptions; no contracted revenue
+Conservative,2,1.0,3,0.12,3.88,2.44,36000,4,12000,87840.0,48000,135840.0,,,,Illustrative assumptions; no contracted revenue
+Conservative,3,3.88,5,0.12,8.4144,6.1472,36000,6,12000,221299.2,72000,293299.2,,,,Illustrative assumptions; no contracted revenue
+Conservative,4,8.4144,8,0.12,15.404672,11.909536,36000,9,12000,428743.3,108000,536743.3,,,,Illustrative assumptions; no contracted revenue
+Conservative,5,15.404672,12,0.12,25.556111,20.480392,36000,13,12000,737294.1,156000,893294.1,,,,Illustrative assumptions; no contracted revenue
+Base,1,0,2,0.08,2.0,1.0,60000,4,20000,60000.0,80000,140000.0,59000.0,350000,-269000.0,Illustrative assumptions; no contracted revenue
+Base,2,2.0,6,0.08,7.84,4.92,60000,9,20000,295200.0,180000,475200.0,172800.0,650000,-347600.0,Illustrative assumptions; no contracted revenue
+Base,3,7.84,12,0.08,19.2128,13.5264,60000,17,20000,811584.0,340000,1151584.0,389896.0,1100000,-338312.0,Illustrative assumptions; no contracted revenue
+Base,4,19.2128,25,0.08,42.675776,30.944288,60000,30,20000,1856657.28,600000,2456657.28,794164.32,1800000,-137507.04,Illustrative assumptions; no contracted revenue
+Base,5,42.675776,45,0.08,84.261714,63.468745,60000,52,20000,3808124.7,1040000,4848124.7,1524031.17,2800000,524093.52,Illustrative assumptions; no contracted revenue
+Upside,1,0,3,0.06,3.0,1.5,90000,6,30000,135000.0,180000,315000.0,,,,Illustrative assumptions; no contracted revenue
+Upside,2,3.0,10,0.06,12.82,7.91,90000,14,30000,711900.0,420000,1131900.0,,,,Illustrative assumptions; no contracted revenue
+Upside,3,12.82,25,0.06,37.0508,24.9354,90000,32,30000,2244186.0,960000,3204186.0,,,,Illustrative assumptions; no contracted revenue
+Upside,4,37.0508,55,0.06,89.827752,63.439276,90000,65,30000,5709534.84,1950000,7659534.84,,,,Illustrative assumptions; no contracted revenue
+Upside,5,89.827752,100,0.06,184.438087,137.132919,90000,115,30000,12341962.75,3450000,15791962.75,,,,Illustrative assumptions; no contracted revenue

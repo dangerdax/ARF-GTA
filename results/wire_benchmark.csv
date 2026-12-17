@@ -1,0 +1,11 @@
+workload,logical_sources,groups,direct_route_groups,relay_route_groups,ingest_bytes_both_paths,direct_query_bytes,adaptive_query_bytes,query_savings_pct,ingest_plus_query_savings_pct,exact_records_at_source,exact_aggregate_and_required_records,direct_local_client_seconds,adaptive_local_client_seconds
+telemetry,512,8,0,8,1112042,615389,15310,97.512,34.738,512,True,0.0711,0.0538
+compressible,512,8,0,8,1112042,11376,3512,69.128,0.7,512,True,0.0363,0.0218
+high_alert,512,8,0,8,1112045,616632,180401,70.744,25.235,512,True,0.0709,0.0663
+full_retrieval,512,8,8,0,1112042,628060,628044,0.003,0.001,512,True,0.0672,0.0596
+small_records,512,8,0,8,79850,18653,3579,80.813,15.303,512,True,0.0102,0.0095
+telemetry,4096,64,0,64,8900202,4924663,123709,97.488,34.727,4096,True,0.598,0.5354
+compressible,4096,64,0,64,8900202,91124,28110,69.152,0.701,4096,True,0.2871,0.2653
+high_alert,4096,64,0,64,8900220,4934673,1419881,71.226,25.405,4096,True,0.6547,0.6995
+full_retrieval,4096,64,64,0,8900202,5026003,5025875,0.003,0.001,4096,True,0.6971,0.7433
+small_records,4096,64,0,64,642666,149234,28645,80.805,15.228,4096,True,0.0941,0.0875

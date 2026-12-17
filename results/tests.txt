@@ -1,0 +1,16 @@
+test_actual_process_exit_after_commit (test_core.CoreTests.test_actual_process_exit_after_commit) ... ok
+test_budget_damping (test_core.CoreTests.test_budget_damping) ... ok
+test_dedup_conflict_access_and_integrity (test_core.CoreTests.test_dedup_conflict_access_and_integrity) ... ok
+test_failed_transaction_rolls_back (test_core.CoreTests.test_failed_transaction_rolls_back) ... ok
+test_node_interop (test_core.CoreTests.test_node_interop) ... ok
+test_replay_after_crash_before_ack (test_core.CoreTests.test_replay_after_crash_before_ack) ... ok
+test_summary_exact_and_mixed_scope_rejected (test_core.CoreTests.test_summary_exact_and_mixed_scope_rejected) ... ok
+test_thermal_accounting (test_core.CoreTests.test_thermal_accounting) ... ok
+test_workloads_targets_and_no_overclaim (test_core.CoreTests.test_workloads_targets_and_no_overclaim) ... ok
+test_direct_path_selector (test_core.RouterTests.test_direct_path_selector) ... ok
+test_scope_version_budget_and_cost (test_core.RouterTests.test_scope_version_budget_and_cost) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.325s
+
+OK
