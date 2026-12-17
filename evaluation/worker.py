@@ -13,7 +13,7 @@ import time
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--backend", choices=("source","arf","lean","projection","projected_source","projected_fused"), required=True)
+    p.add_argument("--backend", choices=("source","arf","lean","projection","projected_source","projected_fused","shared_arf","shared_projected","shared_raw"), required=True)
     p.add_argument("--db", required=True)
     p.add_argument("--timings", required=True)
     a=p.parse_args()
@@ -36,7 +36,10 @@ def main():
             engine=DataPlane(store, token, prefix)
     else:
         from .direct_source import DirectSource, handle_direct
-        if a.backend in ("projected_source","projected_fused"):
+        if a.backend.startswith("shared_"):
+            from .shared_snapshot import SharedSnapshot
+            engine=SharedSnapshot(a.db,token,prefix,json.loads(os.environ["EVAL_FANOUT_TOKENS"]),a.backend)
+        elif a.backend in ("projected_source","projected_fused"):
             from evaluation.projected_source import ProjectedSQLSource
             engine=ProjectedSQLSource(a.db,token,prefix,a.db+".projection-key",fused=a.backend=="projected_fused")
         else:

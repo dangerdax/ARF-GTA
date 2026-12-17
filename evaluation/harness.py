@@ -14,10 +14,14 @@ class Worker:
         self.backend, self.db, self.log, self.prefix=backend, Path(db), Path(timing_log),prefix
         self.token=token or secrets.token_hex(24)
         self.proc=None
+        self.consumer_tokens={secrets.token_hex(24):prefix for _ in range(32)} if backend.startswith("shared_") else {}
+        if self.consumer_tokens:
+            self.restricted_token=secrets.token_hex(24)
+            self.consumer_tokens[self.restricted_token]="cell-restricted-"
     def __enter__(self):
         self.proc=subprocess.Popen([sys.executable,"-m","evaluation.worker",
                 "--backend",self.backend,"--db",str(self.db),"--timings",str(self.log)],
-                stdout=subprocess.PIPE, text=True, env=dict(os.environ,EVAL_TOKEN=self.token,EVAL_SCOPE_PREFIX=self.prefix))
+                stdout=subprocess.PIPE, text=True, env=dict(os.environ,EVAL_TOKEN=self.token,EVAL_SCOPE_PREFIX=self.prefix,EVAL_FANOUT_TOKENS=json.dumps(self.consumer_tokens)))
         try:
             line=self.proc.stdout.readline()
             if not line: raise RuntimeError("worker failed to start")
