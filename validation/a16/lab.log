@@ -1,0 +1,19 @@
+synthetic-sparse fast exact 12 admission checks 10
+synthetic-sparse paced exact 12 admission checks 10
+real-arf-zip fast exact 12 admission checks 10
+real-arf-zip paced exact 12 admission checks 10
+real-arf-tar fast exact 12 admission checks 10
+real-arf-tar paced exact 12 admission checks 10
+{
+  "exact": 72,
+  "warm_seeds": 12,
+  "paired": 36,
+  "identical_body_and_requests": 36,
+  "admission_checks": 60,
+  "denial_checks": 30,
+  "matched_denials": 30,
+  "median_wall_delta_ms": -3.470707,
+  "median_wall_ratio": 0.9793500248847069,
+  "median_server_cpu_delta_ms": 0.764116
+}
+journal {'writes': 200, 'retained': 64, 'head_sequence': 201, 'median_ms': 0.019214, 'p95_ms': 0.038848}

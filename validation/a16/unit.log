@@ -1,0 +1,14 @@
+test_audit_failure_latches_closed (test_hardened_origin.HardenedOriginTests.test_audit_failure_latches_closed) ... ok
+test_bad_client_key_pin_precondition (test_hardened_origin.HardenedOriginTests.test_bad_client_key_pin_precondition) ... ok
+test_downgrade_shared_pins_conflict_and_required_state (test_hardened_origin.HardenedOriginTests.test_downgrade_shared_pins_conflict_and_required_state) ... ok
+test_exact_mtls_with_receipt_and_distinct_signers (test_hardened_origin.HardenedOriginTests.test_exact_mtls_with_receipt_and_distinct_signers) ... ok
+test_missing_or_untrusted_certificate_handshake_denied (test_hardened_origin.HardenedOriginTests.test_missing_or_untrusted_certificate_handshake_denied) ... ok
+test_rotation_keepalive_and_restart_rollback (test_hardened_origin.HardenedOriginTests.test_rotation_keepalive_and_restart_rollback) ... ok
+test_valid_ca_no_enrollment_and_token_theft_fail (test_hardened_origin.HardenedOriginTests.test_valid_ca_no_enrollment_and_token_theft_fail) ... ok
+test_bound_hash_chain_and_concurrent_records (test_hardened_origin.JournalTests.test_bound_hash_chain_and_concurrent_records) ... ok
+test_permissions_and_capacity_identity (test_hardened_origin.JournalTests.test_permissions_and_capacity_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 8.126s
+
+OK

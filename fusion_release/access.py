@@ -13,6 +13,7 @@ import hmac
 import json
 import os
 import secrets
+import sqlite3
 import stat
 import threading
 import time
@@ -24,8 +25,8 @@ MAX_CLIENTS=256
 MAX_RELEASES=512
 
 class AccessDenied(Exception):
-    def __init__(self,status):
-        self.status=status
+    def __init__(self,status,code=None):
+        self.status=status;self.code=code or {401:'AUTH_DENIED',404:'SCOPE_DENIED',429:'RATE_LIMITED',503:'ACL_UNAVAILABLE'}.get(status,'REQUEST_REJECTED')
         super().__init__('access denied')
 
 def token_digest(token):
@@ -42,18 +43,21 @@ class Grant:
     expires:int
     concurrency:int
     requests_per_minute:int
+    spki_pins:frozenset=frozenset()
 
-def parse_acl(raw):
+def parse_acl(raw,require_mtls=False):
     if not 0<len(raw)<=MAX_ACL:raise ValueError('access configuration bound')
     doc=json.loads(raw,object_pairs_hook=_unique)
-    if type(doc) is not dict or set(doc)!={'schema','generation','clients'} or doc['schema']!='arf-acl/1':
+    if type(doc) is not dict or set(doc)!={'schema','generation','clients'} or doc['schema']!=('arf-acl/2' if require_mtls else 'arf-acl/1'):
         raise ValueError('invalid access configuration')
     gen=doc['generation'];rows=doc['clients']
     if type(gen) is not int or not 1<=gen<=2**63-1 or type(rows) is not list or len(rows)>MAX_CLIENTS:
         raise ValueError('access configuration bound')
-    result={};identities=set()
+    result={};identities=set();all_pins=set()
     for row in rows:
-        if type(row) is not dict or set(row)!={'id','token_sha256','release_ids','expires','concurrency','requests_per_minute'}:
+        fields={'id','token_sha256','release_ids','expires','concurrency','requests_per_minute'}
+        if require_mtls:fields.add('client_spki_sha256')
+        if type(row) is not dict or set(row)!=fields:
             raise ValueError('invalid grant')
         ident=row['id'];dg=row['token_sha256'];releases=row['release_ids'];expires=row['expires']
         conc=row['concurrency'];rpm=row['requests_per_minute']
@@ -63,11 +67,17 @@ def parse_acl(raw):
             raise ValueError('invalid release allowlist')
         if type(expires) is not int or not 0<expires<=2**63-1 or type(conc) is not int or not 1<=conc<=16 or type(rpm) is not int or not 1<=rpm<=60000:
             raise ValueError('invalid grant limits')
-        result[dg]=Grant(ident,frozenset(releases),expires,conc,rpm);identities.add(ident)
+        pins=row.get('client_spki_sha256',[])
+        if require_mtls:
+            if type(pins) is not list or not 1<=len(pins)<=4 or not all(hex32(x) for x in pins) or len(set(pins))!=len(pins) or any(x in all_pins for x in pins):raise ValueError('invalid or shared client peer pins')
+            all_pins.update(pins)
+        result[dg]=Grant(ident,frozenset(releases),expires,conc,rpm,frozenset(pins));identities.add(ident)
     return gen,hashlib.sha256(canonical(doc)).hexdigest(),result
 
 class AccessPolicy:
-    def __init__(self,path):
+    def __init__(self,path,*,require_mtls=False,security_state=None):
+        if type(require_mtls) is not bool or require_mtls!=(security_state is not None):raise ValueError('hardened ACL requires durable security state')
+        self.require_mtls=require_mtls;self.security_state=security_state
         self.path=Path(path);self.lock=threading.Lock();self.generation=0;self.fingerprint=None;self.counters={}
         with self.lock:self._load()
     def _load(self):
@@ -78,9 +88,10 @@ class AccessPolicy:
             if not stat.S_ISREG(st.st_mode) or st.st_mode&0o022 or st.st_size>MAX_ACL:
                 raise ValueError('unsafe access configuration file')
             raw=f.read(MAX_ACL+1)
-        generation,fp,grants=parse_acl(raw)
+        generation,fp,grants=parse_acl(raw,self.require_mtls)
         if generation<self.generation or (generation==self.generation and fp!=self.fingerprint):
             raise ValueError('access configuration rollback or conflict')
+        if self.security_state is not None:self.security_state.accept_policy(generation,fp)
         self.generation=generation;self.fingerprint=fp
         active={g.identity for g in grants.values()}
         self.counters={k:v for k,v in self.counters.items() if k in active or v[0]>0}
@@ -88,18 +99,19 @@ class AccessPolicy:
     def check(self):
         with self.lock:self._load()
     @contextmanager
-    def admit(self,auth,release_id):
+    def admit(self,auth,release_id,peer_pin=None):
         if not isinstance(auth,str) or not auth.startswith('Bearer '):raise AccessDenied(401)
         try:dg=token_digest(auth[7:])
         except ValueError:raise AccessDenied(401) from None
         with self.lock:
             try:grants=self._load()
-            except (OSError,ValueError,TypeError,RecursionError):raise AccessDenied(503) from None
+            except (OSError,ValueError,TypeError,RecursionError,sqlite3.Error):raise AccessDenied(503) from None
             # Uniform digest check over bounded grants. Do not return secret values.
             grant=None
             for stored,g in grants.items():
                 if hmac.compare_digest(stored,dg):grant=g
             if grant is None or time.time()>=grant.expires:raise AccessDenied(401)
+            if self.require_mtls and (not hex32(peer_pin) or not any(hmac.compare_digest(peer_pin,p) for p in grant.spki_pins)):raise AccessDenied(401,'PEER_DENIED')
             if release_id not in grant.releases:raise AccessDenied(404)
             now=time.monotonic()
             active,tokens,last=self.counters.get(grant.identity,(0,float(grant.requests_per_minute),now))

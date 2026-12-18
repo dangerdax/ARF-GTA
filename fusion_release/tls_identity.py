@@ -1,6 +1,7 @@
 """Additional pinned TLS peer-key identity check; normal PKI validation remains."""
 import hashlib
 import hmac
+import datetime
 from cryptography import x509
 from cryptography.hazmat.primitives import serialization
 from .metadata import hex32,IntegrityError
@@ -22,3 +23,16 @@ def verify_peer(sock,expected):
         actual=spki_sha256(x509.load_der_x509_certificate(der))
     except (ValueError,TypeError,AttributeError) as exc:raise PeerIdentityError('TLS peer identity unavailable') from exc
     if not hmac.compare_digest(expected,actual):raise PeerIdentityError('TLS peer key mismatch')
+
+def live_peer_pin(sock):
+    """Use only a real TLS-authenticated certificate, not an HTTP header."""
+    try:
+        der=sock.getpeercert(binary_form=True)
+        cert=x509.load_der_x509_certificate(der)
+        now=datetime.datetime.now(datetime.timezone.utc)
+        if not cert.not_valid_before_utc<=now<cert.not_valid_after_utc:
+            raise PeerIdentityError('TLS client certificate outside validity interval')
+        return spki_sha256(cert)
+    except (ValueError,TypeError,AttributeError) as exc:
+        if isinstance(exc,PeerIdentityError):raise
+        raise PeerIdentityError('TLS client certificate unavailable') from exc
