@@ -1,0 +1,29 @@
+# Engineering-only example. Operator provisions all keys, CA, ACL/2 and initial
+# security state. Review service account, mounts, PKI and access before use.
+[Unit]
+Description=Adaptive Relay Fabric hardened origin (mutual TLS)
+After=network.target
+
+[Service]
+Type=simple
+User=fusion
+Group=fusion
+StateDirectory=arf-fusion-security
+StateDirectoryMode=0700
+ExecStart=/opt/arf-fusion/bin/arf-fusion serve --root /srv/arf-fusion/releases --cert /etc/arf-fusion/server.pem --tls-key /etc/arf-fusion/server.key --acl /etc/arf-fusion/acl-v2.json --client-ca /etc/arf-fusion/client-ca.pem --security-state /var/lib/arf-fusion-security/origin.sqlite --bind 127.0.0.1 --port 8443
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+ReadOnlyPaths=/srv/arf-fusion/releases /etc/arf-fusion
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+UMask=0077
+LimitNOFILE=256
+MemoryMax=512M
+TasksMax=64
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

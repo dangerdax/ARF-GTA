@@ -2,6 +2,7 @@
 import argparse
 import http.client
 import ssl
+import sqlite3
 import sys
 from urllib.parse import urlsplit
 import json
@@ -37,9 +38,10 @@ def receipt_private(path):
         return private_from_pem(f.read(8192))
 
 def _main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a15');sub=p.add_subparsers(dest='cmd',required=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a16');sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('build-native')
     health=sub.add_parser('health',help='local HTTPS readiness probe');health.add_argument('--origin',required=True);health.add_argument('--ca')
+    health.add_argument('--client-cert');health.add_argument('--client-key');health.add_argument('--tls-spki-sha256')
     k=sub.add_parser('keygen');k.add_argument('--private',required=True);k.add_argument('--public',required=True)
     trust=sub.add_parser('issue-trust',help='sign an explicit project policy with an offline root')
     trust.add_argument('--root-key',required=True);trust.add_argument('--project',required=True);trust.add_argument('--generation',type=int,required=True)
@@ -49,7 +51,12 @@ def _main():
     tok.add_argument('--output',required=True)
     pub=sub.add_parser('publish');pub.add_argument('artifact');pub.add_argument('--root',required=True);pub.add_argument('--project',required=True);pub.add_argument('--version',required=True,type=int);pub.add_argument('--signing-key',required=True);pub.add_argument('--valid-days',type=int,default=30);pub.add_argument('--compress',action='store_true',help='publish signed Zstd representations (release/2)');pub.add_argument('--reference-base',help='explicit prior artifact file for bounded signed reference representation (<=8 MiB)');pub.add_argument('--segment-base-release',help='immutable older same-signer release ID for signed segmented reference (ACL required)');pub.add_argument('--window-base-release',help='immutable older same-signer release ID for window-addressed release/5');pub.add_argument('--exhaustive-window-publish',action='store_true',help='disable release/5 heuristic and monotone budget pruning');pub.add_argument('--min-pack-savings-pct',type=int,default=8,help='retain only representations saving at least this percentage (1–90)')
     srv=sub.add_parser('serve');srv.add_argument('--root',required=True);srv.add_argument('--cert',required=True);srv.add_argument('--tls-key',required=True);srv.add_argument('--port',type=int,default=8443);srv.add_argument('--bind',default='127.0.0.1');srv.add_argument('--controlled-network',action='store_true');srv.add_argument('--max-connections',type=int,default=16);srv.add_argument('--acl',help='deny-by-default access policy JSON');srv.add_argument('--tcp-nodelay',action='store_true',help='experimental low-latency TCP option; benchmark in your environment')
+    srv.add_argument('--client-ca',help='enable mandatory mutual TLS using explicit client CA')
+    srv.add_argument('--security-state',help='owner-only durable ACL checkpoint and bounded security journal')
+    srv.add_argument('--audit-capacity',type=int,default=2048)
+    audit=sub.add_parser('security-events',help='export and verify redacted local security journal');audit.add_argument('--security-state',required=True)
     get=sub.add_parser('get');get.add_argument('output');get.add_argument('--origin',required=True);get.add_argument('--ca');get.add_argument('--public-key',required=True);get.add_argument('--release-id',required=True);get.add_argument('--sha256',required=True);get.add_argument('--project',required=True);get.add_argument('--version',required=True,type=int);get.add_argument('--state',required=True);get.add_argument('--cache-mib',type=int,default=128);get.add_argument('--previous');get.add_argument('--whole',action='store_true');get.add_argument('--strategy',choices=STRATEGIES,default='auto');get.add_argument('--no-reference',action='store_true',help='exclude conditional reference patches from auto selection');get.add_argument('--link-mbps',type=float,default=100.0);get.add_argument('--rtt-ms',type=float,default=20.0);get.add_argument('--learn',action='store_true',help='use and update local verified-transfer measurements; no network probes');get.add_argument('--root-public-key');get.add_argument('--trust-policy');get.add_argument('--policy-generation',type=int);get.add_argument('--token-file',help='private 256-bit bearer credential file')
+    get.add_argument('--client-cert');get.add_argument('--client-key')
     get.add_argument('--tls-spki-sha256',help='independently trusted TLS public-key SHA-256 pin')
     get.add_argument('--receipt-verifier-public-key',help='independently trusted verifier public key')
     pin_cmd=sub.add_parser('tls-spki',help='compute SPKI pin from an independently trusted PEM certificate')
@@ -67,6 +74,9 @@ def _main():
     accept.add_argument('receipt',help='receipt JSON or get result containing receipt')
     accept.add_argument('--ledger',required=True);accept.add_argument('--receiver-public-key',required=True);accept.add_argument('--verifier-public-key',required=True)
     a=p.parse_args()
+    if a.cmd=='security-events':
+        from .security_state import read_snapshot
+        print(json.dumps(read_snapshot(a.security_state)));return
     if a.cmd=='tls-spki':
         from .tls_identity import certificate_pin
         print(certificate_pin(Path(a.certificate).read_bytes()));return
@@ -95,11 +105,11 @@ def _main():
         u=urlsplit(a.origin)
         if u.scheme!='https' or u.hostname not in ('localhost','127.0.0.1','::1') or u.username or u.password or u.query or u.fragment or u.path not in ('','/'):
             p.error('health probe requires loopback HTTPS origin')
-        context=ssl.create_default_context(cafile=a.ca);context.minimum_version=ssl.TLSVersion.TLSv1_2
-        c=http.client.HTTPSConnection(u.hostname,u.port or 443,timeout=5,context=context)
+        from .client import HTTPS
+        c=HTTPS(a.origin,'local-health-unused',a.ca,timeout=5,retries=0,tls_spki_pin=a.tls_spki_sha256,client_cert=a.client_cert,client_key=a.client_key)
         try:
-            c.request('GET','/healthz')
-            response=c.getresponse()
+            # Readiness accepts TLS auth but no grant; no bearer in health request.
+            response=c.request('/healthz',{'Authorization':''})
             if response.status!=200:raise OSError('service not ready')
         finally:c.close()
         print('ready');return
@@ -132,7 +142,7 @@ def _main():
         if not a.acl and len(token)<32:p.error('set ARF_RELEASE_TOKEN or configure --acl')
         if a.acl and token:p.error('unset legacy token when using --acl')
         if a.bind!='127.0.0.1' and (not a.controlled_network or not a.acl):p.error('nonloopback binding requires --controlled-network and --acl; not public-ready')
-        with Server((a.bind,a.port),a.root,token if not a.acl else None,a.cert,a.tls_key,a.max_connections,access_file=a.acl,tcp_nodelay=a.tcp_nodelay) as server:
+        with Server((a.bind,a.port),a.root,token if not a.acl else None,a.cert,a.tls_key,a.max_connections,access_file=a.acl,tcp_nodelay=a.tcp_nodelay,client_ca=a.client_ca,security_state_path=a.security_state,audit_capacity=a.audit_capacity) as server:
             print(f'HTTPS alpha listening on {server.server_address[0]}:{server.server_address[1]}',flush=True)
             try:server.serve_forever()
             except KeyboardInterrupt:pass
@@ -150,7 +160,7 @@ def _main():
             with open(a.receipt_challenge,'rb') as f:raw=f.read(8193)
             if len(raw)>8192:raise ValueError('receipt challenge exceeds bound')
             receipt_challenge=json.loads(raw,object_pairs_hook=_unique)
-        result=download(a.origin,token,a.ca,public_from_pem(Path(a.public_key).read_bytes()),a.release_id,a.sha256,a.project,a.version,a.output,a.state,quota=a.cache_mib*1024**2,previous_path=a.previous,whole=a.whole,trust_policy=trust,root_public=root,policy_generation=a.policy_generation,strategy=a.strategy,link_mbps=a.link_mbps,rtt_ms=a.rtt_ms,learn=a.learn,allow_reference=not a.no_reference,receipt_challenge=receipt_challenge,receipt_key=receipt_key,receipt_verifier_public=receipt_verifier,tls_spki_pin=a.tls_spki_sha256)
+        result=download(a.origin,token,a.ca,public_from_pem(Path(a.public_key).read_bytes()),a.release_id,a.sha256,a.project,a.version,a.output,a.state,quota=a.cache_mib*1024**2,previous_path=a.previous,whole=a.whole,trust_policy=trust,root_public=root,policy_generation=a.policy_generation,strategy=a.strategy,link_mbps=a.link_mbps,rtt_ms=a.rtt_ms,learn=a.learn,allow_reference=not a.no_reference,receipt_challenge=receipt_challenge,receipt_key=receipt_key,receipt_verifier_public=receipt_verifier,tls_spki_pin=a.tls_spki_sha256,client_cert=a.client_cert,client_key=a.client_key)
         print(json.dumps(result))
 def main():
     try:_main()
@@ -160,7 +170,7 @@ def main():
         print(json.dumps({'error':'TLS_CERTIFICATE_VERIFICATION_DENIED'}),file=sys.stderr);raise SystemExit(3) from None
     except IntegrityError:
         print(json.dumps({'error':'INTEGRITY_OR_AUTHORIZATION_DENIED'}),file=sys.stderr);raise SystemExit(3) from None
-    except (OSError,ssl.SSLError,http.client.HTTPException):
+    except (OSError,ssl.SSLError,http.client.HTTPException,sqlite3.Error):
         print(json.dumps({'error':'IO_OR_TRANSPORT_FAILURE'}),file=sys.stderr);raise SystemExit(4) from None
     except (ValueError,TypeError):
         print(json.dumps({'error':'INVALID_CONFIGURATION'}),file=sys.stderr);raise SystemExit(2) from None

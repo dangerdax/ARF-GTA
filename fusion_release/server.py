@@ -6,6 +6,7 @@ import json
 import os
 import re
 import ssl
+import sqlite3
 import socket
 import stat
 import threading
@@ -13,6 +14,8 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from .chunks import BLOCK,MAX_ARTIFACT,MAX_REFERENCE
 from .access import AccessPolicy,AccessDenied
 from .metadata import HEX,hex32
+from .tls_identity import live_peer_pin,PeerIdentityError
+from .security_state import SecurityState
 from .store import read_manifest,release_path
 
 PATH=re.compile(r'/v1/releases/([a-f0-9]{64})/(manifest|artifact|pack-fixed|pack-cdc|pack-whole|pack-reference|pack-segments)\Z')
@@ -44,31 +47,40 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length','0')
         self.send_header('Connection','close')
         self.end_headers();self.close_connection=True
+    def reject(self,status,code,headers=None):
+        if not self.server.security_event(code):status=503;headers=None
+        self.empty(status,headers)
     def do_GET(self):
+        if self.server.audit_failed:self.empty(503);return
         if self.path=='/healthz':
             if not ipaddress.ip_address(self.client_address[0]).is_loopback:self.empty(404);return
             try:
                 if self.server.access is not None:self.server.access.check()
                 if not Path(self.server.root).is_dir() or not os.access(self.server.root,os.R_OK|os.X_OK):
                     raise OSError('release root unavailable')
-            except (OSError,ValueError,TypeError,RecursionError):self.empty(503);return
+            except (OSError,ValueError,TypeError,RecursionError,sqlite3.Error):self.reject(503,'HEALTH_UNAVAILABLE');return
             self.empty(200);return
         auth=self.headers.get('Authorization','')
         if len(self.headers.get_all('Authorization',[]))!=1:
-            self.empty(401,{'WWW-Authenticate':'Bearer'});return
+            self.reject(401,'AUTH_DENIED',{'WWW-Authenticate':'Bearer'});return
         if self.headers.get('Transfer-Encoding') or self.headers.get('Content-Length','0')!='0':
-            self.empty(400);return
+            self.reject(400,'REQUEST_REJECTED');return
         match=PATH.fullmatch(self.path)
-        if not match:self.empty(404);return
+        if not match:self.reject(404,'REQUEST_REJECTED');return
         release_id,kind=match.groups()
         if self.server.access is not None:
             try:
-                with self.server.access.admit(auth,release_id) as grant:
+                peer=None
+                if self.server.require_mtls:
+                    try:peer=live_peer_pin(self.connection)
+                    except PeerIdentityError:raise AccessDenied(401,'PEER_DENIED') from None
+                with self.server.access.admit(auth,release_id,peer) as grant:
+                    if self.server.audit_failed:self.empty(503);return
                     self.release_grant=grant
                     self.serve_release(release_id,kind)
             except AccessDenied as exc:
                 headers={'WWW-Authenticate':'Bearer'} if exc.status==401 else ({'Retry-After':'1'} if exc.status==429 else {})
-                self.empty(exc.status,headers)
+                self.reject(exc.status,exc.code,headers)
         else:
             if not auth.isascii() or not hmac.compare_digest(auth,'Bearer '+self.server.token):
                 self.empty(401,{'WWW-Authenticate':'Bearer'});return
@@ -104,7 +116,7 @@ class Handler(BaseHTTPRequestHandler):
                 info=m['segments'];pin=info['sha256'];size=info['size'];base=info['base_release']
                 if not hex32(pin) or not hex32(base) or type(size) is not int or not 0<size<m['size']:raise ValueError('invalid segments')
                 # Target and base checked against the SAME admitted ACL snapshot.
-                if self.server.access is None or base not in self.release_grant.releases:self.empty(404);return
+                if self.server.access is None or base not in self.release_grant.releases:self.reject(404,'SCOPE_DENIED');return
                 if self.headers.get('If-Match')!='"'+pin+'"':self.empty(412);return
                 if self.headers.get('Range') is None:self.empty(416,{'Content-Range':f'bytes */{size}'});return
                 filename=kind
@@ -150,19 +162,46 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     request_queue_size=32
-    def __init__(self,addr,root,token,cert,key,max_connections=16,timeout_seconds=15,*,access_file=None,tcp_nodelay=False):
+    def __init__(self,addr,root,token,cert,key,max_connections=16,timeout_seconds=15,*,access_file=None,tcp_nodelay=False,client_ca=None,security_state_path=None,audit_capacity=2048):
         if access_file is not None and token is not None:raise ValueError('choose ACL or legacy token, never both')
         if access_file is None and (not isinstance(token,str) or len(token)<32 or len(token)>512 or not token.isascii() or not token.isprintable()):
             raise ValueError('operator token must be printable ASCII, length 32–512')
         if not 1<=max_connections<=128 or not 1<=timeout_seconds<=120:raise ValueError('connection limits')
+        if (client_ca is None)!=(security_state_path is None) or (client_ca is not None and access_file is None):
+            raise ValueError('mutual TLS requires ACL/2, client CA and durable security state')
         self.root=root;self.token=token;self.timeout_seconds=timeout_seconds;self.tcp_nodelay=bool(tcp_nodelay)
-        self.access=AccessPolicy(access_file) if access_file is not None else None
-        self.request_queue_size=min(256,max(32,max_connections*2))
-        self.semaphore=threading.BoundedSemaphore(max_connections)
-        self.context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        self.context.minimum_version=ssl.TLSVersion.TLSv1_2
-        self.context.load_cert_chain(cert,key)
-        super().__init__(addr,Handler)
+        self.require_mtls=client_ca is not None;self.security_state=None;self.audit_failed=False;self.audit_failures=0;self.audit_lock=threading.Lock()
+        try:
+            if self.require_mtls:self.security_state=SecurityState(security_state_path,audit_capacity)
+            self.access=AccessPolicy(access_file,require_mtls=self.require_mtls,security_state=self.security_state) if access_file is not None else None
+            self.request_queue_size=min(256,max(32,max_connections*2))
+            self.semaphore=threading.BoundedSemaphore(max_connections)
+            self.context=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            self.context.minimum_version=ssl.TLSVersion.TLSv1_2
+            self.context.load_cert_chain(cert,key)
+            if self.require_mtls:
+                self.context.load_verify_locations(cafile=client_ca)
+                self.context.verify_mode=ssl.CERT_REQUIRED
+                # Require a new certificate-authenticated handshake on fresh sockets.
+                self.context.options|=ssl.OP_NO_TICKET
+                self.context.num_tickets=0
+            super().__init__(addr,Handler)
+        except BaseException:
+            if self.security_state is not None:self.security_state.close()
+            raise
+    def security_event(self,code):
+        if self.security_state is None:return True
+        with self.audit_lock:
+            if self.audit_failed:return False
+            try:self.security_state.record(code);return True
+            except (sqlite3.Error,ValueError,OSError,TypeError,RecursionError):
+                self.audit_failures+=1;self.audit_failed=True;return False
+    def server_close(self):
+        try:super().server_close()
+        finally:
+            if self.security_state is not None:
+                with self.audit_lock:
+                    self.security_state.close();self.security_state=None;self.audit_failed=True
     def process_request(self,request,client_address):
         if not self.semaphore.acquire(blocking=False):
             self.shutdown_request(request);return
@@ -174,7 +213,7 @@ class Server(ThreadingHTTPServer):
             request.settimeout(self.timeout_seconds)
             try:wrapped=self.context.wrap_socket(request,server_side=True)
             except (OSError,ssl.SSLError):
-                self.shutdown_request(request);return
+                self.security_event('TLS_HANDSHAKE_FAILED');self.shutdown_request(request);return
             super().process_request_thread(wrapped,client_address)
         finally:self.semaphore.release()
     def handle_error(self,request,client_address):

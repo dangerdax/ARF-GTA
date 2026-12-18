@@ -1,5 +1,7 @@
 # Adaptive Relay Fabric (ARF)
 
+> **a16 research checkpoint:** [mutual TLS origin admission, durable revocation and redacted security journal](validation/a16/README.md). Opt-in certificate-bound grants, monotonic policy state and verified exact transfers; no live route override or commercial-security certification.
+
 > **a15 research checkpoint:** [receipt-bound authenticated handshake and TLS peer identity](validation/a15/README.md). Both signed roles, one-use challenges, receiver-local and verifier replay protection, evidence-bound shadow learning. No live route override.
 
 > **a14 research checkpoint:** [bounded recursive stage-cost digital twin](validation/a14/README.md). Verified timing, drift quarantine and conservative shadow feedback; held-out twin abstains and does not beat static. No live route override.

@@ -9,7 +9,7 @@ import sys
 import tempfile
 import time
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from fusion_release.test_support import tls_fixture
+from fusion_release.test_support import tls_fixture,client_tls_fixture
 
 def main(exe):
     exe=str(Path(exe).resolve())
@@ -88,6 +88,42 @@ def main(exe):
             assert cli(*receipt_args,check=False).returncode==3
             print('PASS installed signed receipt challenge, peer pin, exact installation, verifier acceptance and both replay denials')
             print('PASS compiler-free installed CLI, compressed, signed reference segmented and window-addressed delivery, passive learning, ACL, signed root policy, exact update, old-key rollback denial')
+        finally:
+            server.terminate()
+            try:server.wait(timeout=5)
+            except subprocess.TimeoutExpired:server.kill();server.wait()
+        # Separate installed hardened-origin mode, with trusted client CA and
+        # actual certificate-bound grant rather than bearer alone.
+        client_ca,clients=client_tls_fixture(d/'client-ca',['enrolled','rotated'])
+        old_pin=cli('tls-spki',clients['enrolled'][0]).stdout.strip()
+        new_pin=cli('tls-spki',clients['rotated'][0]).stdout.strip()
+        acl2={'schema':'arf-acl/2','generation':1,'clients':[dict(acl['clients'][0],client_spki_sha256=[old_pin])]}
+        path=d/'acl2.json';path.write_text(json.dumps(acl2));path.chmod(0o600)
+        security=d/'security.sqlite'
+        server=subprocess.Popen([exe,'serve','--root',str(d/'store'),'--acl',str(path),'--cert',cert,'--tls-key',tlskey,'--port','0','--tcp-nodelay',
+                                '--client-ca',client_ca,'--security-state',str(security)],cwd=d,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            ready=server.stdout.readline().strip();assert ready.startswith('HTTPS alpha listening on '),ready
+            origin='https://localhost:'+ready.rsplit(':',1)[1]
+            def credential(who):
+                return ['--client-cert',clients[who][0],'--client-key',clients[who][1],'--tls-spki-sha256',peer_pin]
+            assert cli('health','--origin',origin,'--ca',ca,*credential('enrolled')).stdout.strip()=='ready'
+            assert cli('health','--origin',origin,'--ca',ca,check=False).returncode!=0
+            def secure(who,check=True):
+                return cli('get',d/'secure-artifact','--origin',origin,'--ca',ca,'--token-file',d/'credential',
+                    '--public-key',d/'next.pub','--root-public-key',d/'root.pub','--trust-policy',d/'trust2.json','--policy-generation',2,
+                    '--release-id',v4['release_id'],'--sha256',v4['sha256'],'--project','smoke','--version',4,'--state',d/'secure-state','--cache-mib',0,'--strategy','whole',
+                    *credential(who),check=check)
+            assert json.loads(secure('enrolled').stdout)['layout']=='whole'
+            assert (d/'secure-artifact').read_bytes()==src4.read_bytes()
+            assert secure('rotated',check=False).returncode==3
+            acl2['generation']=2;acl2['clients'][0]['client_spki_sha256']=[new_pin]
+            temp=d/'acl2.next';temp.write_text(json.dumps(acl2));temp.chmod(0o600);temp.replace(path)
+            assert secure('enrolled',check=False).returncode==3
+            assert json.loads(secure('rotated').stdout)['layout']=='existing'
+            journal=json.loads(cli('security-events','--security-state',security).stdout)
+            assert journal['generation']==2 and any(e['event']['code']=='PEER_DENIED' for e in journal['events'])
+            print('PASS installed mutual TLS, exact artifact, wrong peer denied, live certificate revocation, verified redacted journal')
         finally:
             server.terminate()
             try:server.wait(timeout=5)

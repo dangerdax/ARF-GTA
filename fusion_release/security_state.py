@@ -1,0 +1,119 @@
+"""Trusted local monotonic ACL checkpoint and bounded redacted security journal.
+
+A hash chain detects inconsistent retained records against the local head or
+an externally pinned head. It cannot prove an entire trusted DB was not
+replaced or rewritten by an attacker controlling the stored anchor.
+"""
+import os
+import sqlite3
+import stat
+import threading
+import time
+import json
+from pathlib import Path
+from .metadata import canonical,digest,hex32,_unique
+
+CODES=frozenset({'ACL_ADVANCED','ACL_UNAVAILABLE','AUTH_DENIED','PEER_DENIED','SCOPE_DENIED',
+                 'RATE_LIMITED','TLS_HANDSHAKE_FAILED','REQUEST_REJECTED','HEALTH_UNAVAILABLE'})
+ZERO='0'*64
+
+def _private_file(path,create=False):
+    flags=os.O_RDWR if create else os.O_RDONLY
+    if create:flags|=os.O_CREAT
+    fd=os.open(path,flags|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0),0o600)
+    try:
+        st=os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1 or st.st_mode&0o077:
+            raise ValueError('security state must be owner-only regular file')
+    finally:os.close(fd)
+
+def verify_snapshot(snapshot,expected_head=None):
+    if type(snapshot) is not dict or set(snapshot)!={'schema','mode','generation','capacity','head','events'} or snapshot['schema']!='arf-security-events/1':raise ValueError('audit snapshot schema')
+    if snapshot['mode']!='mtls' or type(snapshot['generation']) is not int or snapshot['generation']<0 or type(snapshot['capacity']) is not int or not 1<=snapshot['capacity']<=65536:
+        raise ValueError('audit snapshot bounds')
+    head=snapshot['head'];events=snapshot['events'];capacity=snapshot['capacity']
+    if type(head) is not dict or set(head)!={'sequence','digest'} or type(head['sequence']) is not int or head['sequence']<0 or not hex32(head['digest']):
+        raise ValueError('audit head')
+    if expected_head is not None and head!=expected_head:raise ValueError('audit external head mismatch')
+    if type(events) is not list or len(events)!=min(capacity,head['sequence']):raise ValueError('audit retention count')
+    if not events:
+        if head!={'sequence':0,'digest':ZERO}:raise ValueError('audit empty head')
+        return True
+    prev=None;generation=0
+    for i,row in enumerate(events):
+        if type(row) is not dict or set(row)!={'event','digest'} or not hex32(row['digest']):raise ValueError('audit entry')
+        e=row['event']
+        if type(e) is not dict or set(e)!={'sequence','time_ns','generation','code','previous'} or type(e['sequence']) is not int or e['sequence']!=head['sequence']-len(events)+i+1 or type(e['time_ns']) is not int or e['time_ns']<0 or type(e['generation']) is not int or not generation<=e['generation']<=snapshot['generation'] or not isinstance(e['code'],str) or e['code'] not in CODES or not hex32(e['previous']):
+            raise ValueError('audit event shape/order')
+        if e['sequence']==1 and e['previous']!=ZERO:raise ValueError('audit first link')
+        if prev is not None and e['previous']!=prev:raise ValueError('audit chain linkage')
+        if digest(canonical(e))!=row['digest']:raise ValueError('audit digest')
+        prev=row['digest'];generation=e['generation']
+    if prev!=head['digest']:raise ValueError('audit head digest')
+    return True
+
+def _read(db):
+    mode,generation,fp,capacity,seq,head=db.execute('SELECT mode,generation,fingerprint,capacity,seq,head FROM security_checkpoint WHERE id=1').fetchone()
+    if (generation==0 and fp is not None) or (generation!=0 and not hex32(fp)):raise ValueError('audit policy checkpoint')
+    entries=[]
+    for row_seq,raw,dg in db.execute('SELECT seq,event,digest FROM security_events ORDER BY seq'):
+        event=json.loads(raw,object_pairs_hook=_unique)
+        if type(event) is not dict or event.get('sequence')!=row_seq or canonical(event)!=raw:raise ValueError('audit stored record mismatch')
+        entries.append({'event':event,'digest':dg})
+    out=dict(schema='arf-security-events/1',mode=mode,generation=generation,capacity=capacity,head=dict(sequence=seq,digest=head),events=entries)
+    verify_snapshot(out)
+    return out
+
+def read_snapshot(path):
+    _private_file(path)
+    db=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True,timeout=15)
+    try:
+        db.execute('BEGIN')
+        return _read(db)
+    finally:db.close()
+
+class SecurityState:
+    def __init__(self,path,capacity=2048):
+        if type(capacity) is not int or not 1<=capacity<=65536:raise ValueError('audit capacity')
+        _private_file(path,create=True)
+        self.lock=threading.Lock();self.db=sqlite3.connect(path,timeout=15,check_same_thread=False)
+        try:
+            self.db.execute('PRAGMA journal_mode=WAL')
+            self.db.execute('PRAGMA synchronous=FULL')
+            self.db.execute('BEGIN IMMEDIATE')
+            self.db.execute('CREATE TABLE IF NOT EXISTS security_checkpoint (id INTEGER PRIMARY KEY CHECK(id=1), mode TEXT NOT NULL, generation INTEGER NOT NULL, fingerprint TEXT, capacity INTEGER NOT NULL, seq INTEGER NOT NULL, head TEXT NOT NULL)')
+            self.db.execute('CREATE TABLE IF NOT EXISTS security_events (seq INTEGER PRIMARY KEY, event BLOB NOT NULL, digest TEXT NOT NULL)')
+            self.db.execute('INSERT OR IGNORE INTO security_checkpoint VALUES (1,?,?,?,?,?,?)',('mtls',0,None,capacity,0,ZERO))
+            snapshot=_read(self.db)
+            if snapshot['capacity']!=capacity:raise ValueError('audit capacity change requires explicit state migration')
+            self.db.commit()
+        except BaseException:
+            self.db.close();raise
+    def close(self):
+        with self.lock:self.db.close()
+    def _append(self,code,generation):
+        if code not in CODES:raise ValueError('unknown security event')
+        capacity,seq,prev=self.db.execute('SELECT capacity,seq,head FROM security_checkpoint WHERE id=1').fetchone()
+        if not hex32(prev) or type(seq) is not int or seq<0 or seq>=2**63-1:raise ValueError('security journal head')
+        seq+=1;e=dict(sequence=seq,time_ns=time.time_ns(),generation=generation,code=code,previous=prev);raw=canonical(e);dg=digest(raw)
+        self.db.execute('INSERT INTO security_events VALUES (?,?,?)',(seq,raw,dg))
+        self.db.execute('UPDATE security_checkpoint SET seq=?,head=? WHERE id=1',(seq,dg))
+        self.db.execute('DELETE FROM security_events WHERE seq<=?',(seq-capacity,))
+    def accept_policy(self,generation,fingerprint):
+        if type(generation) is not int or not 1<=generation<=2**63-1 or not hex32(fingerprint):raise ValueError('security policy checkpoint bounds')
+        with self.lock,self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            mode,old,fp=self.db.execute('SELECT mode,generation,fingerprint FROM security_checkpoint WHERE id=1').fetchone()
+            if mode!='mtls' or generation<old or (generation==old and fp!=fingerprint):raise ValueError('persisted ACL rollback or conflict')
+            if generation>old:
+                self.db.execute('UPDATE security_checkpoint SET generation=?,fingerprint=? WHERE id=1',(generation,fingerprint))
+                self._append('ACL_ADVANCED',generation)
+    def record(self,code):
+        with self.lock,self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            generation=self.db.execute('SELECT generation FROM security_checkpoint WHERE id=1').fetchone()[0]
+            self._append(code,generation)
+    def snapshot(self):
+        with self.lock,self.db:
+            self.db.execute('BEGIN')
+            return _read(self.db)

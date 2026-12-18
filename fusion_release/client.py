@@ -22,7 +22,7 @@ class RangeUnsupported(Exception):pass
 class TransportError(OSError):pass
 
 class HTTPS:
-    def __init__(self,origin,token,ca=None,timeout=15,retries=2,measurements=None,tls_spki_pin=None):
+    def __init__(self,origin,token,ca=None,timeout=15,retries=2,measurements=None,tls_spki_pin=None,client_cert=None,client_key=None):
         u=urlsplit(origin)
         if u.scheme!='https' or not u.hostname or u.username or u.password or u.path not in ('','/') or u.query or u.fragment:
             raise ValueError('HTTPS origin required, without path or credentials')
@@ -33,6 +33,12 @@ class HTTPS:
         self.token=token;self.timeout=timeout;self.retries=retries
         self.context=ssl.create_default_context(cafile=ca)
         self.context.minimum_version=ssl.TLSVersion.TLSv1_2
+        if (client_cert is None)!=(client_key is None):raise ValueError('mutual TLS requires client certificate and private key')
+        if client_cert is not None:
+            if tls_spki_pin is None:raise ValueError('mutual TLS requires independently provisioned server key pin')
+            st=Path(client_key).lstat()
+            if not stat.S_ISREG(st.st_mode) or st.st_nlink!=1 or st.st_mode&0o077:raise ValueError('client TLS key must be owner-only regular file')
+            self.context.load_cert_chain(client_cert,client_key)
         self.conn=None;self.bytes=0;self.requests=0
         self.measurements=measurements;self._sample=None;self._response=None;self.retry_failures=0;self.manifest_header_ns=0
     def close(self):
@@ -182,10 +188,11 @@ def _plan(m,partial,resuming,previous,state):
             break
     return min(candidates,key=lambda a:(a[0],a[1],a[2]))
 
-def download(origin,token,ca,public,release_id,pin,project,version,output,state_dir,*,quota=128*1024**2,previous_path=None,whole=False,stop_after_batches=None,on_durable_batch=None,trust_policy=None,root_public=None,policy_generation=None,strategy="auto",link_mbps=100.0,rtt_ms=20.0,learn=False,guard_profile=True,allow_reference=True,window_optimization=True,trace_components=False,receipt_challenge=None,receipt_key=None,receipt_verifier_public=None,tls_spki_pin=None):
+def download(origin,token,ca,public,release_id,pin,project,version,output,state_dir,*,quota=128*1024**2,previous_path=None,whole=False,stop_after_batches=None,on_durable_batch=None,trust_policy=None,root_public=None,policy_generation=None,strategy="auto",link_mbps=100.0,rtt_ms=20.0,learn=False,guard_profile=True,allow_reference=True,window_optimization=True,trace_components=False,receipt_challenge=None,receipt_key=None,receipt_verifier_public=None,tls_spki_pin=None,client_cert=None,client_key=None):
     if type(trace_components) is not bool:raise ValueError('invalid trace option')
     if not (all(x is None for x in (receipt_challenge,receipt_key,receipt_verifier_public)) or all(x is not None for x in (receipt_challenge,receipt_key,receipt_verifier_public))):raise ValueError('receipt challenge, receiver key and verifier pin must be supplied together')
     if tls_spki_pin is not None and not hex32(tls_spki_pin):raise ValueError('invalid TLS peer key pin')
+    if (client_cert is None)!=(client_key is None):raise ValueError('mutual TLS requires client certificate and private key')
     if receipt_challenge is not None:trace_components=True
     trace_start=time.perf_counter_ns() if trace_components else 0
     trace_last=trace_start;trace_stages={}
@@ -241,7 +248,7 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
             authority=trust.authority
         state.check_release(authority,version,pin)
         if challenge is not None:state.claim_receipt_challenge(challenge)
-        net=HTTPS(origin,token,ca,measurements=measured,tls_spki_pin=tls_spki_pin)
+        net=HTTPS(origin,token,ca,measurements=measured,tls_spki_pin=tls_spki_pin,client_cert=client_cert,client_key=client_key)
         path='/v1/releases/'+release_id
         envelope=net.manifest(path);m=verify(envelope,public,release_id,pin,project,version)
         size=m['size']
