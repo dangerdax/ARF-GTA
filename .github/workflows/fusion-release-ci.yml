@@ -202,6 +202,20 @@ jobs:
           if [ -f "$RUNNER_TEMP/arf-trivy-cache/db/metadata.json" ]; then
             cp "$RUNNER_TEMP/arf-trivy-cache/db/metadata.json" container-evidence/scanner-db-metadata.json
           fi
+          # Independently scan the experimental image, without replacing baseline evidence.
+          if docker image inspect arf-pilot:minimal-experiment >/dev/null 2>&1; then
+            docker save arf-pilot:minimal-experiment -o "$RUNNER_TEMP/minimal-image.tar"
+            docker image inspect arf-pilot:minimal-experiment > container-evidence/minimal-image-inspect.json
+            set +e
+            "$RUNNER_TEMP/arf-trivy/trivy" --cache-dir "$RUNNER_TEMP/arf-trivy-cache" image --input "$RUNNER_TEMP/minimal-image.tar" --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --timeout 10m --format json --output container-evidence/minimal-vulnerability-scan.json
+            minimal_status=$?
+            set -e
+            printf '%s\n' "$minimal_status" > container-evidence/minimal-scanner-exit-code.txt
+            if [ "$minimal_status" -ne 0 ]; then scan_status=1; fi
+          else
+            echo "Experimental image unavailable" >&2
+            scan_status=1
+          fi
           exit "$scan_status"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
