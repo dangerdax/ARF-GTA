@@ -128,4 +128,40 @@ def main(exe):
             server.terminate()
             try:server.wait(timeout=5)
             except subprocess.TimeoutExpired:server.kill();server.wait()
+        # Offline independent witness commands and exact approved ACL enforcement.
+        wstate=d/'witness-state.sqlite';wexport=d/'witness-export.json';approval=d/'witness-approval.json'
+        cli('security-state-init','--security-state',wstate,'--acl',path)
+        cli('keygen','--private',d/'witness.key','--public',d/'witness.pub')
+        wexport.write_text(cli('security-export','--security-state',wstate).stdout)
+        cli('witness-sign','--export',wexport,'--acl',path,'--witness-key',d/'witness.key',
+            '--origin-id','smoke-origin','--output',approval,'--enroll')
+        wargs=['--witness-approval',str(approval),'--witness-public-key',str(d/'witness.pub'),'--witness-origin-id','smoke-origin']
+        inspect=lambda:json.loads(cli('witness-check','--security-state',wstate,'--approval',approval,
+            '--witness-public-key',d/'witness.pub','--origin-id','smoke-origin').stdout)
+        assert inspect()['installed'] is True and inspect()['remaining_events']==2048
+        server=subprocess.Popen([exe,'serve','--root',str(d/'store'),'--acl',str(path),'--cert',cert,'--tls-key',tlskey,'--port','0',
+            '--client-ca',client_ca,'--security-state',str(wstate),*wargs],cwd=d,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            ready=server.stdout.readline().strip();assert ready.startswith('HTTPS alpha listening on '),ready
+            origin='https://localhost:'+ready.rsplit(':',1)[1]
+            (d/'secure-artifact').unlink()
+            assert json.loads(secure('rotated').stdout)['layout']=='whole'
+            assert (d/'secure-artifact').read_bytes()==src4.read_bytes()
+            assert secure('enrolled',check=False).returncode==3
+            original=path.read_bytes()
+            acl2['generation']=3;temp.write_text(json.dumps(acl2));temp.chmod(0o600);temp.replace(path)
+            assert secure('rotated',check=False).returncode!=0
+            temp.write_bytes(original);temp.chmod(0o600);temp.replace(path)
+            assert json.loads(secure('rotated').stdout)['layout']=='existing'
+            assert inspect()['verified'] and inspect()['remaining_events']<2048
+        finally:
+            server.terminate()
+            try:server.wait(timeout=5)
+            except subprocess.TimeoutExpired:server.kill();server.wait()
+        # The pinned witness floor must not silently bootstrap an empty database.
+        wstate.unlink()
+        missing=subprocess.run([exe,'serve','--root',str(d/'store'),'--acl',str(path),'--cert',cert,'--tls-key',tlskey,'--port','0',
+            '--client-ca',client_ca,'--security-state',str(wstate),*wargs],cwd=d,env=env,capture_output=True,text=True,timeout=15)
+        assert missing.returncode!=0 and not wstate.exists()
+        print('PASS installed offline witness enrollment, exact ACL enforcement, persisted floor and missing-state refusal')
 if __name__=='__main__':main(sys.argv[1])

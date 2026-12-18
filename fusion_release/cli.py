@@ -38,7 +38,7 @@ def receipt_private(path):
         return private_from_pem(f.read(8192))
 
 def _main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a16');sub=p.add_subparsers(dest='cmd',required=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a17');sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('build-native')
     health=sub.add_parser('health',help='local HTTPS readiness probe');health.add_argument('--origin',required=True);health.add_argument('--ca')
     health.add_argument('--client-cert');health.add_argument('--client-key');health.add_argument('--tls-spki-sha256')
@@ -54,6 +54,22 @@ def _main():
     srv.add_argument('--client-ca',help='enable mandatory mutual TLS using explicit client CA')
     srv.add_argument('--security-state',help='owner-only durable ACL checkpoint and bounded security journal')
     srv.add_argument('--audit-capacity',type=int,default=2048)
+    srv.add_argument('--witness-approval',help='independent signed ACL approval + journal checkpoint')
+    srv.add_argument('--witness-public-key',help='independently provisioned Ed25519 witness public key')
+    srv.add_argument('--witness-origin-id',help='independent service identity; all three witness flags required')
+    init=sub.add_parser('security-state-init',help='offline initialize a new private state from trusted ACL/2 (no listening)')
+    init.add_argument('--security-state',required=True);init.add_argument('--acl',required=True);init.add_argument('--audit-capacity',type=int,default=2048)
+    ex=sub.add_parser('security-export',help='export verified state for separate witness review')
+    ex.add_argument('--security-state',required=True)
+    ws=sub.add_parser('witness-sign',help='offline independent witness: approve exact ACL and observed journal floor')
+    for arg in ('export','acl','witness-key','origin-id','output'):
+        ws.add_argument('--'+arg,required=True)
+    enroll=ws.add_mutually_exclusive_group(required=True)
+    enroll.add_argument('--enroll',action='store_true',help='explicit first enrollment only; never for recovery')
+    enroll.add_argument('--previous',help='latest independently retained approval, required for rotation')
+    wc=sub.add_parser('witness-check',help='verify stored journal lineage and report remaining continuation budget')
+    for arg in ('security-state','approval','witness-public-key','origin-id'):
+        wc.add_argument('--'+arg,required=True)
     audit=sub.add_parser('security-events',help='export and verify redacted local security journal');audit.add_argument('--security-state',required=True)
     get=sub.add_parser('get');get.add_argument('output');get.add_argument('--origin',required=True);get.add_argument('--ca');get.add_argument('--public-key',required=True);get.add_argument('--release-id',required=True);get.add_argument('--sha256',required=True);get.add_argument('--project',required=True);get.add_argument('--version',required=True,type=int);get.add_argument('--state',required=True);get.add_argument('--cache-mib',type=int,default=128);get.add_argument('--previous');get.add_argument('--whole',action='store_true');get.add_argument('--strategy',choices=STRATEGIES,default='auto');get.add_argument('--no-reference',action='store_true',help='exclude conditional reference patches from auto selection');get.add_argument('--link-mbps',type=float,default=100.0);get.add_argument('--rtt-ms',type=float,default=20.0);get.add_argument('--learn',action='store_true',help='use and update local verified-transfer measurements; no network probes');get.add_argument('--root-public-key');get.add_argument('--trust-policy');get.add_argument('--policy-generation',type=int);get.add_argument('--token-file',help='private 256-bit bearer credential file')
     get.add_argument('--client-cert');get.add_argument('--client-key')
@@ -74,6 +90,33 @@ def _main():
     accept.add_argument('receipt',help='receipt JSON or get result containing receipt')
     accept.add_argument('--ledger',required=True);accept.add_argument('--receiver-public-key',required=True);accept.add_argument('--verifier-public-key',required=True)
     a=p.parse_args()
+    if a.cmd=='security-state-init':
+        from .security_state import SecurityState
+        from .access import AccessPolicy
+        from .witness import policy_file
+        policy_file(a.acl)
+        fd=os.open(a.security_state,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
+        state=SecurityState(a.security_state,a.audit_capacity)
+        try:AccessPolicy(a.acl,require_mtls=True,security_state=state)
+        finally:state.close()
+        print('initialized offline');return
+    if a.cmd=='security-export':
+        from .security_state import read_export
+        from .witness import validate_export
+        print(canonical(validate_export(read_export(a.security_state))).decode('ascii'));return
+    if a.cmd=='witness-sign':
+        from .witness import load_export,policy_file,issue_approval,bounded_file,MAX_APPROVAL
+        previous=bounded_file(a.previous,MAX_APPROVAL) if a.previous else None
+        approval=issue_approval(load_export(a.export),policy_file(a.acl),receipt_private(a.witness_key),a.origin_id,previous)
+        with open(a.output,'xb') as f:
+            f.write(approval);f.flush();os.fsync(f.fileno())
+        print('approved exact ACL');return
+    if a.cmd=='witness-check':
+        from .security_state import read_export
+        from .witness import open_witness,check_lineage
+        b=open_witness(a.approval,a.witness_public_key,a.origin_id)
+        e=read_export(a.security_state)
+        print(json.dumps(dict(verified=True,installed=e['policy']==b['approved_policy'],remaining_events=check_lineage(e,b))));return
     if a.cmd=='security-events':
         from .security_state import read_snapshot
         print(json.dumps(read_snapshot(a.security_state)));return
@@ -142,10 +185,12 @@ def _main():
         if not a.acl and len(token)<32:p.error('set ARF_RELEASE_TOKEN or configure --acl')
         if a.acl and token:p.error('unset legacy token when using --acl')
         if a.bind!='127.0.0.1' and (not a.controlled_network or not a.acl):p.error('nonloopback binding requires --controlled-network and --acl; not public-ready')
-        with Server((a.bind,a.port),a.root,token if not a.acl else None,a.cert,a.tls_key,a.max_connections,access_file=a.acl,tcp_nodelay=a.tcp_nodelay,client_ca=a.client_ca,security_state_path=a.security_state,audit_capacity=a.audit_capacity) as server:
+        with Server((a.bind,a.port),a.root,token if not a.acl else None,a.cert,a.tls_key,a.max_connections,access_file=a.acl,tcp_nodelay=a.tcp_nodelay,client_ca=a.client_ca,security_state_path=a.security_state,audit_capacity=a.audit_capacity,witness_approval=a.witness_approval,witness_public_key=a.witness_public_key,witness_origin_id=a.witness_origin_id) as server:
             print(f'HTTPS alpha listening on {server.server_address[0]}:{server.server_address[1]}',flush=True)
             try:server.serve_forever()
             except KeyboardInterrupt:pass
+            finally:
+                if server.witness is not None:print(json.dumps({'security_audit_process':server.audit_stats()}),flush=True)
     else:
         if len(token)<32:p.error('set ARF_RELEASE_TOKEN or --token-file')
         trust=None

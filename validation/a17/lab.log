@@ -1,0 +1,5 @@
+synthetic-256KiB local-only {'observed': 200, 'persisted': 200, 'suppressed': 0, 'storage_failures': 0} False
+synthetic-256KiB witnessed {'observed': 200, 'persisted': 2, 'suppressed': 198, 'storage_failures': 0} True
+historical-ARF-zip witnessed {'observed': 200, 'persisted': 1, 'suppressed': 199, 'storage_failures': 0} True
+historical-ARF-zip local-only {'observed': 200, 'persisted': 200, 'suppressed': 0, 'storage_failures': 0} False
+{"denials": 800, "exact_controls": 52, "completed_restarts": 4, "witnessed_writes": 3, "local_only_writes": 400, "witnessed_suppressed": 397}

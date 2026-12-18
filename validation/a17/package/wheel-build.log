@@ -1,0 +1,12 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: arf-gta-fusion
+  Building wheel for arf-gta-fusion (pyproject.toml): started
+  Building wheel for arf-gta-fusion (pyproject.toml): finished with status 'done'
+  Created wheel for arf-gta-fusion: filename=arf_gta_fusion-0.1.0a17-cp312-cp312-linux_x86_64.whl size=74601 sha256=d96542ae7e771368357a80afb420cbb72e2bd295d77ad74b0f4cb34dd9b75969
+  Stored in directory: /tmp/pip-ephem-wheel-cache-xw0q_wbv/wheels/43/4f/d0/6363266117310af57b3a3ca649458f6ce704edb17e79cd3c3d
+Successfully built arf-gta-fusion
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip

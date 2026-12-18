@@ -64,6 +64,19 @@ def _read(db):
     verify_snapshot(out)
     return out
 
+def _export(db):
+    snapshot=_read(db)
+    generation,fingerprint=db.execute('SELECT generation,fingerprint FROM security_checkpoint WHERE id=1').fetchone()
+    return dict(schema='arf-security-export/1',policy=dict(generation=generation,fingerprint=fingerprint),journal=snapshot)
+
+def read_export(path):
+    _private_file(path)
+    db=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True,timeout=15)
+    try:
+        db.execute('BEGIN')
+        return _export(db)
+    finally:db.close()
+
 def read_snapshot(path):
     _private_file(path)
     db=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=ro',uri=True,timeout=15)
@@ -73,10 +86,11 @@ def read_snapshot(path):
     finally:db.close()
 
 class SecurityState:
-    def __init__(self,path,capacity=2048):
+    def __init__(self,path,capacity=2048,*,witness=None):
         if type(capacity) is not int or not 1<=capacity<=65536:raise ValueError('audit capacity')
-        _private_file(path,create=True)
-        self.lock=threading.Lock();self.db=sqlite3.connect(path,timeout=15,check_same_thread=False)
+        _private_file(path,create=witness is None)
+        self.witness=witness
+        self.lock=threading.Lock();self.db=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=rw',uri=True,timeout=15,check_same_thread=False)
         try:
             self.db.execute('PRAGMA journal_mode=WAL')
             self.db.execute('PRAGMA synchronous=FULL')
@@ -86,6 +100,9 @@ class SecurityState:
             self.db.execute('INSERT OR IGNORE INTO security_checkpoint VALUES (1,?,?,?,?,?,?)',('mtls',0,None,capacity,0,ZERO))
             snapshot=_read(self.db)
             if snapshot['capacity']!=capacity:raise ValueError('audit capacity change requires explicit state migration')
+            if self.witness is not None:
+                from .witness import check_lineage
+                check_lineage(_export(self.db),self.witness)
             self.db.commit()
         except BaseException:
             self.db.close();raise
@@ -99,20 +116,30 @@ class SecurityState:
         self.db.execute('INSERT INTO security_events VALUES (?,?,?)',(seq,raw,dg))
         self.db.execute('UPDATE security_checkpoint SET seq=?,head=? WHERE id=1',(seq,dg))
         self.db.execute('DELETE FROM security_events WHERE seq<=?',(seq-capacity,))
+    def _room(self):
+        if self.witness is None:return True
+        seq,capacity=self.db.execute('SELECT seq,capacity FROM security_checkpoint WHERE id=1').fetchone()
+        return seq-self.witness['checkpoint']['head']['sequence']<capacity
     def accept_policy(self,generation,fingerprint):
         if type(generation) is not int or not 1<=generation<=2**63-1 or not hex32(fingerprint):raise ValueError('security policy checkpoint bounds')
+        if self.witness is not None and self.witness['approved_policy']!=dict(generation=generation,fingerprint=fingerprint):
+            raise ValueError('ACL not approved by independent witness')
         with self.lock,self.db:
             self.db.execute('BEGIN IMMEDIATE')
             mode,old,fp=self.db.execute('SELECT mode,generation,fingerprint FROM security_checkpoint WHERE id=1').fetchone()
             if mode!='mtls' or generation<old or (generation==old and fp!=fingerprint):raise ValueError('persisted ACL rollback or conflict')
             if generation>old:
+                if not self._room():raise ValueError('witness continuation budget exhausted')
                 self.db.execute('UPDATE security_checkpoint SET generation=?,fingerprint=? WHERE id=1',(generation,fingerprint))
                 self._append('ACL_ADVANCED',generation)
     def record(self,code):
+        if code not in CODES:raise ValueError('unknown security event')
         with self.lock,self.db:
             self.db.execute('BEGIN IMMEDIATE')
             generation=self.db.execute('SELECT generation FROM security_checkpoint WHERE id=1').fetchone()[0]
+            if not self._room():return False
             self._append(code,generation)
+            return True
     def snapshot(self):
         with self.lock,self.db:
             self.db.execute('BEGIN')
