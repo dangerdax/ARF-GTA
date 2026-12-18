@@ -9,6 +9,23 @@ RUN --network=none python -m venv /opt/arf && \
     /opt/arf/bin/python -m pip check
 
 FROM docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+# Qualification candidate: authenticated APT acquisition occurs outside build.
+# Bind mount keeps downloaded packages out of final image layers.
+RUN --network=none --mount=type=bind,source=os-patches,target=/patches,readonly \
+    (cd /patches && sha256sum --check SHA256SUMS) && \
+    DEBIAN_FRONTEND=noninteractive dpkg --unpack /patches/*.deb && \
+    DEBIAN_FRONTEND=noninteractive dpkg --configure -a && \
+    test -z "$(dpkg --audit)" && \
+    test "$(dpkg-query -W -f='${Version}' libc6)" = '2.41-12+deb13u6' && \
+    test "$(dpkg-query -W -f='${Version}' libc-bin)" = '2.41-12+deb13u6' && \
+    test "$(dpkg-query -W -f='${Version}' libssl3t64)" = '3.5.10-1~deb13u1' && \
+    test "$(dpkg-query -W -f='${Version}' openssl)" = '3.5.10-1~deb13u1' && \
+    test "$(dpkg-query -W -f='${Version}' libzstd1)" = '1.5.7+dfsg-1+deb13u1' && \
+    test "$(dpkg-query -W -f='${Version}' login.defs)" = '1:4.17.5-0+deb13u1' && \
+    test "$(dpkg-query -W -f='${Version}' passwd)" = '1:4.17.5-0+deb13u1' && \
+    test "$(dpkg-query -W -f='${Version}' openssl-provider-legacy)" = '3.5.10-1~deb13u1' && \
+    apt-get check && \
+    rm -rf /var/lib/apt/lists/*
 COPY --from=installed /opt/arf /opt/arf
 COPY pilot-container.sh /opt/arf/bin/pilot-container
 RUN --network=none chmod 0555 /opt/arf/bin/pilot-container

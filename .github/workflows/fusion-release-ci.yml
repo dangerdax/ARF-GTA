@@ -79,6 +79,35 @@ jobs:
           "$RUNNER_TEMP/pilot-build/bin/python" packaging/reproducible_build.py --wheelhouse "$RUNNER_TEMP/pilot-wheelhouse" --output "$RUNNER_TEMP/pilot-release" --source-ref "$(git rev-parse HEAD)"
           "$RUNNER_TEMP/pilot-build/bin/python" packaging/container_gate.py --wheelhouse "$RUNNER_TEMP/pilot-wheelhouse" --release "$RUNNER_TEMP/pilot-release" --context "$RUNNER_TEMP/pilot-context" --evidence container-evidence/context.json
           cp "$RUNNER_TEMP/pilot-release/build-evidence.json" container-evidence/
+      - name: Acquire authenticated Debian patch bundle for offline qualification
+        run: |
+          set -euo pipefail
+          context="$RUNNER_TEMP/pilot-context"
+          mkdir "$context/os-patches"
+          base=$(python -c 'import json; b=json.load(open("packaging/container-input-lock.json"))["base"]; print(b["repository"]+"@"+b["manifest_digest"])')
+          docker run --rm --platform linux/amd64 --mount "type=bind,source=$context/os-patches,target=/patches" "$base" sh -ec '
+            apt-get -o APT::Update::Error-Mode=any update
+            apt-get -y --download-only --no-install-recommends -o Dir::Cache::archives=/patches install libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 libzstd1=1.5.7+dfsg-1+deb13u1 login.defs=1:4.17.5-0+deb13u1 passwd=1:4.17.5-0+deb13u1
+            cd /patches
+            rm -rf partial lock
+            sha256sum ./*.deb > SHA256SUMS
+          '
+          # Pin the exact authenticated closure observed in run 50380538609, artifact 17262304746.
+          cat > "$RUNNER_TEMP/os-patches.expected" <<'EOF'
+          dd40c7d860e114b554160c0c2834b91dd2d8f01d0ed20c7c429621aee15dd3b0  ./libc-bin_2.41-12+deb13u6_amd64.deb
+          e9bb3497fa0def62266ef6300d07ce830ef52d52922352723417d3719ef87f0e  ./libc6_2.41-12+deb13u6_amd64.deb
+          0637cf06d62cb22ef7b285b2e9b43a2ad6c27efcd6cc477e4b17115ded573031  ./libssl3t64_3.5.10-1~deb13u1_amd64.deb
+          23a6f8a774d5dceda5f759b4ecdcdd652dfbefbf8271912e6a7ab0ee3250dc75  ./libzstd1_1.5.7+dfsg-1+deb13u1_amd64.deb
+          3fb067d6e9491eb88024ed12f2356394c1ae60e6da50291830ec9bccb28bd798  ./login.defs_1%3a4.17.5-0+deb13u1_all.deb
+          15c713d20c7a6793d71cd1fc701410d4dd263ca4dd993361387dce1d48bb0bda  ./openssl-provider-legacy_3.5.10-1~deb13u1_amd64.deb
+          e525d011b6f9911b831260b9204e421c0fc1c3bf007b0070d4928ee7f7f4b890  ./openssl_3.5.10-1~deb13u1_amd64.deb
+          35deae8ce611c865bc9fc88120d9e4eaa93e001324a1db8403adfec280ce693b  ./passwd_1%3a4.17.5-0+deb13u1_amd64.deb
+          EOF
+          diff -u "$RUNNER_TEMP/os-patches.expected" "$context/os-patches/SHA256SUMS"
+          (cd "$context/os-patches" && sha256sum --check "$RUNNER_TEMP/os-patches.expected")
+          cp "$context/os-patches/SHA256SUMS" container-evidence/os-patches.sha256
+          # Record added inputs; acquisition hashes must match the pinned qualification closure.
+          python -c 'import hashlib,json,pathlib,sys; p=pathlib.Path(sys.argv[1]); e=pathlib.Path("container-evidence/context.json"); d=json.loads(e.read_text()); d["files"].update({x.relative_to(p).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in (p/"os-patches").iterdir() if x.is_file()}); e.write_text(json.dumps(d,indent=2,sort_keys=True)+"\n")' "$context"
       - name: Build digest-pinned pilot image with offline RUN steps
         id: image
         run: |
