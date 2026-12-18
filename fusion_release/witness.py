@@ -75,24 +75,38 @@ def verify_approval(raw,public,origin_id):
         return b
     except (InvalidSignature,KeyError,TypeError,RecursionError) as exc:raise ValueError('witness approval invalid') from exc
 
-def check_lineage(export,body):
-    e=validate_export(export);s=e['journal'];policy=e['policy'];c=body['checkpoint'];floor=c['policy'];approved=body['approved_policy'];h=c['head']
-    if s['capacity']!=c['capacity'] or not floor['generation']<=policy['generation']<=approved['generation']:
+def _check_verified_lineage(policy,capacity,head,first,anchor,last_generation,body):
+    # Private: callers must have validated EVERY retained record and its
+    # chain before providing these projections. Public check_lineage still
+    # validates the entire input export; SQLite uses the strict byte scanner.
+    _policy(policy);_head(head)
+    if first is None or last_generation!=policy['generation']:
+        raise ValueError('witness export generation')
+    c=body['checkpoint'];floor=c['policy'];approved=body['approved_policy'];h=c['head']
+    if capacity!=c['capacity'] or not floor['generation']<=policy['generation']<=approved['generation']:
         raise ValueError('witness policy/capacity rollback')
     if (policy['generation']==floor['generation'] and policy!=floor) or (policy['generation']==approved['generation'] and policy!=approved):
         raise ValueError('witness ACL fingerprint conflict')
-    # Only the old checkpoint or the exact approved successor can be present.
     if policy not in (floor,approved):raise ValueError('witness unapproved policy')
-    seq=h['sequence'];events=s['events'];first=events[0]['event']['sequence']
-    if seq==first-1:
-        if events[0]['event']['previous']!=h['digest'] or events[0]['event']['generation']<floor['generation']:
+    seq=h['sequence']
+    if seq==first[0]-1:
+        if first[2]!=h['digest'] or first[1]<floor['generation']:
             raise ValueError('witness fork')
-    elif first<=seq<=s['head']['sequence']:
-        row=events[seq-first]
-        if row['digest']!=h['digest'] or row['event']['generation']!=floor['generation']:
+    elif first[0]<=seq<=head['sequence']:
+        if anchor is None or anchor[0]!=seq or anchor[3]!=h['digest'] or anchor[1]!=floor['generation']:
             raise ValueError('witness fork')
     else:raise ValueError('witness checkpoint unavailable or restored state')
-    return s['capacity']-(s['head']['sequence']-seq)
+    return capacity-(head['sequence']-seq)
+
+def check_lineage(export,body):
+    e=validate_export(export);s=e['journal'];events=s['events']
+    def project(row):
+        event=row['event']
+        return (event['sequence'],event['generation'],event['previous'],row['digest'])
+    first=project(events[0]);offset=body['checkpoint']['head']['sequence']-first[0]
+    anchor=project(events[offset]) if 0<=offset<len(events) else None
+    return _check_verified_lineage(e['policy'],s['capacity'],s['head'],first,anchor,
+                                   events[-1]['event']['generation'],body)
 
 def issue_approval(export,approved,private,origin_id,previous=None):
     c=checkpoint(export);public=private.public_key()
