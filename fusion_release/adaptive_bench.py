@@ -70,7 +70,7 @@ def worker(pipe,origin,token,ca,pub,rootpub,policy,info,out,state,mode,mbps,rtt)
     try:
         pub=Ed25519PublicKey.from_public_bytes(pub);rootpub=Ed25519PublicKey.from_public_bytes(rootpub)
         r=measure(lambda:download(origin,token,ca,pub,info['release_id'],info['sha256'],info['project'],info['version'],out,state,
-             quota=0,trust_policy=policy,root_public=rootpub,policy_generation=1,strategy='auto' if mode in ('auto-learn','auto-v4','auto-no-reference','auto-learn-no-reference','auto-a8') else 'window-reference' if mode=='window-reference-a8' else 'whole' if mode=='seed-learn' else mode,link_mbps=mbps,rtt_ms=rtt,learn=mode in ('auto-learn','auto-v4','seed-learn','auto-learn-no-reference'),guard_profile=mode!='auto-v4',allow_reference=mode not in ('auto-no-reference','auto-learn-no-reference'),window_optimization=mode not in ('auto-a8','window-reference-a8')))
+             quota=0,trust_policy=policy,root_public=rootpub,policy_generation=1,strategy='auto' if mode in ('auto-learn','auto-v4','auto-no-reference','auto-learn-no-reference','auto-a8') else 'window-reference' if mode=='window-reference-a8' else 'whole' if mode=='seed-learn' else mode,link_mbps=mbps,rtt_ms=rtt,learn=mode in ('auto-learn','auto-v4','seed-learn','auto-learn-no-reference'),guard_profile=mode!='auto-v4',allow_reference=mode not in ('auto-no-reference','auto-learn-no-reference'),window_optimization=mode not in ('auto-a8','window-reference-a8'),trace_components=True))
         pipe.send(r)
     except BaseException as exc:pipe.send({'error':str(exc)})
     finally:pipe.close()

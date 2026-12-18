@@ -1,0 +1,6 @@
+stable a12: p95=1.9% harm=41 extra/raw=0.1% | a13-component: p95=0.0% harm=60 extra/raw=0.0%
+reference-shift a12: p95=38.9% harm=30 extra/raw=6.1% | a13-component: p95=0.0% harm=28 extra/raw=10.0%
+cpu-shift a12: p95=13.1% harm=44 extra/raw=0.6% | a13-component: p95=7.9% harm=27 extra/raw=1.6%
+network-shift a12: p95=0.0% harm=34 extra/raw=0.1% | a13-component: p95=0.0% harm=89 extra/raw=0.1%
+mixed-cache a12: p95=9.4% harm=56 extra/raw=0.6% | a13-component: p95=0.0% harm=33 extra/raw=2.2%
+transient a12: p95=53.2% harm=385 extra/raw=4.5% | a13-component: p95=0.0% harm=68 extra/raw=5.1%

@@ -171,7 +171,8 @@ def _plan(m,partial,resuming,previous,state):
             break
     return min(candidates,key=lambda a:(a[0],a[1],a[2]))
 
-def download(origin,token,ca,public,release_id,pin,project,version,output,state_dir,*,quota=128*1024**2,previous_path=None,whole=False,stop_after_batches=None,on_durable_batch=None,trust_policy=None,root_public=None,policy_generation=None,strategy="auto",link_mbps=100.0,rtt_ms=20.0,learn=False,guard_profile=True,allow_reference=True,window_optimization=True):
+def download(origin,token,ca,public,release_id,pin,project,version,output,state_dir,*,quota=128*1024**2,previous_path=None,whole=False,stop_after_batches=None,on_durable_batch=None,trust_policy=None,root_public=None,policy_generation=None,strategy="auto",link_mbps=100.0,rtt_ms=20.0,learn=False,guard_profile=True,allow_reference=True,window_optimization=True,trace_components=False):
+    if type(trace_components) is not bool:raise ValueError('invalid trace option')
     if strategy not in STRATEGIES or (whole and strategy not in ('auto','whole')) or (strategy in ('reference-zstd','segmented-reference','window-reference') and not allow_reference):
         raise ValueError('conflicting or invalid strategy')
     validate_hints(link_mbps,rtt_ms)
@@ -283,6 +284,15 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
                     candidate=select(options,lambda c:c.score)
                     if guard is not None:guard['reason']='segment-base-mismatch'
             decision=explain(candidate,options,elapsed,actual[0],actual[1],prior_inventory)
+            # Optional advisory snapshot: no payload, digest, key, token or path.
+            # It is returned only with the successfully verified result.
+            if trace_components:
+                decision['route_features']={
+                    'schema':'arf-route-features/1','params':list(actual),
+                    'artifact_bytes':size,'authorized':candidate.name,
+                    'candidates':[{'name':c.name,'wire':c.wire,'requests':c.requests,
+                        'raw_network':c.raw_network,'compressed':c.compressed,'base_scan':c.base_scan}
+                        for c in options]}
             if m['schema']=='arf-release/5':decision['existing_target_scan_skipped']=existing_scan_skipped
             if segment is not None:decision['segments']={'size_eligible':segment_candidate is not None,'window_mode':window_mode,'manifest_header_ns':net.manifest_header_ns,'base_exact':segment_exact,'base_check_ns':segment_check_ns,'base_bytes':segment['base_size'],'pack_bytes':segment['size'],'durable_windows':len(segment_staged)}
             if guard is not None:decision['profile_guard']=guard

@@ -1,0 +1,29 @@
+{
+  "boundary": "LOGICAL_ALGORITHM virtual prior/ranges/sink; real window decoder, manifest segment validation and signed projection; no TLS, ACL, disk installation or durable output",
+  "gib": 10,
+  "seed": 831239,
+  "logical_artifact_bytes": 10737418240,
+  "windows": 2560,
+  "patch_windows": 8,
+  "corrupt_copy_windows": 1,
+  "encoded_patch_bytes": 134368,
+  "virtual_raw_fallback_bytes": 4194304,
+  "virtual_range_body_bytes": 4328672,
+  "virtual_requests": 9,
+  "verified_output_sha256": "d799eaeb9a596c26c5db486bc889e07a4388883fd4363e1f76e30b2071a9193c",
+  "base_sha256": "0f361eff40da76f266738033f35724371e6edf23ebf6ba8b86d524cb0337eaad",
+  "sink_pending_peak_bytes": 67108864,
+  "peak_rss_kib": 106236,
+  "prepared_wall_seconds": 57.017315156999985,
+  "reconstructed_wall_seconds": 56.79282341199996,
+  "total_process_cpu_seconds": 113.27291044799999,
+  "batches": 160,
+  "detail": {
+    "fallback_windows": 1,
+    "fallback_bytes": 4194304,
+    "base_window_read_bytes": 10737418240,
+    "verified_once": true,
+    "duplicate_patch_hash_bytes_avoided": 33554432
+  },
+  "oracle": "PASS"
+}

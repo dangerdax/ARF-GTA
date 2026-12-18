@@ -1,0 +1,373 @@
+[
+  {
+    "file": "real-release-pairs.json",
+    "exact": 216,
+    "warm_seeds": 6,
+    "rows": [
+      {
+        "case": "real-arf-zip",
+        "profile": "fast-loopback-known-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "fixed-zstd",
+        "auto_wall_ms": 25.537129,
+        "conventional_wall_ms": 25.036393,
+        "auto_http_body_bytes": 34563,
+        "conventional_http_body_bytes": 757952,
+        "wall_ratio": 1.0200003251267065,
+        "body_ratio": 0.04560051296124293,
+        "auto_vs_no_reference": 0.5896225705003738
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "fast-loopback-unknown-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "cdc",
+        "auto_wall_ms": 24.802976,
+        "conventional_wall_ms": 25.542597,
+        "auto_http_body_bytes": 34563,
+        "conventional_http_body_bytes": 777861,
+        "wall_ratio": 0.9710436256736149,
+        "body_ratio": 0.04443338848457501,
+        "auto_vs_no_reference": 0.927563062513054
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "paced-80Mbps-40ms-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "fixed-zstd",
+        "auto_wall_ms": 115.038877,
+        "conventional_wall_ms": 186.214629,
+        "auto_http_body_bytes": 34563,
+        "conventional_http_body_bytes": 757952,
+        "wall_ratio": 0.6177757226581806,
+        "body_ratio": 0.04560051296124293,
+        "auto_vs_no_reference": 0.5788829926964825
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "fast-loopback-known-nodelay",
+        "selected": [
+          "whole-zstd",
+          "whole-zstd",
+          "whole-zstd"
+        ],
+        "fastest_conventional": "whole",
+        "auto_wall_ms": 64.726083,
+        "conventional_wall_ms": 37.768409,
+        "auto_http_body_bytes": 710352,
+        "conventional_http_body_bytes": 6043945,
+        "wall_ratio": 1.7137624992358031,
+        "body_ratio": 0.11753118203425081,
+        "auto_vs_no_reference": 1.608753975587713
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "fast-loopback-unknown-nodelay",
+        "selected": [
+          "whole-zstd",
+          "whole-zstd",
+          "window-reference"
+        ],
+        "fastest_conventional": "whole",
+        "auto_wall_ms": 33.657037,
+        "conventional_wall_ms": 33.761634,
+        "auto_http_body_bytes": 710352,
+        "conventional_http_body_bytes": 6043945,
+        "wall_ratio": 0.9969018975799572,
+        "body_ratio": 0.11753118203425081,
+        "auto_vs_no_reference": 0.8363287729358074
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "paced-80Mbps-40ms-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "whole-zstd",
+        "auto_wall_ms": 153.734187,
+        "conventional_wall_ms": 198.353454,
+        "auto_http_body_bytes": 34001,
+        "conventional_http_body_bytes": 710352,
+        "wall_ratio": 0.775051726601141,
+        "body_ratio": 0.04786500213978422,
+        "auto_vs_no_reference": 0.7980033019712164
+      }
+    ]
+  },
+  {
+    "file": "measured-trace.json",
+    "exact": 486,
+    "warm_seeds": 15,
+    "rows": [
+      {
+        "case": "sparse-random-update",
+        "profile": "fast-loopback-known-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "fixed",
+        "auto_wall_ms": 68.349069,
+        "conventional_wall_ms": 71.765198,
+        "auto_http_body_bytes": 52365,
+        "conventional_http_body_bytes": 3148125,
+        "wall_ratio": 0.952398528880252,
+        "body_ratio": 0.01663371054198928,
+        "auto_vs_no_reference": 0.8244644776963278
+      },
+      {
+        "case": "sparse-random-update",
+        "profile": "fast-loopback-unknown-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "whole",
+        "auto_wall_ms": 67.658871,
+        "conventional_wall_ms": 51.626073,
+        "auto_http_body_bytes": 52365,
+        "conventional_http_body_bytes": 8391005,
+        "wall_ratio": 1.3105562183666382,
+        "body_ratio": 0.006240611225949692,
+        "auto_vs_no_reference": 1.1917901340571375
+      },
+      {
+        "case": "sparse-random-update",
+        "profile": "paced-80Mbps-40ms-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "fixed",
+        "auto_wall_ms": 201.806366,
+        "conventional_wall_ms": 566.52958,
+        "auto_http_body_bytes": 52365,
+        "conventional_http_body_bytes": 3148125,
+        "wall_ratio": 0.35621505588463714,
+        "body_ratio": 0.01663371054198928,
+        "auto_vs_no_reference": 0.3539314606443542
+      },
+      {
+        "case": "shifted-mixed-update",
+        "profile": "fast-loopback-known-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "fixed-zstd",
+        "auto_wall_ms": 68.986461,
+        "conventional_wall_ms": 51.982127,
+        "auto_http_body_bytes": 11598,
+        "conventional_http_body_bytes": 3157695,
+        "wall_ratio": 1.3271188576027295,
+        "body_ratio": 0.0036729323129687953,
+        "auto_vs_no_reference": 1.3017672883385085
+      },
+      {
+        "case": "shifted-mixed-update",
+        "profile": "fast-loopback-unknown-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "whole",
+        "auto_wall_ms": 61.482964,
+        "conventional_wall_ms": 44.94577,
+        "auto_http_body_bytes": 11598,
+        "conventional_http_body_bytes": 8399588,
+        "wall_ratio": 1.3679366044902557,
+        "body_ratio": 0.0013807820097842894,
+        "auto_vs_no_reference": 1.0094091176311433
+      },
+      {
+        "case": "shifted-mixed-update",
+        "profile": "paced-80Mbps-40ms-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "cdc-zstd",
+        "auto_wall_ms": 168.516424,
+        "conventional_wall_ms": 331.195916,
+        "auto_http_body_bytes": 11598,
+        "conventional_http_body_bytes": 1855698,
+        "wall_ratio": 0.5088119021371025,
+        "body_ratio": 0.006249939375911382,
+        "auto_vs_no_reference": 0.5169618341483385
+      },
+      {
+        "case": "unrelated-compressible",
+        "profile": "fast-loopback-known-nodelay",
+        "selected": [
+          "whole-zstd",
+          "whole-zstd",
+          "whole-zstd"
+        ],
+        "fastest_conventional": "fixed-zstd",
+        "auto_wall_ms": 54.773984,
+        "conventional_wall_ms": 47.689783,
+        "auto_http_body_bytes": 2509,
+        "conventional_http_body_bytes": 2960,
+        "wall_ratio": 1.1485475620637653,
+        "body_ratio": 0.8476351351351351,
+        "auto_vs_no_reference": 1.031420892570442
+      },
+      {
+        "case": "unrelated-compressible",
+        "profile": "fast-loopback-unknown-nodelay",
+        "selected": [
+          "whole-zstd",
+          "whole-zstd",
+          "whole-zstd"
+        ],
+        "fastest_conventional": "fixed-zstd",
+        "auto_wall_ms": 59.920836,
+        "conventional_wall_ms": 63.168482,
+        "auto_http_body_bytes": 2509,
+        "conventional_http_body_bytes": 2960,
+        "wall_ratio": 0.9485875566868933,
+        "body_ratio": 0.8476351351351351,
+        "auto_vs_no_reference": 1.0146360391965772
+      },
+      {
+        "case": "unrelated-compressible",
+        "profile": "paced-80Mbps-40ms-nodelay",
+        "selected": [
+          "whole-zstd",
+          "whole-zstd",
+          "whole-zstd"
+        ],
+        "fastest_conventional": "cdc-zstd",
+        "auto_wall_ms": 147.291788,
+        "conventional_wall_ms": 146.730902,
+        "auto_http_body_bytes": 2509,
+        "conventional_http_body_bytes": 2572,
+        "wall_ratio": 1.0038225485726244,
+        "body_ratio": 0.9755054432348367,
+        "auto_vs_no_reference": 1.0156644672592856
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "fast-loopback-known-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "cdc",
+        "auto_wall_ms": 29.365763,
+        "conventional_wall_ms": 23.840444,
+        "auto_http_body_bytes": 34563,
+        "conventional_http_body_bytes": 777861,
+        "wall_ratio": 1.2317624201965367,
+        "body_ratio": 0.04443338848457501,
+        "auto_vs_no_reference": 1.003207241789484
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "fast-loopback-unknown-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "cdc",
+        "auto_wall_ms": 57.253893,
+        "conventional_wall_ms": 21.68519,
+        "auto_http_body_bytes": 34563,
+        "conventional_http_body_bytes": 777861,
+        "wall_ratio": 2.640230175525324,
+        "body_ratio": 0.04443338848457501,
+        "auto_vs_no_reference": 1.9488224993942043
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "paced-80Mbps-40ms-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "fixed",
+        "auto_wall_ms": 152.25206,
+        "conventional_wall_ms": 188.969457,
+        "auto_http_body_bytes": 34563,
+        "conventional_http_body_bytes": 777861,
+        "wall_ratio": 0.8056966581641816,
+        "body_ratio": 0.04443338848457501,
+        "auto_vs_no_reference": 0.7897424851365343
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "fast-loopback-known-nodelay",
+        "selected": [
+          "whole-zstd",
+          "whole-zstd",
+          "whole-zstd"
+        ],
+        "fastest_conventional": "fixed-zstd",
+        "auto_wall_ms": 42.679739,
+        "conventional_wall_ms": 49.898028,
+        "auto_http_body_bytes": 710352,
+        "conventional_http_body_bytes": 700284,
+        "wall_ratio": 0.8553391929636979,
+        "body_ratio": 1.0143770241787617,
+        "auto_vs_no_reference": 0.7584834439538797
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "fast-loopback-unknown-nodelay",
+        "selected": [
+          "whole-zstd",
+          "whole-zstd",
+          "whole-zstd"
+        ],
+        "fastest_conventional": "whole",
+        "auto_wall_ms": 39.844219,
+        "conventional_wall_ms": 34.079707,
+        "auto_http_body_bytes": 710352,
+        "conventional_http_body_bytes": 6043945,
+        "wall_ratio": 1.1691479331086971,
+        "body_ratio": 0.11753118203425081,
+        "auto_vs_no_reference": 0.7518190812158646
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "paced-80Mbps-40ms-nodelay",
+        "selected": [
+          "window-reference",
+          "window-reference",
+          "window-reference"
+        ],
+        "fastest_conventional": "fixed-zstd",
+        "auto_wall_ms": 135.571186,
+        "conventional_wall_ms": 191.005344,
+        "auto_http_body_bytes": 34001,
+        "conventional_http_body_bytes": 700284,
+        "wall_ratio": 0.7097769264508118,
+        "body_ratio": 0.04855315843286438,
+        "auto_vs_no_reference": 0.6761854240526592
+      }
+    ]
+  }
+]

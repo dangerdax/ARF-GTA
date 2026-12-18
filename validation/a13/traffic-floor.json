@@ -1,0 +1,62 @@
+{
+  "stable": {
+    "cases": 12000,
+    "permitted_bad": 600,
+    "raw_bytes": 402091147264,
+    "minimum_extra_wire_bytes": 0,
+    "minimum_extra_raw_fraction": 0.0,
+    "a12_extra_raw_fraction": 0.0010781716457820014,
+    "a13_extra_raw_fraction": 0.000438111635132167,
+    "a12_wire_gate_feasible_in_oracle": true
+  },
+  "reference-shift": {
+    "cases": 12000,
+    "permitted_bad": 600,
+    "raw_bytes": 402091147264,
+    "minimum_extra_wire_bytes": 19287591219,
+    "minimum_extra_raw_fraction": 0.04796820658758844,
+    "a12_extra_raw_fraction": 0.061334050159547064,
+    "a13_extra_raw_fraction": 0.10019047548079867,
+    "a12_wire_gate_feasible_in_oracle": true
+  },
+  "cpu-shift": {
+    "cases": 12000,
+    "permitted_bad": 600,
+    "raw_bytes": 402091147264,
+    "minimum_extra_wire_bytes": 173644227,
+    "minimum_extra_raw_fraction": 0.00043185289748742177,
+    "a12_extra_raw_fraction": 0.006042496935165749,
+    "a13_extra_raw_fraction": 0.015528654705497495,
+    "a12_wire_gate_feasible_in_oracle": true
+  },
+  "network-shift": {
+    "cases": 12000,
+    "permitted_bad": 600,
+    "raw_bytes": 402091147264,
+    "minimum_extra_wire_bytes": 0,
+    "minimum_extra_raw_fraction": 0.0,
+    "a12_extra_raw_fraction": 0.0007683642107075584,
+    "a13_extra_raw_fraction": 0.0009701041832286163,
+    "a12_wire_gate_feasible_in_oracle": true
+  },
+  "mixed-cache": {
+    "cases": 12000,
+    "permitted_bad": 600,
+    "raw_bytes": 400967073792,
+    "minimum_extra_wire_bytes": 0,
+    "minimum_extra_raw_fraction": 0.0,
+    "a12_extra_raw_fraction": 0.00550597305190511,
+    "a13_extra_raw_fraction": 0.0218509804237567,
+    "a12_wire_gate_feasible_in_oracle": true
+  },
+  "transient": {
+    "cases": 12000,
+    "permitted_bad": 600,
+    "raw_bytes": 402091147264,
+    "minimum_extra_wire_bytes": 4233898476,
+    "minimum_extra_raw_fraction": 0.010529698315442294,
+    "a12_extra_raw_fraction": 0.045268082893277994,
+    "a13_extra_raw_fraction": 0.05141384924455137,
+    "a12_wire_gate_feasible_in_oracle": true
+  }
+}

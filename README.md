@@ -1,5 +1,7 @@
 # Adaptive Relay Fabric (ARF)
 
+> **a13 research checkpoint:** [component-aware adaptive shadow recovery, risk frontier and measured trace qualification](validation/a13/README.md). Synthetic latency gates pass; traffic and measured replay gates fail. No live route override.
+
 > **a12 research checkpoint:** [partial-feedback adaptive recovery and restored a8/a9 evidence](validation/a12/README.md). No live route override; performance gates remain open. Historical ARF-GTA names and package identifiers remain for compatibility.
 
 > **Separate controlled download-optimizer engineering alpha:** [ARF-GTA Fusion 0.1.0a9](README_RELEASE_VERIFIED.md) adds verified-once dictionary binding, a prior-installation scan hint and bounded publisher pruning atop release/5, while retaining strict segmented delivery and conventional alternatives. It does not replace or change the original ARF v0.3 research protocol.
