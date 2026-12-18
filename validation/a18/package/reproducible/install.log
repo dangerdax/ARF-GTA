@@ -1,0 +1,7 @@
+Processing /workspace/scratch/fe2f3d20a4f6/wheel-a18-repro/arf_gta_fusion-0.1.0a18-cp312-cp312-linux_x86_64.whl
+Installing collected packages: arf-gta-fusion
+  Attempting uninstall: arf-gta-fusion
+    Found existing installation: arf-gta-fusion 0.1.0a18
+    Uninstalling arf-gta-fusion-0.1.0a18:
+      Successfully uninstalled arf-gta-fusion-0.1.0a18
+Successfully installed arf-gta-fusion-0.1.0a18

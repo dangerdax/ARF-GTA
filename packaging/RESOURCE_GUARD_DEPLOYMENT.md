@@ -1,0 +1,20 @@
+# a18 bounded origin resource guard (controlled alpha)
+
+Opt into the new guard with existing mTLS and independent witness options from [witness deployment](WITNESS_DEPLOYMENT.md), adding `--resource-guard`. It can also be explicitly used with legacy TLS mode, but does not upgrade legacy authentication to mTLS. The guard is not a replacement for the access policy, peer pins, signed release metadata or witness checks. Do not expose an alpha publicly.
+
+Example additional service flags (review for your workload):
+
+```
+--resource-guard --max-connections 16 --pending-connections 8
+--handshake-seconds 5 --header-seconds 5 --response-seconds 120
+--max-head-bytes 16384 --max-line-bytes 4096 --max-fields 64
+--max-requests-per-connection 64
+```
+
+Use all flags on a single command or continuation lines. Resource flags require the explicit guard flag. Default pending cap is half total worker cap, at least one; it cannot exceed total. Other defaults shown. Timers are monotonic wall-clock deadlines per phase and header timer includes keepalive idle time. Response phase begins once a complete bounded header is read, before policy admission, and includes response writes. The absolute response budget can interrupt a legitimate slow/large transfer; configure it against actual maximum transfer size/link speed and client retries/resume (maximum 86,400 seconds). No automatic rate or deadline adjustment. Global worker cap is independent of pending TLS/header cap; already-admitted responses keep their slot. Fresh legitimate clients can still be shed when pending is full. Reentry to pending after a response can be shed; a connection at request limit advertises close. Clients must reconnect and verify peer pin again. Single bounded watchdog interrupts socket I/O, not arbitrary blocked Python/SQLite/filesystem operations. Existing idle socket timeout remains in effect as an additional limit.
+
+Strict direct-origin profile: HTTP/1.1 GET, CRLF, one Host, ASCII field syntax, no duplicates or folded lines, no body/transfer coding/Expect (Content-Length exactly 0 permitted), bounded per-line and aggregate head plus field count. Errors are empty 400/431 when possible, otherwise socket closes if lease already expired. This is intentionally narrower than full HTTP and not an HTTP/2 or HTTP/3 server; do not assume compatibility with arbitrary clients, reverse proxies or intermediary interpretation. The existing client is tested. Reject local nonregular manifest and representation files before reading; no claim of integrity against malicious store owner, arbitrary mount stalls, filesystem exhaustion, symlink-directory races or total allocator memory bound. Signed artifact checks still determine receiver acceptance.
+
+Resource stats are fixed-name process-local counters only (active/pending worker occupancy, peaks, rejections, deadline expirations, bounded head denials, request count). Embedded callers can inspect `Server.resource_stats()`; CLI emits counters on graceful interrupt. Not a durable audit or remote observability endpoint. Guard head rejects intentionally do not create per-request disk audit writes. Existing mTLS/witness logs cover their previous security events. Process shutdown interrupts tracked sockets; in-process work may still be finishing. Use upstream traffic filtering/connection quotas, process/container memory and CPU limits, health monitoring, log management and supervised restarts outside the alpha. Test on isolated endpoints with consent. No global DDoS defense, guaranteed availability, tenant fairness or certified security.
+
+Operator rollout: observe unguarded baseline on controlled workload; enable explicit guard in separate test deployment, verify all signed routes and receipts; tune time/connection cap from admitted workloads, intentionally rehearse idle/slow/unread sockets and recovery, and monitor overload shedding. If needed restore prior tested service configuration; do not remove mTLS/witness trust flags. Do not loosen signed artifact, pin, ACL or receipt integrity rules to clear a timeout.

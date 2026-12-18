@@ -1,0 +1,1 @@
+{"median_seconds": {"guarded": {"handshake": 0.5058565695003381, "header": 0.6128096544998698}, "unguarded": {"handshake": 2.006226238000181, "header": 3.220379555999898}}, "summary": {"denied_controls": 8, "exact_controls": 24, "guarded_complete_recovery": 4, "rounds": 8, "stalled_sockets": 32, "unguarded_still_occupied": 4}}

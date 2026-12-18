@@ -1,5 +1,6 @@
 """Authenticated HTTPS alpha service. No plaintext or insecure TLS mode."""
 import hmac
+import io
 import ipaddress
 from pathlib import Path
 import json
@@ -17,6 +18,7 @@ from .access import AccessPolicy,AccessDenied
 from .metadata import HEX,hex32
 from .tls_identity import live_peer_pin,PeerIdentityError
 from .security_state import SecurityState
+from .resource_guard import GuardConfig, ResourceGuard, HeadRejected, read_head
 from .store import read_manifest,release_path
 
 PATH=re.compile(r'/v1/releases/([a-f0-9]{64})/(manifest|artifact|pack-fixed|pack-cdc|pack-whole|pack-reference|pack-segments)\Z')
@@ -42,6 +44,42 @@ class Handler(BaseHTTPRequestHandler):
         self.request.settimeout(self.server.timeout_seconds)
         if self.server.tcp_nodelay:self.request.setsockopt(socket.IPPROTO_TCP,socket.TCP_NODELAY,1)
         super().setup()
+    def handle_one_request(self):
+        guard=self.server.resource_guard
+        if guard is None:return super().handle_one_request()
+        lease=guard.lookup(self.connection)
+        if lease is None or not guard.begin_headers(lease):self.close_connection=True;return
+        try:
+            head=read_head(self.rfile,guard.config)
+            if head is None:self.close_connection=True;return
+            if not guard.begin_response(lease):self.close_connection=True;return
+            self.raw_requestline,raw_headers=head
+            original=self.rfile
+            # Only parse the validated bounded head, never buffered trailing data.
+            self.rfile=io.BytesIO(raw_headers)
+            try:parsed=self.parse_request()
+            finally:self.rfile=original
+            if not parsed:self.close_connection=True;return
+            if lease.requests>=guard.config.max_requests:self.close_connection=True
+            if not guard.live(lease):self.close_connection=True;return
+            self.do_GET()
+            self.wfile.flush()
+        except HeadRejected as exc:
+            guard.reject_head(exc.status)
+            self.close_connection=True
+            if guard.live(lease):
+                self.request_version='HTTP/1.1';self.command='GET';self.requestline=''
+                try:self.empty(exc.status)
+                except OSError:pass
+        except OSError:
+            self.close_connection=True
+        finally:
+            if not guard.live(lease):self.close_connection=True
+    def end_headers(self):
+        if self.server.resource_guard is not None and self.close_connection and not any(
+            h.lower().startswith(b'connection:') for h in getattr(self,'_headers_buffer',[])):
+            self.send_header('Connection','close')
+        super().end_headers()
     def empty(self,status,headers=None):
         self.send_response(status)
         for k,v in (headers or {}).items():self.send_header(k,v)
@@ -92,7 +130,7 @@ class Handler(BaseHTTPRequestHandler):
             m=json.loads(envelope)['signed'];pin=m['sha256'];size=m['size']
             if not hex32(pin) or type(size) is not int or not 0<size<=MAX_ARTIFACT:raise ValueError('invalid stored metadata')
         except FileNotFoundError:self.empty(404);return
-        except (OSError,KeyError,TypeError,ValueError):self.empty(503);return
+        except (OSError,KeyError,TypeError,ValueError,RecursionError):self.empty(503);return
         if kind=='manifest':
             self.send_response(200)
             self.send_header('Content-Type','application/json')
@@ -139,7 +177,7 @@ class Handler(BaseHTTPRequestHandler):
             self.empty(416,{'Content-Range':f'bytes */{size}'});return
         try:
             path=release_path(self.server.root,release_id)/filename
-            fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0))
+            fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
             f=os.fdopen(fd,'rb')
             st=os.fstat(f.fileno())
             if not stat.S_ISREG(st.st_mode) or st.st_size!=size:
@@ -163,7 +201,7 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     request_queue_size=32
-    def __init__(self,addr,root,token,cert,key,max_connections=16,timeout_seconds=15,*,access_file=None,tcp_nodelay=False,client_ca=None,security_state_path=None,audit_capacity=2048,witness_approval=None,witness_public_key=None,witness_origin_id=None):
+    def __init__(self,addr,root,token,cert,key,max_connections=16,timeout_seconds=15,*,access_file=None,tcp_nodelay=False,client_ca=None,security_state_path=None,audit_capacity=2048,witness_approval=None,witness_public_key=None,witness_origin_id=None,resource_config=None):
         if access_file is not None and token is not None:raise ValueError('choose ACL or legacy token, never both')
         if access_file is None and (not isinstance(token,str) or len(token)<32 or len(token)>512 or not token.isascii() or not token.isprintable()):
             raise ValueError('operator token must be printable ASCII, length 32–512')
@@ -177,6 +215,9 @@ class Server(ThreadingHTTPServer):
         if witness_approval is not None:
             from .witness import open_witness
             witness=open_witness(*witness_args)
+        if resource_config is not None and (not isinstance(resource_config,GuardConfig) or resource_config.max_pending>max_connections):
+            raise ValueError('invalid resource guard configuration')
+        self.resource_guard=None
         self.witness=witness
         self.audit_observed=0;self.audit_persisted=0;self.audit_suppressed=0;self.audit_last={}
         self.root=root;self.token=token;self.timeout_seconds=timeout_seconds;self.tcp_nodelay=bool(tcp_nodelay)
@@ -196,6 +237,9 @@ class Server(ThreadingHTTPServer):
                 self.context.options|=ssl.OP_NO_TICKET
                 self.context.num_tickets=0
             super().__init__(addr,Handler)
+            if resource_config is not None:
+                try:self.resource_guard=ResourceGuard(resource_config,max_connections)
+                except BaseException:super().server_close();raise
         except BaseException:
             if self.security_state is not None:self.security_state.close()
             raise
@@ -223,26 +267,54 @@ class Server(ThreadingHTTPServer):
         with self.audit_lock:
             return dict(observed=self.audit_observed,persisted=self.audit_persisted,
                         suppressed=self.audit_suppressed,storage_failures=self.audit_failures)
+    def resource_stats(self):
+        return self.resource_guard.stats() if self.resource_guard is not None else None
     def server_close(self):
-        try:super().server_close()
+        try:
+            if self.resource_guard is not None:self.resource_guard.close()
+            super().server_close()
         finally:
             if self.security_state is not None:
                 with self.audit_lock:
                     self.security_state.close();self.security_state=None;self.audit_failed=True
     def process_request(self,request,client_address):
+        guard=self.resource_guard
         if not self.semaphore.acquire(blocking=False):
+            if guard is not None:guard.note_total()
             self.shutdown_request(request);return
-        try:super().process_request(request,client_address)
+        lease=None
+        try:
+            if guard is not None:
+                lease=guard.admit(request)
+                if lease is None:
+                    self.shutdown_request(request);self.semaphore.release();return
+            super().process_request(request,client_address)
         except BaseException:
+            if lease is not None:guard.release(lease)
             self.semaphore.release();raise
     def process_request_thread(self,request,client_address):
+        guard=self.resource_guard;lease=guard.lookup(request) if guard is not None else None
+        wrapped=None
         try:
             request.settimeout(self.timeout_seconds)
-            try:wrapped=self.context.wrap_socket(request,server_side=True)
+            try:
+                if guard is None:wrapped=self.context.wrap_socket(request,server_side=True)
+                else:
+                    if lease is None:return
+                    wrapped=self.context.wrap_socket(request,server_side=True,do_handshake_on_connect=False)
+                    if not guard.replace_socket(lease,wrapped):return
+                    wrapped.do_handshake()
+                    if not guard.begin_headers(lease):return
             except (OSError,ssl.SSLError):
-                self.security_event('TLS_HANDSHAKE_FAILED');self.shutdown_request(request);return
+                self.security_event('TLS_HANDSHAKE_FAILED');return
             super().process_request_thread(wrapped,client_address)
-        finally:self.semaphore.release()
+        finally:
+            # Idempotent cleanup even if wrap detached the original socket or
+            # a phase deadline interrupted the handshake.
+            try:self.shutdown_request(wrapped if wrapped is not None else request)
+            finally:
+                if lease is not None:guard.release(lease)
+                self.semaphore.release()
     def handle_error(self,request,client_address):
         # Avoid reflecting untrusted paths, secrets, or tracebacks in server logs.
         pass

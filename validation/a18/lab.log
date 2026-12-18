@@ -1,0 +1,5 @@
+synthetic-256KiB unguarded [(2.004, 3.216, 2), (2.008, 3.219, 2)]
+synthetic-256KiB guarded [(0.505, 0.614, 0), (0.507, 0.613, 0)]
+historical-ARF-zip guarded [(0.511, 0.613, 0), (0.504, 0.609, 0)]
+historical-ARF-zip unguarded [(2.005, 3.222, 2), (2.013, 3.232, 2)]
+{"rounds": 8, "exact_controls": 24, "denied_controls": 8, "stalled_sockets": 32, "guarded_complete_recovery": 4, "unguarded_still_occupied": 4}

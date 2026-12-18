@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import tempfile
 import time
 from .chunks import BLOCK,ZERO_BLOCK,MAX_ARTIFACT,MAX_METADATA,inventory
@@ -77,6 +78,10 @@ def release_path(root,release_id):
 
 def read_manifest(root,release_id):
     path=release_path(root,release_id)/'manifest.json'
-    with open(path,'rb') as f:data=f.read(MAX_METADATA+1)
+    fd=os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
+    with os.fdopen(fd,'rb') as f:
+        st=os.fstat(f.fileno())
+        if not stat.S_ISREG(st.st_mode) or not 0<st.st_size<=MAX_METADATA:raise ValueError('metadata file bound/type')
+        data=f.read(MAX_METADATA+1)
     if not data or len(data)>MAX_METADATA:raise ValueError('metadata bound')
     return data

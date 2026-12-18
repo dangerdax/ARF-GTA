@@ -38,7 +38,7 @@ def receipt_private(path):
         return private_from_pem(f.read(8192))
 
 def _main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a17');sub=p.add_subparsers(dest='cmd',required=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a18');sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('build-native')
     health=sub.add_parser('health',help='local HTTPS readiness probe');health.add_argument('--origin',required=True);health.add_argument('--ca')
     health.add_argument('--client-cert');health.add_argument('--client-key');health.add_argument('--tls-spki-sha256')
@@ -54,6 +54,10 @@ def _main():
     srv.add_argument('--client-ca',help='enable mandatory mutual TLS using explicit client CA')
     srv.add_argument('--security-state',help='owner-only durable ACL checkpoint and bounded security journal')
     srv.add_argument('--audit-capacity',type=int,default=2048)
+    srv.add_argument('--resource-guard',action='store_true',help='opt-in bounded connection phases and strict GET profile')
+    for name,typ in (('pending-connections',int),('handshake-seconds',float),('header-seconds',float),('response-seconds',float),
+                     ('max-head-bytes',int),('max-line-bytes',int),('max-fields',int),('max-requests-per-connection',int)):
+        srv.add_argument('--'+name,type=typ)
     srv.add_argument('--witness-approval',help='independent signed ACL approval + journal checkpoint')
     srv.add_argument('--witness-public-key',help='independently provisioned Ed25519 witness public key')
     srv.add_argument('--witness-origin-id',help='independent service identity; all three witness flags required')
@@ -185,12 +189,22 @@ def _main():
         if not a.acl and len(token)<32:p.error('set ARF_RELEASE_TOKEN or configure --acl')
         if a.acl and token:p.error('unset legacy token when using --acl')
         if a.bind!='127.0.0.1' and (not a.controlled_network or not a.acl):p.error('nonloopback binding requires --controlled-network and --acl; not public-ready')
-        with Server((a.bind,a.port),a.root,token if not a.acl else None,a.cert,a.tls_key,a.max_connections,access_file=a.acl,tcp_nodelay=a.tcp_nodelay,client_ca=a.client_ca,security_state_path=a.security_state,audit_capacity=a.audit_capacity,witness_approval=a.witness_approval,witness_public_key=a.witness_public_key,witness_origin_id=a.witness_origin_id) as server:
+        from .resource_guard import GuardConfig
+        values=dict(max_pending=a.pending_connections,handshake_seconds=a.handshake_seconds,header_seconds=a.header_seconds,
+                    response_seconds=a.response_seconds,max_head_bytes=a.max_head_bytes,max_line_bytes=a.max_line_bytes,
+                    max_fields=a.max_fields,max_requests=a.max_requests_per_connection)
+        if not a.resource_guard and any(v is not None for v in values.values()):p.error('resource limits require --resource-guard')
+        config=None
+        if a.resource_guard:
+            if values['max_pending'] is None:values['max_pending']=max(1,a.max_connections//2)
+            config=GuardConfig(**{k:v for k,v in values.items() if v is not None})
+        with Server((a.bind,a.port),a.root,token if not a.acl else None,a.cert,a.tls_key,a.max_connections,access_file=a.acl,tcp_nodelay=a.tcp_nodelay,client_ca=a.client_ca,security_state_path=a.security_state,audit_capacity=a.audit_capacity,witness_approval=a.witness_approval,witness_public_key=a.witness_public_key,witness_origin_id=a.witness_origin_id,resource_config=config) as server:
             print(f'HTTPS alpha listening on {server.server_address[0]}:{server.server_address[1]}',flush=True)
             try:server.serve_forever()
             except KeyboardInterrupt:pass
             finally:
                 if server.witness is not None:print(json.dumps({'security_audit_process':server.audit_stats()}),flush=True)
+                if config is not None:print(json.dumps({'resource_guard_process':server.resource_stats()}),flush=True)
     else:
         if len(token)<32:p.error('set ARF_RELEASE_TOKEN or --token-file')
         trust=None

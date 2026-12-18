@@ -1,5 +1,8 @@
 """Exercise the installed CLI outside the repo; generate ephemeral test credentials."""
 import hashlib
+import http.client
+import socket
+import ssl
 import json
 import os
 from pathlib import Path
@@ -135,7 +138,7 @@ def main(exe):
         wexport.write_text(cli('security-export','--security-state',wstate).stdout)
         cli('witness-sign','--export',wexport,'--acl',path,'--witness-key',d/'witness.key',
             '--origin-id','smoke-origin','--output',approval,'--enroll')
-        wargs=['--witness-approval',str(approval),'--witness-public-key',str(d/'witness.pub'),'--witness-origin-id','smoke-origin']
+        wargs=['--witness-approval',str(approval),'--witness-public-key',str(d/'witness.pub'),'--witness-origin-id','smoke-origin','--resource-guard','--pending-connections','2','--handshake-seconds','1','--header-seconds','2','--response-seconds','30','--max-requests-per-connection','2']
         inspect=lambda:json.loads(cli('witness-check','--security-state',wstate,'--approval',approval,
             '--witness-public-key',d/'witness.pub','--origin-id','smoke-origin').stdout)
         assert inspect()['installed'] is True and inspect()['remaining_events']==2048
@@ -144,6 +147,18 @@ def main(exe):
         try:
             ready=server.stdout.readline().strip();assert ready.startswith('HTTPS alpha listening on '),ready
             origin='https://localhost:'+ready.rsplit(':',1)[1]
+            # Exercise the installed guarded server with a bounded incomplete TLS
+            # connection and ambiguous framing. No external traffic.
+            context=ssl.create_default_context(cafile=ca);context.load_cert_chain(*clients['rotated'])
+            port=int(ready.rsplit(':',1)[1])
+            with socket.create_connection(('127.0.0.1',port),timeout=4) as raw:
+                try:assert raw.recv(1)==b''
+                except ConnectionResetError:pass
+            with socket.create_connection(('127.0.0.1',port),timeout=4) as raw:
+                with context.wrap_socket(raw,server_hostname='localhost') as bad:
+                    bad.sendall(b'GET /healthz HTTP/1.1\r\nHost: localhost\r\nContent-Length: 1\r\n\r\n')
+                    response=http.client.HTTPResponse(bad);response.begin();assert response.status==400 and response.read()==b''
+            assert cli('health','--origin',origin,'--ca',ca,*credential('rotated')).stdout.strip()=='ready'
             (d/'secure-artifact').unlink()
             assert json.loads(secure('rotated').stdout)['layout']=='whole'
             assert (d/'secure-artifact').read_bytes()==src4.read_bytes()
@@ -164,4 +179,5 @@ def main(exe):
             '--client-ca',client_ca,'--security-state',str(wstate),*wargs],cwd=d,env=env,capture_output=True,text=True,timeout=15)
         assert missing.returncode!=0 and not wstate.exists()
         print('PASS installed offline witness enrollment, exact ACL enforcement, persisted floor and missing-state refusal')
+        print('PASS installed resource guard handshake deadline, strict empty HTTP denial, readiness and exact transfer')
 if __name__=='__main__':main(sys.argv[1])
