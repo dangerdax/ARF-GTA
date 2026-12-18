@@ -95,12 +95,24 @@ class AdaptiveCodecsTest(unittest.TestCase):
         self.assertEqual(out.read_bytes(),self.new)
         self.assertEqual(stats['layout'],trace['layout'])
         self.assertNotIn('route_features',stats['decision'])
+        self.assertNotIn('route_timing',stats['decision'])
+        timing=trace['decision']['route_timing']
+        self.assertEqual(timing['schema'],'arf-route-timing/1')
+        self.assertTrue(timing['learning_eligible'])
+        self.assertEqual(timing['observed'],trace['layout'])
+        self.assertEqual(set(timing['stages_ns']),{'init_manifest','planning','execution','verification','installation','advisory'})
+        self.assertTrue(all(type(v) is int and v>=0 for v in timing['stages_ns'].values()))
+        self.assertEqual(sum(timing['stages_ns'].values()),timing['total_ns'])
+        self.assertGreater(timing['total_ns'],0)
         features=trace['decision']['route_features']
         self.assertEqual(features['authorized'],trace['layout'])
         self.assertEqual(features['artifact_bytes'],len(self.new))
         self.assertEqual(set(features['params'][:2]),{30,40})
         self.assertIn(features['authorized'],[c['name'] for c in features['candidates']])
         self.assertTrue(all(set(c)=={'name','wire','requests','raw_network','compressed','base_scan'} for c in features['candidates']))
+        _,existing=self.get('auto',tag='trace',trace_components=True)
+        self.assertEqual(existing['layout'],'existing')
+        self.assertNotIn('decision',existing)
         with self.assertRaises(ValueError):self.get(tag='invalid',trace_components='yes')
     def test_invalid_hints_and_mode(self):
         for value in (float('nan'),float('inf'),0,-1):
@@ -113,7 +125,7 @@ class AdaptiveCodecsTest(unittest.TestCase):
     def test_corrupt_whole_pack_never_replaces(self):
         p=self.meta.parent/'pack-whole'
         with p.open('r+b') as f:f.seek(24);x=f.read(1);f.seek(24);f.write(bytes([x[0]^0x10]))
-        with self.assertRaises(IntegrityError):self.get('whole-zstd',tag='bad')
+        with self.assertRaises(IntegrityError):self.get('whole-zstd',tag='bad',trace_components=True)
         self.assertEqual((self.d/'out-bad').read_bytes(),self.old)
     def test_corrupt_range_pack_never_replaces(self):
         # Force an uncached download of the first compressed fixed extent.
@@ -122,7 +134,7 @@ class AdaptiveCodecsTest(unittest.TestCase):
         with self.assertRaises(IntegrityError):self.get('fixed-zstd',prior=False,tag='bad')
         self.assertFalse((self.d/'out-bad').exists())
     def test_encoded_range_restart_exact(self):
-        with self.assertRaises(InterruptedError):self.get('fixed-zstd',tag='resume',stop_after_batches=1)
+        with self.assertRaises(InterruptedError):self.get('fixed-zstd',tag='resume',stop_after_batches=1,trace_components=True)
         self.assertEqual((self.d/'out-resume').read_bytes(),self.old)
         out,stats=self.get('fixed-zstd',tag='resume')
         self.assertEqual(out.read_bytes(),self.new);self.assertGreater(stats['reused_bytes'],0)

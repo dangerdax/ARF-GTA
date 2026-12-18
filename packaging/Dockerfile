@@ -12,7 +12,7 @@ RUN python -m pip wheel --wheel-dir /wheelhouse -r requirements-release.lock && 
 FROM python:3.12-slim
 RUN groupadd --gid 10001 fusion && useradd --uid 10001 --gid 10001 --create-home --shell /usr/sbin/nologin fusion
 COPY --from=build /wheelhouse /wheelhouse
-RUN python -m pip install --no-index --find-links /wheelhouse arf-gta-fusion==0.1.0a13 && rm -rf /wheelhouse
+RUN python -m pip install --no-index --find-links /wheelhouse arf-gta-fusion==0.1.0a14 && rm -rf /wheelhouse
 USER 10001:10001
 EXPOSE 8443
 HEALTHCHECK --interval=30s --timeout=8s --start-period=10s --retries=3 CMD ["arf-fusion","health","--origin","https://localhost:8443","--ca","/run/fusion/ca.pem"]

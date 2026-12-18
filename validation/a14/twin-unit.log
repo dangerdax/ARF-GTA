@@ -1,0 +1,11 @@
+test_bounded_memory_freshness_and_identity (test_digital_twin.TwinTests.test_bounded_memory_freshness_and_identity) ... ok
+test_cold_abstains_then_measured_advantage (test_digital_twin.TwinTests.test_cold_abstains_then_measured_advantage) ... ok
+test_forced_calibration_cannot_supply_auto_overhead (test_digital_twin.TwinTests.test_forced_calibration_cannot_supply_auto_overhead) ... ok
+test_scope_and_wire_limit (test_digital_twin.TwinTests.test_scope_and_wire_limit) ... ok
+test_shift_quarantines_and_recovers (test_digital_twin.TwinTests.test_shift_quarantines_and_recovers) ... ok
+test_uncertain_unverified_and_fallback_do_not_learn (test_digital_twin.TwinTests.test_uncertain_unverified_and_fallback_do_not_learn) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.065s
+
+OK

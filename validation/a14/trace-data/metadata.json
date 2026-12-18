@@ -1,0 +1,58 @@
+{
+  "boundary": "separate Linux publisher/client and HTTPS service processes, actual TLS; per-response app write pacing not WAN; exact cmp independent outside timing",
+  "security": "same root policy, scoped ACL, release manifest and exact output hash per case; all forced baselines share publication metadata",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "seed": 96213,
+  "rounds": 3,
+  "size_mib": 8,
+  "warm_prior": true,
+  "learn_trials": false,
+  "guard_trials": false,
+  "reference_trials": false,
+  "segment_trials": true,
+  "window_trials": true,
+  "verified_trials": true,
+  "latency_ablation": false,
+  "selector_only": false,
+  "min_pack_savings_pct": 1,
+  "profiles": [
+    {
+      "name": "fast-loopback-known-nodelay",
+      "pace_bytes_per_second": 0,
+      "delay_per_request_s": 0,
+      "training_pace_bytes_per_second": 0,
+      "training_delay_s": 0,
+      "link_mbps_prior": 1000,
+      "rtt_ms_prior": 0,
+      "server_tcp_nodelay": true
+    },
+    {
+      "name": "fast-loopback-unknown-nodelay",
+      "pace_bytes_per_second": 0,
+      "delay_per_request_s": 0,
+      "training_pace_bytes_per_second": 0,
+      "training_delay_s": 0,
+      "link_mbps_prior": 100,
+      "rtt_ms_prior": 20,
+      "server_tcp_nodelay": true
+    },
+    {
+      "name": "paced-80Mbps-40ms-nodelay",
+      "pace_bytes_per_second": 10000000,
+      "delay_per_request_s": 0.04,
+      "training_pace_bytes_per_second": 10000000,
+      "training_delay_s": 0.04,
+      "link_mbps_prior": 80,
+      "rtt_ms_prior": 40,
+      "server_tcp_nodelay": true
+    }
+  ],
+  "case_files": [
+    "sparse-random-update.json",
+    "shifted-mixed-update.json",
+    "unrelated-compressible.json",
+    "real-arf-zip.json",
+    "real-arf-tar.json"
+  ]
+}

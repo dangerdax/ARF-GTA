@@ -1,5 +1,7 @@
 # Adaptive Relay Fabric (ARF)
 
+> **a14 research checkpoint:** [bounded recursive stage-cost digital twin](validation/a14/README.md). Verified timing, drift quarantine and conservative shadow feedback; held-out twin abstains and does not beat static. No live route override.
+
 > **a13 research checkpoint:** [component-aware adaptive shadow recovery, risk frontier and measured trace qualification](validation/a13/README.md). Synthetic latency gates pass; traffic and measured replay gates fail. No live route override.
 
 > **a12 research checkpoint:** [partial-feedback adaptive recovery and restored a8/a9 evidence](validation/a12/README.md). No live route override; performance gates remain open. Historical ARF-GTA names and package identifiers remain for compatibility.
