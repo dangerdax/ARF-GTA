@@ -9,7 +9,7 @@ class ReleaseModules(build_py):
 
 setup(
     name="arf-gta-fusion",
-    version="0.1.0a14",
+    version="0.1.0a15",
     description="Adaptive Relay Fabric controlled engineering release layer",
     packages=["fusion_release"],
     ext_modules=[Extension("fusion_release._gear",["evaluation/download_fusion/gear.c"],

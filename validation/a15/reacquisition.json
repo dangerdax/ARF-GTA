@@ -1,0 +1,199 @@
+{
+  "boundary": "Simulated matched counterfactual with separately authorized lab probes; no real network or production execution",
+  "seeds": 100,
+  "rows": 160000,
+  "metrics": {
+    "static": {
+      "all": {
+        "cases": 40000,
+        "recommendations": 0,
+        "actual_probes": 0,
+        "harmful": 0,
+        "p95_regret": 6.134518294365865,
+        "median_regret": 3.8252195491318606,
+        "total_seconds": 26718.68946249933,
+        "wall_ratio": 1.0,
+        "wire_fraction": 1.0
+      },
+      "phase": {
+        "0": {
+          "cases": 8000,
+          "recommendations": 0,
+          "actual_probes": 0,
+          "harmful": 0,
+          "p95_regret": 6.549084968911015,
+          "median_regret": 5.835468935406395,
+          "total_seconds": 6560.822027958031,
+          "wall_ratio": 1.0,
+          "wire_fraction": 1.0
+        },
+        "1": {
+          "cases": 8000,
+          "recommendations": 0,
+          "actual_probes": 0,
+          "harmful": 0,
+          "p95_regret": 0.0,
+          "median_regret": 0.0,
+          "total_seconds": 479.93492206311504,
+          "wall_ratio": 1.0,
+          "wire_fraction": 1.0
+        },
+        "2": {
+          "cases": 24000,
+          "recommendations": 0,
+          "actual_probes": 0,
+          "harmful": 0,
+          "p95_regret": 4.340899856408447,
+          "median_regret": 3.8252195491318606,
+          "total_seconds": 19677.932512478183,
+          "wall_ratio": 1.0,
+          "wire_fraction": 1.0
+        }
+      }
+    },
+    "uncontrolled-stale": {
+      "all": {
+        "cases": 40000,
+        "recommendations": 40000,
+        "actual_probes": 0,
+        "harmful": 8000,
+        "p95_regret": 16.719965730606297,
+        "median_regret": 0.0,
+        "total_seconds": 13196.278372964423,
+        "wall_ratio": 0.493896917791791,
+        "wire_fraction": 0.5
+      },
+      "phase": {
+        "0": {
+          "cases": 8000,
+          "recommendations": 8000,
+          "actual_probes": 0,
+          "harmful": 0,
+          "p95_regret": 0.0,
+          "median_regret": 0.0,
+          "total_seconds": 959.3965262380179,
+          "wall_ratio": 0.14623114636392864,
+          "wire_fraction": 0.5
+        },
+        "1": {
+          "cases": 8000,
+          "recommendations": 8000,
+          "actual_probes": 0,
+          "harmful": 8000,
+          "p95_regret": 17.60546789325926,
+          "median_regret": 15.980390317962256,
+          "total_seconds": 8158.235869143167,
+          "wall_ratio": 16.99862938515297,
+          "wire_fraction": 0.5
+        },
+        "2": {
+          "cases": 24000,
+          "recommendations": 24000,
+          "actual_probes": 0,
+          "harmful": 0,
+          "p95_regret": 0.0,
+          "median_regret": 0.0,
+          "total_seconds": 4078.645977583238,
+          "wall_ratio": 0.20727004602728893,
+          "wire_fraction": 0.5
+        }
+      }
+    },
+    "a14-passive": {
+      "all": {
+        "cases": 40000,
+        "recommendations": 8100,
+        "actual_probes": 0,
+        "harmful": 100,
+        "p95_regret": 4.276262073923138,
+        "median_regret": 3.5352122515756648,
+        "total_seconds": 21212.602082793055,
+        "wall_ratio": 0.7939237481151808,
+        "wire_fraction": 0.89875
+      },
+      "phase": {
+        "0": {
+          "cases": 8000,
+          "recommendations": 8000,
+          "actual_probes": 0,
+          "harmful": 0,
+          "p95_regret": 0.0,
+          "median_regret": 0.0,
+          "total_seconds": 959.3965262380179,
+          "wall_ratio": 0.14623114636392864,
+          "wire_fraction": 0.5
+        },
+        "1": {
+          "cases": 8000,
+          "recommendations": 100,
+          "actual_probes": 0,
+          "harmful": 100,
+          "p95_regret": 0.0,
+          "median_regret": 0.0,
+          "total_seconds": 575.2730440768551,
+          "wall_ratio": 1.1986480200355212,
+          "wire_fraction": 0.99375
+        },
+        "2": {
+          "cases": 24000,
+          "recommendations": 0,
+          "actual_probes": 0,
+          "harmful": 0,
+          "p95_regret": 4.340899856408447,
+          "median_regret": 3.8252195491318606,
+          "total_seconds": 19677.932512478183,
+          "wall_ratio": 1.0,
+          "wire_fraction": 1.0
+        }
+      }
+    },
+    "a15-lab-probe": {
+      "all": {
+        "cases": 40000,
+        "recommendations": 25600,
+        "actual_probes": 400,
+        "harmful": 200,
+        "p95_regret": 4.0157277009630015,
+        "median_regret": 0.0,
+        "total_seconds": 9997.996317349918,
+        "wall_ratio": 0.3741948620415113,
+        "wire_fraction": 0.68
+      },
+      "phase": {
+        "0": {
+          "cases": 8000,
+          "recommendations": 8000,
+          "actual_probes": 0,
+          "harmful": 0,
+          "p95_regret": 0.0,
+          "median_regret": 0.0,
+          "total_seconds": 959.3965262380179,
+          "wall_ratio": 0.14623114636392864,
+          "wire_fraction": 0.5
+        },
+        "1": {
+          "cases": 8000,
+          "recommendations": 200,
+          "actual_probes": 100,
+          "harmful": 200,
+          "p95_regret": 0.0,
+          "median_regret": 0.0,
+          "total_seconds": 670.9915513251113,
+          "wall_ratio": 1.3980886167664017,
+          "wire_fraction": 0.9875
+        },
+        "2": {
+          "cases": 24000,
+          "recommendations": 17400,
+          "actual_probes": 300,
+          "harmful": 0,
+          "p95_regret": 4.119677297762027,
+          "median_regret": 0.0,
+          "total_seconds": 8367.608239786789,
+          "wall_ratio": 0.4252280179577156,
+          "wire_fraction": 0.6375
+        }
+      }
+    }
+  }
+}

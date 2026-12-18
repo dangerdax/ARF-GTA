@@ -128,6 +128,25 @@ class State:
             hint=self.db.execute('SELECT size FROM prior_inventory WHERE singleton=1 AND authority=? AND target=?',(authority,str(Path(target).absolute()))).fetchone()
             return hint is not None and hint[0]==size
         except (ValueError,TypeError,sqlite3.Error):return False
+    def claim_receipt_challenge(self,challenge,capacity=4096):
+        """Consume a preverified challenge locally before network I/O.
+
+        A failed attempt needs a fresh challenge. Trusted state directory
+        boundary; copied/deleted state cannot prevent receiver-side replay.
+        """
+        now=int(time.time())
+        if not challenge['issued']<=now<challenge['expires']:raise IntegrityError('receipt challenge expired')
+        with self.db:
+            self.db.execute('BEGIN IMMEDIATE')
+            self.db.execute('CREATE TABLE IF NOT EXISTS receiver_receipt_clock (id INTEGER PRIMARY KEY CHECK(id=1), latest INTEGER NOT NULL)')
+            self.db.execute('CREATE TABLE IF NOT EXISTS receiver_receipt_nonces (nonce TEXT PRIMARY KEY, expires INTEGER NOT NULL)')
+            row=self.db.execute('SELECT latest FROM receiver_receipt_clock WHERE id=1').fetchone()
+            if row and now<row[0]:raise IntegrityError('receiver receipt clock rollback')
+            self.db.execute('INSERT INTO receiver_receipt_clock VALUES (1,?) ON CONFLICT(id) DO UPDATE SET latest=excluded.latest',(now,))
+            self.db.execute('DELETE FROM receiver_receipt_nonces WHERE expires<=?',(now,))
+            if self.db.execute('SELECT 1 FROM receiver_receipt_nonces WHERE nonce=?',(challenge['nonce'],)).fetchone():raise IntegrityError('receiver challenge replay')
+            if self.db.execute('SELECT COUNT(*) FROM receiver_receipt_nonces').fetchone()[0]>=capacity:raise IntegrityError('receiver challenge ledger full')
+            self.db.execute('INSERT INTO receiver_receipt_nonces VALUES (?,?)',(challenge['nonce'],challenge['expires']))
     def check_release(self,project,version,pin):
         row=self.db.execute('SELECT version,digest FROM highest WHERE project=?',(project,)).fetchone()
         if row and (version<row[0] or (version==row[0] and pin!=row[1])):

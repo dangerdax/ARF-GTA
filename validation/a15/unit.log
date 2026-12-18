@@ -1,0 +1,17 @@
+test_expiry_capacity_and_clock_rollback (test_transfer_receipts.ReceiptTests.test_expiry_capacity_and_clock_rollback) ... ok
+test_pin_wrong_origin_policy_key_and_strategy (test_transfer_receipts.ReceiptTests.test_pin_wrong_origin_policy_key_and_strategy) ... ok
+test_receipt_learner_replay_and_scope_isolation (test_transfer_receipts.ReceiptTests.test_receipt_learner_replay_and_scope_isolation) ... ok
+test_replay_survives_reopen_concurrency_and_cross_ledger (test_transfer_receipts.ReceiptTests.test_replay_survives_reopen_concurrency_and_cross_ledger) ... ok
+test_signature_tamper_key_binding_and_canonical (test_transfer_receipts.ReceiptTests.test_signature_tamper_key_binding_and_canonical) ... ok
+test_signed_malformed_and_unissued_are_not_accepted (test_transfer_receipts.ReceiptTests.test_signed_malformed_and_unissued_are_not_accepted) ... ok
+test_verifier_pin_and_ledger_permissions (test_transfer_receipts.ReceiptTests.test_verifier_pin_and_ledger_permissions) ... ok
+test_forged_handshake_before_http_and_peer_substitution (test_transfer_receipts.ReceiptTransferTests.test_forged_handshake_before_http_and_peer_substitution) ... ok
+test_interruption_no_success_receipt (test_transfer_receipts.ReceiptTransferTests.test_interruption_no_success_receipt) ... ok
+test_real_success_existing_no_unauthorized_learning (test_transfer_receipts.ReceiptTransferTests.test_real_success_existing_no_unauthorized_learning) ... ok
+test_receipt_sign_failure_reports_installed_without_receipt (test_transfer_receipts.ReceiptTransferTests.test_receipt_sign_failure_reports_installed_without_receipt) ... ok
+test_wrong_size_and_corruption_no_install (test_transfer_receipts.ReceiptTransferTests.test_wrong_size_and_corruption_no_install) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 3.704s
+
+OK

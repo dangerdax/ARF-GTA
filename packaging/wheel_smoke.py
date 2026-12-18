@@ -66,6 +66,27 @@ def main(exe):
             assert (d/'artifact').read_bytes()==src4.read_bytes()
             assert get(v1,1,'signer',check=False).returncode!=0
             assert (d/'artifact').read_bytes()==src4.read_bytes()
+            # Independently pinned verifier/receiver keys and trusted TLS SPKI.
+            for role in ('receiver','verifier'):
+                cli('keygen','--private',d/(role+'.key'),'--public',d/(role+'.pub'))
+            peer_pin=cli('tls-spki',cert).stdout.strip()
+            challenge=cli('receipt-issue','--ledger',d/'receipt-ledger.sqlite','--origin',origin,'--public-key',d/'next.pub','--root-public-key',d/'root.pub','--trust-policy',d/'trust2.json',
+                          '--receiver-public-key',d/'receiver.pub','--verifier-key',d/'verifier.key','--audience','a'*64,'--release-id',v4['release_id'],'--sha256',v4['sha256'],
+                          '--tls-spki-sha256',peer_pin,'--project','smoke','--version',4,'--policy-generation',2,'--artifact-bytes',v4['size'],'--strategy','whole')
+            (d/'challenge.json').write_text(challenge.stdout)
+            # Force an actual new installation; no preexisting output.
+            receipt_args=['get',d/'receipt-artifact','--origin',origin,'--ca',ca,'--token-file',d/'credential','--public-key',d/'next.pub','--root-public-key',d/'root.pub',
+                          '--trust-policy',d/'trust2.json','--policy-generation',2,'--release-id',v4['release_id'],'--sha256',v4['sha256'],'--project','smoke','--version',4,
+                          '--state',d/'receipt-state','--cache-mib',0,'--strategy','whole','--receipt-key',d/'receiver.key','--receipt-challenge',d/'challenge.json',
+                          '--receipt-verifier-public-key',d/'verifier.pub']
+            got=cli(*receipt_args);receipt_result=json.loads(got.stdout);assert receipt_result['receipt_status']=='signed'
+            assert (d/'receipt-artifact').read_bytes()==src4.read_bytes()
+            (d/'receipt-result.json').write_text(got.stdout)
+            args=['receipt-accept',d/'receipt-result.json','--ledger',d/'receipt-ledger.sqlite','--receiver-public-key',d/'receiver.pub','--verifier-public-key',d/'verifier.pub']
+            assert json.loads(cli(*args).stdout)['accepted']
+            assert cli(*args,check=False).returncode==3
+            assert cli(*receipt_args,check=False).returncode==3
+            print('PASS installed signed receipt challenge, peer pin, exact installation, verifier acceptance and both replay denials')
             print('PASS compiler-free installed CLI, compressed, signed reference segmented and window-addressed delivery, passive learning, ACL, signed root policy, exact update, old-key rollback denial')
         finally:
             server.terminate()
