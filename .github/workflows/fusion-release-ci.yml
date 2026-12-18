@@ -167,6 +167,10 @@ jobs:
               pathlib.Path(root, d).mkdir(parents=True, exist_ok=True)
           pathlib.Path(root, "tmp").chmod(0o1777)
           PY
+          # The service never requires setuid/setgid executables.
+          find "$root" -type f -perm /6000 -print > container-evidence/minimal-privileged-files-removed.txt
+          find "$root" -type f -perm /6000 -exec chmod a-s {} +
+          test -z "$(find "$root" -type f -perm /6000 -print -quit)"
           du -sb "$root" > container-evidence/minimal-root-size.txt
           tar -C "$root" -cf "$RUNNER_TEMP/arf-minimal-root.tar" .
           tar -tvf "$RUNNER_TEMP/arf-minimal-root.tar" > container-evidence/minimal-root-files.txt
