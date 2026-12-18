@@ -146,6 +146,32 @@ jobs:
               dpkg-query -S "$p" 2>/dev/null || dpkg-query -S "$resolved" 2>/dev/null || printf "UNMAPPED %s\n" "$resolved"
             done
           ' < container-evidence/native-library-paths.txt > container-evidence/native-library-provenance.txt
+      - name: Construct experimental minimal root filesystem
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/arf-minimal-root"
+          mkdir -p "$root"
+          cid=$(docker create arf-pilot:qualification)
+          trap 'docker rm "$cid" >/dev/null' EXIT
+          docker export "$cid" > "$RUNNER_TEMP/arf-full-root.tar"
+          python - "$root" "$RUNNER_TEMP/arf-full-root.tar" <<'PY'
+          import pathlib, sys, tarfile
+          root, archive = sys.argv[1:]
+          # Conservative prototype: retain complete library trees and package metadata.
+          prefixes = ("usr/local/", "opt/arf/", "usr/lib/", "lib/", "lib64/", "etc/ssl/", "etc/ld.so", "var/lib/dpkg/")
+          exact = {"usr/bin/dash", "usr/bin/sh", "bin", "lib", "lib64", "etc/passwd", "etc/group", "etc/nsswitch.conf", "etc/hosts", "etc/resolv.conf"}
+          with tarfile.open(archive) as t:
+              members = [m for m in t if m.name.lstrip("./") in exact or m.name.lstrip("./").startswith(prefixes)]
+              t.extractall(root, members=members, filter="fully_trusted")
+          for d in ("tmp", "run", "srv/releases", "var/lib/arf-fusion-security"):
+              pathlib.Path(root, d).mkdir(parents=True, exist_ok=True)
+          pathlib.Path(root, "tmp").chmod(0o1777)
+          PY
+          du -sb "$root" > container-evidence/minimal-root-size.txt
+          tar -C "$root" -cf "$RUNNER_TEMP/arf-minimal-root.tar" .
+          docker import "$RUNNER_TEMP/arf-minimal-root.tar" arf-pilot:minimal-experiment
+          docker run --rm --network none --user 10001:10001 --entrypoint /opt/arf/bin/python arf-pilot:minimal-experiment -c 'import ssl, sqlite3, ctypes, zlib; assert sqlite3.connect(":memory:").execute("select 1").fetchone()==(1,)'
+          docker run --rm --network none --user 10001:10001 --entrypoint /bin/sh arf-pilot:minimal-experiment -ec 'test -x /opt/arf/bin/pilot-container'
       - name: Qualify isolated container network and persistent restart
         run: |
           "$RUNNER_TEMP/pilot-build/bin/python" packaging/container_pilot_smoke.py --image arf-pilot:qualification --output container-evidence/container-smoke.json
