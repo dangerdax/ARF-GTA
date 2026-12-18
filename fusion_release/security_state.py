@@ -16,6 +16,11 @@ from .metadata import canonical,digest,hex32,_unique
 CODES=frozenset({'ACL_ADVANCED','ACL_UNAVAILABLE','AUTH_DENIED','PEER_DENIED','SCOPE_DENIED',
                  'RATE_LIMITED','TLS_HANDSHAKE_FAILED','REQUEST_REJECTED','HEALTH_UNAVAILABLE'})
 ZERO='0'*64
+# A canonical security event consists of five small fields; even three
+# maximum-width SQLite integers fit comfortably within this record limit.
+MAX_EVENT_BYTES=512
+MAX_STATE_ROW_BYTES=4096
+
 
 def _private_file(path,create=False):
     flags=os.O_RDWR if create else os.O_RDONLY
@@ -52,20 +57,40 @@ def verify_snapshot(snapshot,expected_head=None):
     if prev!=head['digest']:raise ValueError('audit head digest')
     return True
 
-def _read(db):
-    mode,generation,fp,capacity,seq,head=db.execute('SELECT mode,generation,fingerprint,capacity,seq,head FROM security_checkpoint WHERE id=1').fetchone()
-    if (generation==0 and fp is not None) or (generation!=0 and not hex32(fp)):raise ValueError('audit policy checkpoint')
-    entries=[]
-    for row_seq,raw,dg in db.execute('SELECT seq,event,digest FROM security_events ORDER BY seq'):
-        event=json.loads(raw,object_pairs_hook=_unique)
-        if type(event) is not dict or event.get('sequence')!=row_seq or canonical(event)!=raw:raise ValueError('audit stored record mismatch')
-        entries.append({'event':event,'digest':dg})
-    out=dict(schema='arf-security-events/1',mode=mode,generation=generation,capacity=capacity,head=dict(sequence=seq,digest=head),events=entries)
-    verify_snapshot(out)
-    return out
+def _read(db,expected_capacity=None):
+    # SQLite's limit applies to stored result rows as well as individual
+    # strings/blobs. Scope it to the read so unrelated write fault injection
+    # and connection settings are not changed.
+    previous=db.getlimit(sqlite3.SQLITE_LIMIT_LENGTH)
+    db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,min(previous,MAX_STATE_ROW_BYTES))
+    try:
+        row=db.execute('SELECT mode,generation,fingerprint,capacity,seq,head FROM security_checkpoint WHERE id=1').fetchone()
+        if row is None:raise ValueError('audit checkpoint missing')
+        mode,generation,fp,capacity,seq,head=row
+        if mode!='mtls' or type(generation) is not int or generation<0 or type(capacity) is not int or not 1<=capacity<=65536 or type(seq) is not int or seq<0 or not hex32(head):
+            raise ValueError('audit checkpoint bounds')
+        if expected_capacity is not None and capacity!=expected_capacity:
+            raise ValueError('audit capacity change requires explicit state migration')
+        if (generation==0 and fp is not None) or (generation!=0 and not hex32(fp)):raise ValueError('audit policy checkpoint')
+        entries=[];retained=min(capacity,seq)
+        # Fetch at most one more than the expected number, to detect extra
+        # rows without scanning or parsing an arbitrarily large journal.
+        for row_seq,raw,dg in db.execute('SELECT seq,event,digest FROM security_events ORDER BY seq LIMIT ?', (retained+1,)):
+            if len(entries)>=retained:raise ValueError('audit retention count')
+            if type(raw) is not bytes or not 0<len(raw)<=MAX_EVENT_BYTES or not hex32(dg):raise ValueError('audit stored record bounds')
+            event=json.loads(raw,object_pairs_hook=_unique)
+            if type(event) is not dict or event.get('sequence')!=row_seq or canonical(event)!=raw:raise ValueError('audit stored record mismatch')
+            entries.append({'event':event,'digest':dg})
+        out=dict(schema='arf-security-events/1',mode=mode,generation=generation,capacity=capacity,head=dict(sequence=seq,digest=head),events=entries)
+        verify_snapshot(out)
+        return out
+    except sqlite3.DataError as exc:
+        raise ValueError('audit stored row bounds') from exc
+    finally:
+        db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,previous)
 
-def _export(db):
-    snapshot=_read(db)
+def _export(db,expected_capacity=None):
+    snapshot=_read(db,expected_capacity)
     generation,fingerprint=db.execute('SELECT generation,fingerprint FROM security_checkpoint WHERE id=1').fetchone()
     return dict(schema='arf-security-export/1',policy=dict(generation=generation,fingerprint=fingerprint),journal=snapshot)
 
@@ -89,7 +114,7 @@ class SecurityState:
     def __init__(self,path,capacity=2048,*,witness=None):
         if type(capacity) is not int or not 1<=capacity<=65536:raise ValueError('audit capacity')
         _private_file(path,create=witness is None)
-        self.witness=witness
+        self.witness=witness;self.capacity=capacity
         self.lock=threading.Lock();self.db=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=rw',uri=True,timeout=15,check_same_thread=False)
         try:
             self.db.execute('PRAGMA journal_mode=WAL')
@@ -98,11 +123,10 @@ class SecurityState:
             self.db.execute('CREATE TABLE IF NOT EXISTS security_checkpoint (id INTEGER PRIMARY KEY CHECK(id=1), mode TEXT NOT NULL, generation INTEGER NOT NULL, fingerprint TEXT, capacity INTEGER NOT NULL, seq INTEGER NOT NULL, head TEXT NOT NULL)')
             self.db.execute('CREATE TABLE IF NOT EXISTS security_events (seq INTEGER PRIMARY KEY, event BLOB NOT NULL, digest TEXT NOT NULL)')
             self.db.execute('INSERT OR IGNORE INTO security_checkpoint VALUES (1,?,?,?,?,?,?)',('mtls',0,None,capacity,0,ZERO))
-            snapshot=_read(self.db)
-            if snapshot['capacity']!=capacity:raise ValueError('audit capacity change requires explicit state migration')
             if self.witness is not None:
                 from .witness import check_lineage
-                check_lineage(_export(self.db),self.witness)
+                check_lineage(_export(self.db,self.capacity),self.witness)
+            else:_read(self.db,capacity)
             self.db.commit()
         except BaseException:
             self.db.close();raise
@@ -120,7 +144,7 @@ class SecurityState:
         # Validate within the same SQLite transaction as the protected operation.
         if self.witness is not None:
             from .witness import check_lineage
-            check_lineage(_export(self.db),self.witness)
+            check_lineage(_export(self.db,self.capacity),self.witness)
     def _room(self):
         if self.witness is None:return True
         seq,capacity=self.db.execute('SELECT seq,capacity FROM security_checkpoint WHERE id=1').fetchone()
@@ -150,4 +174,4 @@ class SecurityState:
     def snapshot(self):
         with self.lock,self.db:
             self.db.execute('BEGIN')
-            return _read(self.db)
+            return _read(self.db,self.capacity)
