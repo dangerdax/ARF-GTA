@@ -1,0 +1,125 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:43818d22-6e68-4812-bbfa-9c36016fc46c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-18T08:02:50.493753+00:00",
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:pypi/arf-gta-fusion@0.1.0a5",
+      "name": "arf-gta-fusion",
+      "version": "0.1.0a5",
+      "purl": "pkg:pypi/arf-gta-fusion@0.1.0a5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d7555259dfe56f5bce44e647cc8b6036538dc2ea8d713b7365ab1548c33bbe40"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "arf:scope",
+        "value": "engineering wheel + installed pinned Python runtime dependencies only; not complete binary inventory"
+      },
+      {
+        "name": "arf:python",
+        "value": "3.12.16"
+      },
+      {
+        "name": "arf:platform",
+        "value": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      {
+        "name": "arf:cryptography-openssl",
+        "value": "OpenSSL 4.0.1 9 Jun 2026"
+      },
+      {
+        "name": "arf:zstd-native",
+        "value": "1.5.7"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cryptography@50.0.0",
+      "name": "cryptography",
+      "version": "50.0.0",
+      "purl": "pkg:pypi/cryptography@50.0.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cffi@2.1.1",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "licenses": [
+        {
+          "expression": "MIT-0"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycparser@3.0",
+      "name": "pycparser",
+      "version": "3.0",
+      "purl": "pkg:pypi/pycparser@3.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/zstandard@0.25.0",
+      "name": "zstandard",
+      "version": "0.25.0",
+      "purl": "pkg:pypi/zstandard@0.25.0",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:pypi/arf-gta-fusion@0.1.0a5",
+      "dependsOn": [
+        "pkg:pypi/cryptography@50.0.0",
+        "pkg:pypi/cffi@2.1.1",
+        "pkg:pypi/pycparser@3.0",
+        "pkg:pypi/zstandard@0.25.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/cryptography@50.0.0",
+      "dependsOn": [
+        "pkg:pypi/cffi@2.1.1"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/cffi@2.1.1",
+      "dependsOn": [
+        "pkg:pypi/pycparser@3.0"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pycparser@3.0",
+      "dependsOn": []
+    },
+    {
+      "ref": "pkg:pypi/zstandard@0.25.0",
+      "dependsOn": []
+    }
+  ]
+}

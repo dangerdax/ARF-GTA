@@ -1,0 +1,1 @@
+PASS: second clean same-host build byte-identical (fixed SOURCE_DATE_EPOCH; same pinned build tools/flags)

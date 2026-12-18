@@ -1,5 +1,7 @@
 # ARF-GTA | Allen Relay Fabric
 
+> **Separate controlled download-optimizer engineering alpha:** [ARF-GTA Fusion 0.1.0a7](README_RELEASE_SEGMENTS.md) adds bounded segmented reference delivery, dual-release ACL authorization, durable window resume and fast-link stress selection, retaining independent whole/chunk and prior reference alternatives. It does not replace or change the original ARF v0.3 research protocol.
+
 > **Research branch: adaptive cache/reference negotiation.** Preregistered experiment did not meet the go gates; production v0.3.0 unchanged. See [success/kill criteria](docs/ARF_NEGOTIATION_SUCCESS_CRITERIA_2026-12-17.md), [measured results](validation/2026-12-17/adaptive-negotiation/README.md) and [prior freshness results](validation/2026-12-17/fresh-broker/README.md).
 
 **Principal researcher: Greg Thomas Allen (GTA)**  

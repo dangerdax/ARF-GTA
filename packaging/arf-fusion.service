@@ -1,0 +1,26 @@
+# Operator-reviewed systemd example. Create dedicated fusion user and directories.
+[Unit]
+Description=ARF-GTA Fusion controlled distribution service
+After=network.target
+
+[Service]
+Type=simple
+User=fusion
+Group=fusion
+ExecStart=/opt/arf-fusion/bin/arf-fusion serve --root /srv/arf-fusion/releases --cert /etc/arf-fusion/server.pem --tls-key /etc/arf-fusion/server.key --acl /etc/arf-fusion/acl.json --bind 127.0.0.1 --port 8443
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+ReadOnlyPaths=/srv/arf-fusion/releases /etc/arf-fusion
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+UMask=0077
+LimitNOFILE=256
+MemoryMax=512M
+TasksMax=64
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

@@ -10,11 +10,11 @@ from .wire import encode
 from .projection_ledger import ProjectionLedger
 
 class ProjectedSQLSource(DirectSource):
-    def __init__(self,path,token,prefix,key_path,*,fused=False):
+    def __init__(self,path,token,prefix,key_path,*,fused=False,ledger_cls=ProjectionLedger):
         self.fused=fused
         super().__init__(path,token,prefix)
         try:
-            self.ledger=ProjectionLedger(self.db,key_path,"evidence","digest")
+            self.ledger=ledger_cls(self.db,key_path,"evidence","digest")
         except BaseException:
             self.close()
             raise

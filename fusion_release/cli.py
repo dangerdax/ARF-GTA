@@ -1,0 +1,107 @@
+"""ARF Fusion release alpha publisher/service/client. Controlled environments only."""
+import argparse
+import http.client
+import ssl
+import sys
+from urllib.parse import urlsplit
+import json
+import os
+from pathlib import Path
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from .chunks import build
+from .metadata import private_from_pem,public_from_pem,key_id,IntegrityError
+from .access import new_token,token_digest
+from .trust import issue,MAX_POLICY
+from .store import publish
+from .server import Server
+from .client import download
+from .policy import STRATEGIES
+
+def keygen(private_path,public_path):
+    private_path=Path(private_path);public_path=Path(public_path)
+    if private_path.exists() or public_path.exists():raise FileExistsError('refuse to overwrite signing keys')
+    key=Ed25519PrivateKey.generate()
+    fd=os.open(private_path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+    with os.fdopen(fd,'wb') as f:
+        f.write(key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
+    with open(public_path,'xb') as f:f.write(key.public_key().public_bytes(serialization.Encoding.PEM,serialization.PublicFormat.SubjectPublicKeyInfo))
+
+def _main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='ARF-GTA Fusion 0.1.0a7');sub=p.add_subparsers(dest='cmd',required=True)
+    sub.add_parser('build-native')
+    health=sub.add_parser('health',help='local HTTPS readiness probe');health.add_argument('--origin',required=True);health.add_argument('--ca')
+    k=sub.add_parser('keygen');k.add_argument('--private',required=True);k.add_argument('--public',required=True)
+    trust=sub.add_parser('issue-trust',help='sign an explicit project policy with an offline root')
+    trust.add_argument('--root-key',required=True);trust.add_argument('--project',required=True);trust.add_argument('--generation',type=int,required=True)
+    trust.add_argument('--allow-key',action='append',default=[],help='PEM public key; repeat; no keys revokes all signing keys')
+    trust.add_argument('--valid-days',type=int,default=7);trust.add_argument('--output',required=True)
+    tok=sub.add_parser('token-new',help='generate a private 256-bit credential file and print its hash')
+    tok.add_argument('--output',required=True)
+    pub=sub.add_parser('publish');pub.add_argument('artifact');pub.add_argument('--root',required=True);pub.add_argument('--project',required=True);pub.add_argument('--version',required=True,type=int);pub.add_argument('--signing-key',required=True);pub.add_argument('--valid-days',type=int,default=30);pub.add_argument('--compress',action='store_true',help='publish signed Zstd representations (release/2)');pub.add_argument('--reference-base',help='explicit prior artifact file for bounded signed reference representation (<=8 MiB)');pub.add_argument('--segment-base-release',help='immutable older same-signer release ID for signed segmented reference (ACL required)');pub.add_argument('--min-pack-savings-pct',type=int,default=8,help='retain only representations saving at least this percentage (1–90)')
+    srv=sub.add_parser('serve');srv.add_argument('--root',required=True);srv.add_argument('--cert',required=True);srv.add_argument('--tls-key',required=True);srv.add_argument('--port',type=int,default=8443);srv.add_argument('--bind',default='127.0.0.1');srv.add_argument('--controlled-network',action='store_true');srv.add_argument('--max-connections',type=int,default=16);srv.add_argument('--acl',help='deny-by-default access policy JSON');srv.add_argument('--tcp-nodelay',action='store_true',help='experimental low-latency TCP option; benchmark in your environment')
+    get=sub.add_parser('get');get.add_argument('output');get.add_argument('--origin',required=True);get.add_argument('--ca');get.add_argument('--public-key',required=True);get.add_argument('--release-id',required=True);get.add_argument('--sha256',required=True);get.add_argument('--project',required=True);get.add_argument('--version',required=True,type=int);get.add_argument('--state',required=True);get.add_argument('--cache-mib',type=int,default=128);get.add_argument('--previous');get.add_argument('--whole',action='store_true');get.add_argument('--strategy',choices=STRATEGIES,default='auto');get.add_argument('--no-reference',action='store_true',help='exclude conditional reference patches from auto selection');get.add_argument('--link-mbps',type=float,default=100.0);get.add_argument('--rtt-ms',type=float,default=20.0);get.add_argument('--learn',action='store_true',help='use and update local verified-transfer measurements; no network probes');get.add_argument('--root-public-key');get.add_argument('--trust-policy');get.add_argument('--policy-generation',type=int);get.add_argument('--token-file',help='private 256-bit bearer credential file')
+    a=p.parse_args()
+    if a.cmd=='build-native':build();return
+    if a.cmd=='health':
+        u=urlsplit(a.origin)
+        if u.scheme!='https' or u.hostname not in ('localhost','127.0.0.1','::1') or u.username or u.password or u.query or u.fragment or u.path not in ('','/'):
+            p.error('health probe requires loopback HTTPS origin')
+        context=ssl.create_default_context(cafile=a.ca);context.minimum_version=ssl.TLSVersion.TLSv1_2
+        c=http.client.HTTPSConnection(u.hostname,u.port or 443,timeout=5,context=context)
+        try:
+            c.request('GET','/healthz')
+            response=c.getresponse()
+            if response.status!=200:raise OSError('service not ready')
+        finally:c.close()
+        print('ready');return
+    if a.cmd=='keygen':keygen(a.private,a.public);return
+    if a.cmd=='token-new':
+        token=new_token()
+        fd=os.open(a.output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+        with os.fdopen(fd,'w') as f:f.write(token+'\n')
+        print(token_digest(token));return
+    if a.cmd=='issue-trust':
+        root=private_from_pem(Path(a.root_key).read_bytes())
+        keys=[key_id(public_from_pem(Path(path).read_bytes())) for path in a.allow_key]
+        policy=issue(root,a.project,a.generation,keys,a.valid_days)
+        with open(a.output,'xb') as f:f.write(policy)
+        return
+    if a.cmd=='publish':
+        info=publish(a.root,a.artifact,a.project,a.version,private_from_pem(Path(a.signing_key).read_bytes()),a.valid_days,compress=a.compress,min_savings_pct=a.min_pack_savings_pct,reference_base=a.reference_base,segment_base_release=a.segment_base_release)
+        print(json.dumps(info));return
+    token=os.environ.get('ARF_RELEASE_TOKEN','')
+    if a.cmd=='get' and a.token_file:
+        if token:p.error('choose token file or environment, never both')
+        fd=os.open(a.token_file,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
+        with os.fdopen(fd,'rb') as f:
+            import stat
+            st=os.fstat(f.fileno())
+            if not stat.S_ISREG(st.st_mode) or st.st_mode&0o077:p.error('token file must be an owner-only regular file')
+            token=f.read(66).decode('ascii').rstrip('\n')
+        token_digest(token)
+    if a.cmd=='serve':
+        if not a.acl and len(token)<32:p.error('set ARF_RELEASE_TOKEN or configure --acl')
+        if a.acl and token:p.error('unset legacy token when using --acl')
+        if a.bind!='127.0.0.1' and (not a.controlled_network or not a.acl):p.error('nonloopback binding requires --controlled-network and --acl; not public-ready')
+        with Server((a.bind,a.port),a.root,token if not a.acl else None,a.cert,a.tls_key,a.max_connections,access_file=a.acl,tcp_nodelay=a.tcp_nodelay) as server:
+            print(f'HTTPS alpha listening on {server.server_address[0]}:{server.server_address[1]}',flush=True)
+            try:server.serve_forever()
+            except KeyboardInterrupt:pass
+    else:
+        if len(token)<32:p.error('set ARF_RELEASE_TOKEN or --token-file')
+        trust=None
+        if a.trust_policy:
+            with open(a.trust_policy,'rb') as f:trust=f.read(MAX_POLICY+1)
+        root=public_from_pem(Path(a.root_public_key).read_bytes()) if a.root_public_key else None
+        result=download(a.origin,token,a.ca,public_from_pem(Path(a.public_key).read_bytes()),a.release_id,a.sha256,a.project,a.version,a.output,a.state,quota=a.cache_mib*1024**2,previous_path=a.previous,whole=a.whole,trust_policy=trust,root_public=root,policy_generation=a.policy_generation,strategy=a.strategy,link_mbps=a.link_mbps,rtt_ms=a.rtt_ms,learn=a.learn,allow_reference=not a.no_reference)
+        print(json.dumps(result))
+def main():
+    try:_main()
+    except IntegrityError:
+        print(json.dumps({'error':'INTEGRITY_OR_AUTHORIZATION_DENIED'}),file=sys.stderr);raise SystemExit(3) from None
+    except (OSError,ssl.SSLError,http.client.HTTPException):
+        print(json.dumps({'error':'IO_OR_TRANSPORT_FAILURE'}),file=sys.stderr);raise SystemExit(4) from None
+    except (ValueError,TypeError):
+        print(json.dumps({'error':'INVALID_CONFIGURATION'}),file=sys.stderr);raise SystemExit(2) from None
+if __name__=='__main__':main()

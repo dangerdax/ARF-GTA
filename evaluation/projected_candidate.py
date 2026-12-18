@@ -8,9 +8,9 @@ from .lean_candidate import SELECTED_RAW_FRACTION, MIN_RAW_BYTES_AVOIDED
 from .projection_ledger import ProjectionLedger
 
 class ProjectedDataPlane(DataPlane):
-    def __init__(self,store,token,scope_prefix,key_path):
+    def __init__(self,store,token,scope_prefix,key_path,*,ledger_cls=ProjectionLedger):
         super().__init__(store,token,scope_prefix)
-        self.ledger=ProjectionLedger(store.db,key_path,"events","hash")
+        self.ledger=ledger_cls(store.db,key_path,"events","hash")
 
     def process(self,request):
         if not isinstance(request,dict) or request.get("op") not in ("ingest","query"):
