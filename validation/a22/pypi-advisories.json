@@ -1,0 +1,45 @@
+{
+  "scope": "PyPI version-specific metadata only; not native library or OS vulnerability scan",
+  "packages": [
+    {
+      "name": "cryptography",
+      "version": "50.0.0",
+      "advisories": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "advisories": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "advisories": []
+    },
+    {
+      "name": "zstandard",
+      "version": "0.25.0",
+      "advisories": []
+    },
+    {
+      "name": "pip",
+      "version": "26.3",
+      "advisories": []
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "advisories": []
+    },
+    {
+      "name": "wheel",
+      "version": "0.48.0",
+      "advisories": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "advisories": []
+    }
+  ]
+}

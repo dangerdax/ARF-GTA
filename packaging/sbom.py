@@ -22,13 +22,25 @@ def component(name):
     return c
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--wheel',required=True,type=Path);p.add_argument('--output',required=True,type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--wheel',required=True,type=Path);p.add_argument('--output',required=True,type=Path);p.add_argument('--build-evidence',type=Path);a=p.parse_args()
     from cryptography.hazmat.backends.openssl.backend import backend
     import zstandard
     with ZipFile(a.wheel) as z:
         metadata=next(n for n in z.namelist() if n.endswith('.dist-info/METADATA'))
         version=BytesParser().parsebytes(z.read(metadata))['Version']
     deps=[component(n) for n in ('cryptography','cffi','pycparser','zstandard')]
+    if a.build_evidence:
+        evidence=json.loads(a.build_evidence.read_text())
+        wheel_digest=hashlib.sha256(a.wheel.read_bytes()).hexdigest()
+        if evidence['wheel']['sha256']!=wheel_digest:raise ValueError('SBOM wheel/evidence mismatch')
+        selected={p['name']:p for p in evidence['dependencies']['selected'] if p['group']=='runtime'}
+        if set(selected)!={d['name'] for d in deps}:raise ValueError('SBOM runtime scope mismatch')
+        for d in deps:
+            p=selected[d['name']]
+            if p['version']!=d['version']:raise ValueError('SBOM installed version mismatch')
+            d['hashes']=[{'alg':'SHA-256','content':p['sha256']}]
+            d['properties']=[{'name':'arf:hash-scope','value':'reviewed input wheel, not individual installed files'},
+                             {'name':'arf:wheel-filename','value':p['filename']}]
     ref='pkg:pypi/arf-gta-fusion@'+version
     product={'type':'application','bom-ref':ref,'name':'arf-gta-fusion','version':version,'purl':ref,'hashes':[{'alg':'SHA-256','content':hashlib.sha256(a.wheel.read_bytes()).hexdigest()}]}
     doc={'bomFormat':'CycloneDX','specVersion':'1.6','serialNumber':'urn:uuid:'+str(uuid.uuid4()),'version':1,
