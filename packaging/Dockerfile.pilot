@@ -13,7 +13,9 @@ FROM docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079
 # Bind mount keeps downloaded packages out of final image layers.
 RUN --network=none --mount=type=bind,source=os-patches,target=/patches,readonly \
     (cd /patches && sha256sum --check SHA256SUMS) && \
-    DEBIAN_FRONTEND=noninteractive apt-get -y --no-download --no-install-recommends install /patches/*.deb && \
+    DEBIAN_FRONTEND=noninteractive dpkg --unpack /patches/*.deb && \
+    DEBIAN_FRONTEND=noninteractive dpkg --configure -a && \
+    test -z "$(dpkg --audit)" && \
     test "$(dpkg-query -W -f='${Version}' libc6)" = '2.41-12+deb13u6' && \
     test "$(dpkg-query -W -f='${Version}' libc-bin)" = '2.41-12+deb13u6' && \
     test "$(dpkg-query -W -f='${Version}' libssl3t64)" = '3.5.10-1~deb13u1' && \
