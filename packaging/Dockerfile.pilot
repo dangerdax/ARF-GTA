@@ -26,6 +26,9 @@ RUN --network=none --mount=type=bind,source=os-patches,target=/patches,readonly 
     test "$(dpkg-query -W -f='${Version}' openssl-provider-legacy)" = '3.5.10-1~deb13u1' && \
     apt-get check && \
     rm -rf /var/lib/apt/lists/*
+# Headless service: remove the optional GUI extension with unresolved Tcl/Tk dependencies.
+RUN --network=none rm /usr/local/lib/python3.12/lib-dynload/_tkinter.cpython-312-x86_64-linux-gnu.so && \
+    python -c 'import importlib.util; assert importlib.util.find_spec("_tkinter") is None'
 COPY --from=installed /opt/arf /opt/arf
 COPY pilot-container.sh /opt/arf/bin/pilot-container
 RUN --network=none chmod 0555 /opt/arf/bin/pilot-container

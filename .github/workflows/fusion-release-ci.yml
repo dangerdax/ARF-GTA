@@ -117,9 +117,73 @@ jobs:
           docker save -o "$RUNNER_TEMP/pilot-image.tar" arf-pilot:qualification
           sha256sum "$RUNNER_TEMP/pilot-image.tar" > container-evidence/image-tar.sha256
           echo "built=true" >> "$GITHUB_OUTPUT"
+      - name: Inventory runtime dependency closure before minimization
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --entrypoint /bin/sh --user 10001:10001 arf-pilot:qualification -ec '
+            dpkg-query -W
+            echo "=== Native dependencies ==="
+            find /usr/local /opt/arf -type f -name "*.so*" -exec sh -c '"'"'for f do echo "$f"; ldd "$f"; done'"'"' sh {} +
+            ldd /usr/local/bin/python3.12
+            ldd /bin/sh
+          ' > container-evidence/runtime-closure.txt
+          if grep -q "not found" container-evidence/runtime-closure.txt; then
+            echo "Unresolved native dependency" >&2
+            exit 1
+          fi
+          docker run --rm --network none --entrypoint /usr/local/bin/python --user 10001:10001 arf-pilot:qualification -c 'import ssl, sqlite3, ctypes, zlib; print(ssl.OPENSSL_VERSION); print(sqlite3.sqlite_version); assert sqlite3.connect(":memory:").execute("select 1").fetchone()==(1,)' > container-evidence/runtime-primitives.txt
+      - name: Map resolved native libraries to package provenance
+        run: |
+          set -euo pipefail
+          awk '/=> \/|^[[:space:]]*\/.*\(0x/ {for(i=1;i<=NF;i++) if($i ~ /^\//) print $i}' container-evidence/runtime-closure.txt | sort -u > container-evidence/native-library-paths.txt
+          test -s container-evidence/native-library-paths.txt
+          docker run --rm -i --network none --entrypoint /bin/sh --user 10001:10001 arf-pilot:qualification -ec '
+            while IFS= read -r p; do
+              test -f "$p"
+              resolved=$(readlink -f "$p")
+              printf "%s\t%s\t" "$p" "$resolved"
+              sha256sum "$resolved"
+              dpkg-query -S "$p" 2>/dev/null || dpkg-query -S "$resolved" 2>/dev/null || printf "UNMAPPED %s\n" "$resolved"
+            done
+          ' < container-evidence/native-library-paths.txt > container-evidence/native-library-provenance.txt
+      - name: Construct experimental minimal root filesystem
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/arf-minimal-root"
+          mkdir -p "$root"
+          cid=$(docker create arf-pilot:qualification)
+          trap 'docker rm "$cid" >/dev/null' EXIT
+          docker export "$cid" > "$RUNNER_TEMP/arf-full-root.tar"
+          python - "$root" "$RUNNER_TEMP/arf-full-root.tar" <<'PY'
+          import pathlib, sys, tarfile
+          root, archive = sys.argv[1:]
+          # Conservative prototype: retain complete library trees and package metadata.
+          prefixes = ("usr/local/", "opt/arf/", "usr/lib/", "usr/lib64/", "lib/", "lib64/", "etc/ssl/", "etc/ld.so", "var/lib/dpkg/")
+          exact = {"usr/bin/dash", "usr/bin/sh", "bin", "lib", "lib64", "usr/lib64", "etc/os-release", "usr/lib/os-release", "etc/debian_version", "etc/passwd", "etc/group", "etc/nsswitch.conf", "etc/hosts", "etc/resolv.conf"}
+          with tarfile.open(archive) as t:
+              members = [m for m in t if m.name.lstrip("./") in exact or m.name.lstrip("./").startswith(prefixes)]
+              t.extractall(root, members=members, filter="fully_trusted")
+          for d in ("tmp", "run", "srv/releases", "var/lib/arf-fusion-security"):
+              pathlib.Path(root, d).mkdir(parents=True, exist_ok=True)
+          pathlib.Path(root, "tmp").chmod(0o1777)
+          PY
+          # The service never requires setuid/setgid executables.
+          find "$root" -type f -perm /6000 -print > container-evidence/minimal-privileged-files-removed.txt
+          find "$root" -type f -perm /6000 -exec chmod a-s {} +
+          test -z "$(find "$root" -type f -perm /6000 -print -quit)"
+          du -sb "$root" > container-evidence/minimal-root-size.txt
+          tar -C "$root" -cf "$RUNNER_TEMP/arf-minimal-root.tar" .
+          tar -tvf "$RUNNER_TEMP/arf-minimal-root.tar" > container-evidence/minimal-root-files.txt
+          docker import --change 'USER 10001:10001' --change 'ENV PATH=/opt/arf/bin:/usr/local/bin:/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1' --change 'ENTRYPOINT ["/opt/arf/bin/pilot-container"]' --change 'CMD ["serve"]' --change 'EXPOSE 8443' --change 'STOPSIGNAL SIGINT' --change 'HEALTHCHECK --interval=15s --timeout=8s --start-period=10s --retries=3 CMD ["/opt/arf/bin/pilot-container","probe"]' "$RUNNER_TEMP/arf-minimal-root.tar" arf-pilot:minimal-experiment
+          docker run --rm --network none --user 10001:10001 --entrypoint /opt/arf/bin/python arf-pilot:minimal-experiment -c 'import ssl, sqlite3, ctypes, zlib; assert sqlite3.connect(":memory:").execute("select 1").fetchone()==(1,)'
+          docker run --rm --network none --user 10001:10001 --entrypoint /bin/sh arf-pilot:minimal-experiment -ec 'test -x /opt/arf/bin/pilot-container'
       - name: Qualify isolated container network and persistent restart
+        if: ${{ !cancelled() && steps.image.outputs.built == 'true' }}
         run: |
           "$RUNNER_TEMP/pilot-build/bin/python" packaging/container_pilot_smoke.py --image arf-pilot:qualification --output container-evidence/container-smoke.json
+      - name: Qualify minimal image with identical operational gates
+        run: |
+          "$RUNNER_TEMP/pilot-build/bin/python" packaging/container_pilot_smoke.py --image arf-pilot:minimal-experiment --output container-evidence/minimal-container-smoke.json
       - name: Scan exact image archive for high and critical vulnerabilities
         if: ${{ !cancelled() && steps.image.outputs.built == 'true' }}
         run: |
@@ -139,14 +203,44 @@ jobs:
           "$RUNNER_TEMP/arf-trivy/trivy" --version | tee container-evidence/scanner-version.txt
           # No ignore-unfixed, no ignore policy, no success on scan failure.
           set +e
-          "$RUNNER_TEMP/arf-trivy/trivy" --cache-dir "$RUNNER_TEMP/arf-trivy-cache" image --input "$RUNNER_TEMP/pilot-image.tar" --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --timeout 10m --format json --output container-evidence/vulnerability-scan.json
+          "$RUNNER_TEMP/arf-trivy/trivy" --cache-dir "$RUNNER_TEMP/arf-trivy-cache" image --input "$RUNNER_TEMP/pilot-image.tar" --scanners vuln --list-all-pkgs --severity HIGH,CRITICAL --exit-code 1 --timeout 10m --format json --output container-evidence/vulnerability-scan.json
           scan_status=$?
           set -e
           printf '%s\n' "$scan_status" > container-evidence/scanner-exit-code.txt
           if [ -f "$RUNNER_TEMP/arf-trivy-cache/db/metadata.json" ]; then
             cp "$RUNNER_TEMP/arf-trivy-cache/db/metadata.json" container-evidence/scanner-db-metadata.json
           fi
+          # Independently scan the experimental image, without replacing baseline evidence.
+          if docker image inspect arf-pilot:minimal-experiment >/dev/null 2>&1; then
+            docker save arf-pilot:minimal-experiment -o "$RUNNER_TEMP/minimal-image.tar"
+            docker image inspect arf-pilot:minimal-experiment > container-evidence/minimal-image-inspect.json
+            sha256sum "$RUNNER_TEMP/minimal-image.tar" > container-evidence/minimal-image-tar.sha256
+            set +e
+            "$RUNNER_TEMP/arf-trivy/trivy" --cache-dir "$RUNNER_TEMP/arf-trivy-cache" image --input "$RUNNER_TEMP/minimal-image.tar" --scanners vuln --list-all-pkgs --severity HIGH,CRITICAL --exit-code 1 --timeout 10m --format json --output container-evidence/minimal-vulnerability-scan.json
+            minimal_status=$?
+            set -e
+            printf '%s\n' "$minimal_status" > container-evidence/minimal-scanner-exit-code.txt
+            if [ "$minimal_status" -ne 0 ]; then scan_status=1; fi
+            # A missing OS classifier is not a clean vulnerability result.
+            if ! python -c 'import json; d=json.load(open("container-evidence/minimal-vulnerability-scan.json")); assert d["Metadata"]["OS"]["Family"] == "debian"; assert any(r.get("Class") == "os-pkgs" and r.get("Packages") for r in d.get("Results", []))'; then
+              echo "Incomplete OS scan coverage" >&2
+              scan_status=1
+            fi
+          else
+            echo "Experimental image unavailable" >&2
+            scan_status=1
+          fi
+          if ! python -c 'import json; d=json.load(open("container-evidence/vulnerability-scan.json")); assert d["Metadata"]["OS"]["Family"] == "debian"; assert any(r.get("Class") == "os-pkgs" and r.get("Packages") for r in d.get("Results", []))'; then
+            echo "Incomplete baseline OS scan coverage" >&2
+            scan_status=1
+          fi
           exit "$scan_status"
+      - name: Hash all collected qualification evidence
+        if: ${{ !cancelled() }}
+        run: |
+          cd container-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum --check SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:
