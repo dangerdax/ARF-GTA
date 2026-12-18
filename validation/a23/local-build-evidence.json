@@ -1,0 +1,151 @@
+{
+  "build_environment": {
+    "CC": "gcc",
+    "CFLAGS": "-g0",
+    "LDSHARED": "gcc -shared",
+    "PYTHONHASHSEED": "0",
+    "SOURCE_DATE_EPOCH": "1797540000"
+  },
+  "build_recipe_sha256": {
+    "packaging/check_wheel.py": "8deea07cc585d26a0e1becc01344dc17d1b894c3bb301bb32611e77aa7b8ddcd",
+    "packaging/dependency_gate.py": "d500a1272b9adffbbc744ef0a00b5601b7c7870f61247c637113ab3a30afd81f",
+    "packaging/reproducible_build.py": "c47105978a69c76264452278ab4ac6f2ec9f5d1229e31b764ab93a5b10fad407"
+  },
+  "clean_build_sha256": [
+    "72be1d1e187927f6820da28c4d203a784522c9a90b27426944c05be1c4965232",
+    "72be1d1e187927f6820da28c4d203a784522c9a90b27426944c05be1c4965232"
+  ],
+  "dependencies": {
+    "locks": {
+      "requirements-build.lock": "313ea64f03974a9e42840052b3ea6fbde26bf18abe6aabc11fdd1427c5f954fc",
+      "requirements-download.txt": "538422b6cf2a7abae2e5a2ed72934f5a066732934815ecdfb4b979db2eb46707",
+      "requirements-release.lock": "920fc62e5cdacdf0b07baafe1a10068220c090ada233d0f9a86e25f6592b8e0d",
+      "requirements-release.txt": "dc3b24514cd3536be5f5a38c3f88a6eb6353a815917261e7fd63a2cabaee5d46"
+    },
+    "manifest_sha256": "3dd13d4701842d49b79164e1dec2a920bd9d8da843dab5000f63955d999e40b1",
+    "schema": "arf-dependency-evidence/1",
+    "selected": [
+      {
+        "filename": "cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "group": "runtime",
+        "name": "cffi",
+        "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+        "size": 221822,
+        "version": "2.1.1"
+      },
+      {
+        "filename": "cryptography-50.0.0-cp311-abi3-manylinux_2_34_x86_64.whl",
+        "group": "runtime",
+        "name": "cryptography",
+        "sha256": "82148ec5bddac30b51a5b3c1945075f896fa022cb93f8e4a01e9f6ee95292c5f",
+        "size": 4734462,
+        "version": "50.0.0"
+      },
+      {
+        "filename": "packaging-26.4-py3-none-any.whl",
+        "group": "build",
+        "name": "packaging",
+        "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+        "size": 140049,
+        "version": "26.4"
+      },
+      {
+        "filename": "pip-26.3-py3-none-any.whl",
+        "group": "build",
+        "name": "pip",
+        "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+        "size": 1950951,
+        "version": "26.3"
+      },
+      {
+        "filename": "pycparser-3.0-py3-none-any.whl",
+        "group": "runtime",
+        "name": "pycparser",
+        "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+        "size": 48172,
+        "version": "3.0"
+      },
+      {
+        "filename": "setuptools-84.2.1-py3-none-any.whl",
+        "group": "build",
+        "name": "setuptools",
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "size": 876263,
+        "version": "84.2.1"
+      },
+      {
+        "filename": "wheel-0.48.0-py3-none-any.whl",
+        "group": "build",
+        "name": "wheel",
+        "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+        "size": 33320,
+        "version": "0.48.0"
+      },
+      {
+        "filename": "zstandard-0.25.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+        "group": "runtime",
+        "name": "zstandard",
+        "sha256": "5a56ba0db2d244117ed744dfa8f6f5b366e14148e00de44723413b2f3938a902",
+        "size": 5546993,
+        "version": "0.25.0"
+      }
+    ],
+    "version": "0.1.0a23"
+  },
+  "schema": "arf-build-evidence/1",
+  "scope": "same-host reproducibility; unsigned evidence; runner, OS and compiler not independently pinned",
+  "source_ref": "reconstructed-a23",
+  "source_sha256": {
+    "evaluation/download_fusion/gear.c": "1504f2a5dd78080fdeff80d6b6b1d0c3ddbda1745b218dea78fe7ae299d0e8cc",
+    "fusion_release/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fusion_release/access.py": "12bdefaffad98471405a099e91efb6268f903d4e18e54ff67ae4a9b5faa96e7c",
+    "fusion_release/adaptive_bench.py": "12365d5e23dd0a0dac0f33042c61a5918cfc5141cb387365e63ff9c25910ce56",
+    "fusion_release/bench.py": "b5d85c5bacbdfea349452d471124fc38a103e63341042f57fd593c9eab5c4f43",
+    "fusion_release/cache.py": "e130ae34f4f33174bdbc987889a1371cfdb24c24474d52a50297eb65409e8dbc",
+    "fusion_release/capacity.py": "b6755d045d95847836653f724b44372ea0ed5ddc28844f12eb9f75d750f5588f",
+    "fusion_release/chunks.py": "81b8c360eaa3d297b5151e0a458b1c9e86f12a5835b1e85fc8bf6549ca92f2c0",
+    "fusion_release/cli.py": "979437343389918ed8adc4592ffea1a02fc09a1a50bc1591bf2a43507c894b7f",
+    "fusion_release/client.py": "606f5d362d87669b59d41100f527e014b29760206d074635391138671e606299",
+    "fusion_release/codec.py": "87ce85914bb5c854651ef8008b4c7e0cb54b09f1e2dad60ff94503ce0e43ad5e",
+    "fusion_release/component_recovery.py": "50b226d8a43d6e6753f2fcb060f092cb2245ca906e07514b9984ed1046d79a5a",
+    "fusion_release/digital_twin.py": "e6904b4f582ff8ba4c2d414996b2fa10618e3848551da47509208ab110522723",
+    "fusion_release/load.py": "6c44b4a62390e2caff411fb722c867b76d44744280fd29f665a39de60d8957b8",
+    "fusion_release/metadata.py": "f99755872499b6bb56c71f03d51fd041c91e345152d9447dc05ecd86c56afa77",
+    "fusion_release/policy.py": "cc670d9f84ca8fd0a586e3c9aa5a193f811847800ca29c268541911ff2d14930",
+    "fusion_release/profile.py": "df18f1a0294f1e0f9a5a28b471af10fb8e91b6d0ae184137ba60cc8c89edb7f7",
+    "fusion_release/receipts.py": "f974f5981fba9cf77c3157e2a742f4d68c1b02a14329686567dd21ccf7a4248b",
+    "fusion_release/recovery_intelligence.py": "05032b4f735edfcae1915cc3b0aa87280368f5990b304c711277dc8c5e133974",
+    "fusion_release/reference.py": "ea852ece053d14aed47dccf867bddf46232561ec5fbfd9871d5483fccdc50da8",
+    "fusion_release/resource_guard.py": "9bd33cfedc6a71e7953aadeea5aec593987174af40ee235cbbfc49956b66b7fd",
+    "fusion_release/route_intelligence.py": "f62f0856d9974424bf729b8a71a25a7213ffce57f3795f819e2eee092c69e95e",
+    "fusion_release/security_state.py": "204acaa7cb6ba50dcdcf08f358804cf2950e810f9416779ef3c68b091453db58",
+    "fusion_release/segment_ablation.py": "c147b79cce724cf7c9143652e8b8cc8fc56fb2d50e8340dcaddacf27987eaf4a",
+    "fusion_release/segment_capacity.py": "c7a3aa9505b3acdd804ad875ebbd3daf3e774f63f6202fb5ffadc0a9608e0d9a",
+    "fusion_release/segments.py": "d5d4f9b93320b9bb987364f9cb5ae220ede2acd49c49da1fd96bcbdffd3c30c9",
+    "fusion_release/server.py": "a6829e5301180985f0d3c7ff32d75c3a121844cfdb8a7cc950f19fe9861c01cc",
+    "fusion_release/state_recovery.py": "ace95a56e01ba8fcaf8f7f0213a593213afd6aa95aef1b5e72eca526685a08c4",
+    "fusion_release/store.py": "000945b51031c09d9fb809b429a79df3e6dc446861ed7694666e878f236f0698",
+    "fusion_release/test_support.py": "a17d5e26af3216bb09682761633f04da3ed48db296e5379c2b324283c8b9c08a",
+    "fusion_release/tls_identity.py": "b97798db3fd36290814dacd3b987519d961c0a48c554d75037a7c02dedda956e",
+    "fusion_release/trust.py": "404d860a129ded3f6f43e187bc940f9e245690b58918c9ceb9111eb998eb8a73",
+    "fusion_release/verified_bench.py": "9b72cb1cf974e2f1e86e81c302e3db30bd7f32ab51ef51fb29ee588329f9eb30",
+    "fusion_release/witness.py": "84079483ad0999527b9ecdfd2c32f7a92569032a87f616a943d5bc487a176978",
+    "pyproject.toml": "a4d70541abcec1c35766a21405f2610021ddc628adce858dc585a53daa5a4c24",
+    "setup.py": "2f2a502d239e8d32761ae8a86694bff245d7825325de7994613abc9efc52445a"
+  },
+  "toolchain": {
+    "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+    "implementation": "CPython",
+    "packaging": "26.4",
+    "pip": "26.3",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "setuptools": "84.2.1",
+    "wheel": "0.48.0"
+  },
+  "wheel": {
+    "filename": "arf_gta_fusion-0.1.0a23-cp312-cp312-linux_x86_64.whl",
+    "sha256": "72be1d1e187927f6820da28c4d203a784522c9a90b27426944c05be1c4965232",
+    "size": 81437
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "after": {
+    "audit": {
+      "observed": 2598,
+      "persisted": 60,
+      "storage_failures": 0,
+      "suppressed": 2538
+    },
+    "denied": 2598,
+    "failed": 0,
+    "median_ms": 90.58028999970702,
+    "p95_ms": 119.02684799997587,
+    "p99_ms": 140.9803319997991,
+    "requests": 5197,
+    "requests_per_second": 86.52597447805444,
+    "seconds": 60.0628889919999,
+    "valid_exact": 2599,
+    "witness_budget": 1988
+  },
+  "artifact_bytes": 262144,
+  "backup": {
+    "file_bytes": 507904,
+    "file_sha256": "a07244ed774ee866042f81a64c1e9ecbb459888fdd3b4a2ab90ff07677c36434",
+    "journal_head": {
+      "digest": "cc264047946f89a51d6ce34b5ae45cabfe5884ce722770f708970aab662ebf8e",
+      "sequence": 2107
+    },
+    "operation": "backup",
+    "policy_generation": 1,
+    "promoted": false,
+    "remaining_witness_budget": 2048,
+    "retained_events": 2048,
+    "schema": "arf-security-recovery/1"
+  },
+  "before": {
+    "audit": {
+      "observed": 2537,
+      "persisted": 59,
+      "storage_failures": 0,
+      "suppressed": 2478
+    },
+    "denied": 2537,
+    "failed": 0,
+    "median_ms": 92.7396580000277,
+    "p95_ms": 121.58469299993158,
+    "p99_ms": 135.90307200001916,
+    "requests": 5071,
+    "requests_per_second": 84.42494598981796,
+    "seconds": 60.06518500600032,
+    "valid_exact": 2534,
+    "witness_budget": 1989
+  },
+  "exact_state_roundtrip": true,
+  "journal_capacity": 2048,
+  "preserved_original": true,
+  "recovery_seconds": 0.8194390329999806,
+  "restore": {
+    "file_bytes": 507904,
+    "file_sha256": "a07244ed774ee866042f81a64c1e9ecbb459888fdd3b4a2ab90ff07677c36434",
+    "journal_head": {
+      "digest": "cc264047946f89a51d6ce34b5ae45cabfe5884ce722770f708970aab662ebf8e",
+      "sequence": 2107
+    },
+    "operation": "restore",
+    "policy_generation": 1,
+    "promoted": false,
+    "remaining_witness_budget": 2048,
+    "retained_events": 2048,
+    "schema": "arf-security-recovery/1"
+  },
+  "scope": "local loopback; eight clients; controlled stopped-service recovery",
+  "stale_backup_rejected": true
+}

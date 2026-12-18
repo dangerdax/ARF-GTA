@@ -32,3 +32,60 @@ This mode extends [mutual TLS deployment](MTLS_DEPLOYMENT.md) with a separate op
 - Witnessed denial journal samples one event per fixed reason per second per running process. To preserve the external floor, when the entire retention continuation budget is consumed it suppresses additional denial records until refreshed. Denials remain denied. In-process counts are observed, persisted, suppressed and storage failures; graceful CLI shutdown emits them. Counts are not crash durable and not exported as complete incident records. Monitor remaining event budget and refresh ahead of saturation. Actual journal write errors latch admission closed when encountered; sampling can delay observing a write failure. No claim of global DDoS defense, packet rate limiting, zero outage or complete logging. TLS handshakes and ACL reads still consume resources; deploy upstream resource controls and monitoring.
 
 The signature binds exact ACL bytes canonically and the observed journal checkpoint. A malicious origin can present a rewritten *unanchored tail* or substitute a fresh untrusted export during improper initial enrollment. Witness review must rely on independently trusted collected evidence and latest approval; no remote attestation, threshold signing, external watchdog or automatic key rotation is supplied. Receipt verification is independent of origin witness enrollment.
+
+## a23 verified offline recovery drill
+
+Recovery is a controlled **candidate creation**, not an automatic failover or a
+re-enrollment. Stop every service and competing writer first, including any
+replica, and use an operator-owned 0700 directory and 0600 source database
+(and any source sidecars). Supply the newest externally retained approval and
+its independently pinned public key. Unlike startup, recovery requires the
+approved policy to be **already installed** in the source checkpoint. Do not
+use a recovery command to apply an approved successor policy.
+
+```sh
+arf-fusion security-backup --security-state /private/origin.sqlite \
+  --output /private/backup.sqlite --acl /private/acl.json \
+  --approval /trusted/approval.json --witness-public-key /trusted/witness.pub \
+  --origin-id origin-01 --offline
+
+arf-fusion security-restore --backup /private/backup.sqlite \
+  --output /private/candidate.sqlite --acl /private/acl.json \
+  --approval /trusted/approval.json --witness-public-key /trusted/witness.pub \
+  --origin-id origin-01 --offline
+```
+
+Both commands validate the exact SQLite schema, bounded SQLite integrity and
+retained canonical records, signed floor, lineage and approved policy; they
+reconstruct a fresh logical database, verify it again, compare the exports,
+and publish via a same-filesystem no-overwrite link. They report SHA-256,
+size, policy generation, head and remaining witness budget. They never copy
+arbitrary source pages, sign anything, replace the live file, start the
+server or promote a candidate. Source inputs and page budget are capped at
+128 MiB; SQLite read progress is limited to 30 seconds (not a whole-command
+hard deadline). A committed WAL may be read during backup, including after
+a crash; read-only SQLite access can create WAL/SHM sidecars. Restore rejects
+backup sidecars. Preserve any original database **and its WAL, SHM and
+rollback journal as a set** in a separate private quarantine; never remove
+sidecars to make an old file appear current. Restore only to a vacant path
+with no sidecars. An interrupted publish or fsync error can leave a candidate
+even though success was not reported; inspect and independently verify before
+any use, and never force overwrite. The private directory and stopped writers
+requirements are operator-enforced, not an automatic distributed lock.
+
+Run witness-check on the candidate, then configure an explicit controlled
+restart with the same independently pinned witness settings. Confirm readiness,
+exact transfer and revoked-credential denial; keep quarantined originals and
+external witness artifacts. A backup that precedes the latest signed checkpoint
+or cannot prove its lineage is intentionally unrecoverable with this method.
+Loss of the only sufficiently recent backup requires investigation, not a
+new enrollment. Do not rotate or roll back the trust inputs to force recovery.
+
+Witnessed origin admission also checks the exact schema in the transaction
+that verifies each journal scan; unexpected tables, indexes and triggers fail
+closed. This strict schema model requires explicit reviewed migrations rather
+than accepting arbitrary database modifications. The operation does not cover
+release store, TLS keys, ACL or witness-key backup, a separately administered
+backup service, malicious same-UID concurrent writers, storage device failure,
+or recovery of unsigned events not present in the verified snapshot. It is
+not a substitute for independent protected backups and disaster-recovery drills.
