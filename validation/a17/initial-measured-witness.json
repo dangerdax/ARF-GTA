@@ -1,0 +1,6007 @@
+{
+  "boundary": "Actual loopback TLS, bounded authorized fixture, eight workers, single process CPU includes server and clients; not WAN or internet DDoS",
+  "cases": [
+    {
+      "case": "synthetic-256KiB",
+      "arms": [
+        {
+          "arm": "local-only",
+          "artifact_sha256": "b296b9f2cfd2b12a1298055b8331f5492ec587d08cb3c43fa8e70a1ff4ff3a6d",
+          "artifact_bytes": 262144,
+          "denials": 200,
+          "concurrent_controls": 10,
+          "serial_controls": 3,
+          "stats": {
+            "observed": 200,
+            "persisted": 200,
+            "suppressed": 0,
+            "storage_failures": 0
+          },
+          "witness_floor_verifiable": false,
+          "remaining_events": null,
+          "retained": 64,
+          "head": {
+            "sequence": 201,
+            "digest": "dc42346b887b8f372b0043160db0164527da8465e662c75904062667a420e05d"
+          },
+          "restarted": true,
+          "elapsed_ns": 1276855121,
+          "combined_process_cpu_ns": 2693104112,
+          "requests": [
+            {
+              "kind": "denied",
+              "sequence": 89,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27817611
+            },
+            {
+              "kind": "denied",
+              "sequence": 41,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34575244
+            },
+            {
+              "kind": "denied",
+              "sequence": 15,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42633661
+            },
+            {
+              "kind": "denied",
+              "sequence": 39,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42201748
+            },
+            {
+              "kind": "denied",
+              "sequence": 165,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48505296
+            },
+            {
+              "kind": "denied",
+              "sequence": 53,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54216140
+            },
+            {
+              "kind": "denied",
+              "sequence": 88,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37594551
+            },
+            {
+              "kind": "denied",
+              "sequence": 27,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53284338
+            },
+            {
+              "kind": "denied",
+              "sequence": 148,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38405629
+            },
+            {
+              "kind": "denied",
+              "sequence": 199,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40531217
+            },
+            {
+              "kind": "denied",
+              "sequence": 60,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30202806
+            },
+            {
+              "kind": "denied",
+              "sequence": 35,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37106584
+            },
+            {
+              "kind": "denied",
+              "sequence": 47,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29444981
+            },
+            {
+              "kind": "denied",
+              "sequence": 128,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34388827
+            },
+            {
+              "kind": "denied",
+              "sequence": 139,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28697808
+            },
+            {
+              "kind": "denied",
+              "sequence": 129,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34588328
+            },
+            {
+              "kind": "denied",
+              "sequence": 198,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27983531
+            },
+            {
+              "kind": "denied",
+              "sequence": 104,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33878538
+            },
+            {
+              "kind": "denied",
+              "sequence": 90,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22521834
+            },
+            {
+              "kind": "denied",
+              "sequence": 100,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27910677
+            },
+            {
+              "kind": "denied",
+              "sequence": 97,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37434950
+            },
+            {
+              "kind": "denied",
+              "sequence": 3,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40892011
+            },
+            {
+              "kind": "denied",
+              "sequence": 170,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37400358
+            },
+            {
+              "kind": "denied",
+              "sequence": 134,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37395400
+            },
+            {
+              "kind": "denied",
+              "sequence": 2,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38286480
+            },
+            {
+              "kind": "denied",
+              "sequence": 123,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44749604
+            },
+            {
+              "kind": "control",
+              "sequence": 2,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 43739343
+            },
+            {
+              "kind": "denied",
+              "sequence": 178,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41574732
+            },
+            {
+              "kind": "denied",
+              "sequence": 126,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44686508
+            },
+            {
+              "kind": "denied",
+              "sequence": 197,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43747961
+            },
+            {
+              "kind": "denied",
+              "sequence": 194,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 74678916
+            },
+            {
+              "kind": "denied",
+              "sequence": 48,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53057266
+            },
+            {
+              "kind": "denied",
+              "sequence": 133,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 55451328
+            },
+            {
+              "kind": "denied",
+              "sequence": 184,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 61522676
+            },
+            {
+              "kind": "denied",
+              "sequence": 23,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54359576
+            },
+            {
+              "kind": "denied",
+              "sequence": 18,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 59269456
+            },
+            {
+              "kind": "denied",
+              "sequence": 79,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 59682489
+            },
+            {
+              "kind": "denied",
+              "sequence": 145,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44340521
+            },
+            {
+              "kind": "denied",
+              "sequence": 155,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41719686
+            },
+            {
+              "kind": "denied",
+              "sequence": 152,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35609089
+            },
+            {
+              "kind": "denied",
+              "sequence": 114,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27582986
+            },
+            {
+              "kind": "denied",
+              "sequence": 110,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31715823
+            },
+            {
+              "kind": "denied",
+              "sequence": 58,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47475672
+            },
+            {
+              "kind": "denied",
+              "sequence": 80,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37705137
+            },
+            {
+              "kind": "denied",
+              "sequence": 40,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47628698
+            },
+            {
+              "kind": "denied",
+              "sequence": 112,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49482120
+            },
+            {
+              "kind": "control",
+              "sequence": 5,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 67724390
+            },
+            {
+              "kind": "denied",
+              "sequence": 175,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 64169080
+            },
+            {
+              "kind": "denied",
+              "sequence": 74,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54570785
+            },
+            {
+              "kind": "denied",
+              "sequence": 16,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 59734518
+            },
+            {
+              "kind": "denied",
+              "sequence": 164,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 58476754
+            },
+            {
+              "kind": "denied",
+              "sequence": 85,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 66052492
+            },
+            {
+              "kind": "denied",
+              "sequence": 158,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43461349
+            },
+            {
+              "kind": "denied",
+              "sequence": 87,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42240692
+            },
+            {
+              "kind": "denied",
+              "sequence": 44,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48377668
+            },
+            {
+              "kind": "denied",
+              "sequence": 69,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 62200384
+            },
+            {
+              "kind": "denied",
+              "sequence": 82,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43662737
+            },
+            {
+              "kind": "denied",
+              "sequence": 109,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53829291
+            },
+            {
+              "kind": "denied",
+              "sequence": 55,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 55390511
+            },
+            {
+              "kind": "denied",
+              "sequence": 149,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47153411
+            },
+            {
+              "kind": "denied",
+              "sequence": 4,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 57944361
+            },
+            {
+              "kind": "denied",
+              "sequence": 168,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 64984751
+            },
+            {
+              "kind": "denied",
+              "sequence": 95,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 55959966
+            },
+            {
+              "kind": "denied",
+              "sequence": 101,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 62854676
+            },
+            {
+              "kind": "control",
+              "sequence": 7,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 72842313
+            },
+            {
+              "kind": "control",
+              "sequence": 3,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 87734759
+            },
+            {
+              "kind": "denied",
+              "sequence": 56,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46158324
+            },
+            {
+              "kind": "denied",
+              "sequence": 182,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 62139217
+            },
+            {
+              "kind": "denied",
+              "sequence": 119,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 61330826
+            },
+            {
+              "kind": "denied",
+              "sequence": 12,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 59003719
+            },
+            {
+              "kind": "denied",
+              "sequence": 153,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 70493921
+            },
+            {
+              "kind": "denied",
+              "sequence": 51,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 62779578
+            },
+            {
+              "kind": "denied",
+              "sequence": 6,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 58203543
+            },
+            {
+              "kind": "denied",
+              "sequence": 8,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 72671481
+            },
+            {
+              "kind": "denied",
+              "sequence": 162,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46858212
+            },
+            {
+              "kind": "denied",
+              "sequence": 52,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28878417
+            },
+            {
+              "kind": "denied",
+              "sequence": 183,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46766832
+            },
+            {
+              "kind": "denied",
+              "sequence": 147,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40420169
+            },
+            {
+              "kind": "denied",
+              "sequence": 62,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45342028
+            },
+            {
+              "kind": "denied",
+              "sequence": 21,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44025705
+            },
+            {
+              "kind": "denied",
+              "sequence": 96,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41097356
+            },
+            {
+              "kind": "denied",
+              "sequence": 122,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46879802
+            },
+            {
+              "kind": "denied",
+              "sequence": 102,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42702714
+            },
+            {
+              "kind": "denied",
+              "sequence": 115,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40575500
+            },
+            {
+              "kind": "denied",
+              "sequence": 127,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29104217
+            },
+            {
+              "kind": "denied",
+              "sequence": 81,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42086855
+            },
+            {
+              "kind": "denied",
+              "sequence": 121,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28251730
+            },
+            {
+              "kind": "denied",
+              "sequence": 151,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48803245
+            },
+            {
+              "kind": "denied",
+              "sequence": 34,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30342205
+            },
+            {
+              "kind": "denied",
+              "sequence": 11,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43189645
+            },
+            {
+              "kind": "denied",
+              "sequence": 71,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45249402
+            },
+            {
+              "kind": "control",
+              "sequence": 1,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 58685148
+            },
+            {
+              "kind": "denied",
+              "sequence": 7,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48061626
+            },
+            {
+              "kind": "denied",
+              "sequence": 59,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34659591
+            },
+            {
+              "kind": "denied",
+              "sequence": 160,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54165904
+            },
+            {
+              "kind": "denied",
+              "sequence": 42,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48451185
+            },
+            {
+              "kind": "control",
+              "sequence": 8,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 66185358
+            },
+            {
+              "kind": "denied",
+              "sequence": 36,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43896972
+            },
+            {
+              "kind": "denied",
+              "sequence": 176,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35122500
+            },
+            {
+              "kind": "denied",
+              "sequence": 111,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54906522
+            },
+            {
+              "kind": "denied",
+              "sequence": 181,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42833131
+            },
+            {
+              "kind": "denied",
+              "sequence": 146,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 55066739
+            },
+            {
+              "kind": "denied",
+              "sequence": 19,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48792970
+            },
+            {
+              "kind": "denied",
+              "sequence": 0,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48296386
+            },
+            {
+              "kind": "denied",
+              "sequence": 63,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49035877
+            },
+            {
+              "kind": "denied",
+              "sequence": 43,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 51038864
+            },
+            {
+              "kind": "denied",
+              "sequence": 33,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41660912
+            },
+            {
+              "kind": "denied",
+              "sequence": 141,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47760988
+            },
+            {
+              "kind": "denied",
+              "sequence": 172,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 50199638
+            },
+            {
+              "kind": "denied",
+              "sequence": 188,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43713334
+            },
+            {
+              "kind": "denied",
+              "sequence": 196,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41574917
+            },
+            {
+              "kind": "denied",
+              "sequence": 103,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46585203
+            },
+            {
+              "kind": "denied",
+              "sequence": 32,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44393986
+            },
+            {
+              "kind": "denied",
+              "sequence": 38,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42882491
+            },
+            {
+              "kind": "denied",
+              "sequence": 83,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42578326
+            },
+            {
+              "kind": "denied",
+              "sequence": 86,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34041644
+            },
+            {
+              "kind": "denied",
+              "sequence": 125,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30175379
+            },
+            {
+              "kind": "denied",
+              "sequence": 118,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44373486
+            },
+            {
+              "kind": "denied",
+              "sequence": 26,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32927587
+            },
+            {
+              "kind": "denied",
+              "sequence": 5,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45140909
+            },
+            {
+              "kind": "denied",
+              "sequence": 17,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39330180
+            },
+            {
+              "kind": "denied",
+              "sequence": 28,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 51328742
+            },
+            {
+              "kind": "denied",
+              "sequence": 107,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 56208706
+            },
+            {
+              "kind": "denied",
+              "sequence": 49,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 51830669
+            },
+            {
+              "kind": "control",
+              "sequence": 0,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 36925185
+            },
+            {
+              "kind": "denied",
+              "sequence": 117,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 58644953
+            },
+            {
+              "kind": "denied",
+              "sequence": 105,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 67439185
+            },
+            {
+              "kind": "denied",
+              "sequence": 138,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 64907029
+            },
+            {
+              "kind": "control",
+              "sequence": 9,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 100154801
+            },
+            {
+              "kind": "denied",
+              "sequence": 65,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46219000
+            },
+            {
+              "kind": "denied",
+              "sequence": 50,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 75993979
+            },
+            {
+              "kind": "denied",
+              "sequence": 180,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 72654385
+            },
+            {
+              "kind": "denied",
+              "sequence": 190,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 67531249
+            },
+            {
+              "kind": "denied",
+              "sequence": 57,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 65872300
+            },
+            {
+              "kind": "denied",
+              "sequence": 166,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 75392508
+            },
+            {
+              "kind": "denied",
+              "sequence": 45,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 69384626
+            },
+            {
+              "kind": "denied",
+              "sequence": 29,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 75324284
+            },
+            {
+              "kind": "denied",
+              "sequence": 150,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 51102291
+            },
+            {
+              "kind": "denied",
+              "sequence": 93,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 60082006
+            },
+            {
+              "kind": "denied",
+              "sequence": 191,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54321699
+            },
+            {
+              "kind": "denied",
+              "sequence": 161,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 65765169
+            },
+            {
+              "kind": "control",
+              "sequence": 4,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 74126347
+            },
+            {
+              "kind": "denied",
+              "sequence": 169,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42824328
+            },
+            {
+              "kind": "denied",
+              "sequence": 124,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46759886
+            },
+            {
+              "kind": "denied",
+              "sequence": 78,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45662931
+            },
+            {
+              "kind": "denied",
+              "sequence": 1,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 51379869
+            },
+            {
+              "kind": "denied",
+              "sequence": 142,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 50117113
+            },
+            {
+              "kind": "denied",
+              "sequence": 144,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36810727
+            },
+            {
+              "kind": "denied",
+              "sequence": 77,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43181446
+            },
+            {
+              "kind": "denied",
+              "sequence": 177,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54929711
+            },
+            {
+              "kind": "denied",
+              "sequence": 9,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29583535
+            },
+            {
+              "kind": "denied",
+              "sequence": 13,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30952091
+            },
+            {
+              "kind": "denied",
+              "sequence": 132,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 50185307
+            },
+            {
+              "kind": "denied",
+              "sequence": 14,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27053091
+            },
+            {
+              "kind": "denied",
+              "sequence": 135,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 61276145
+            },
+            {
+              "kind": "denied",
+              "sequence": 37,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36986397
+            },
+            {
+              "kind": "control",
+              "sequence": 6,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 42224979
+            },
+            {
+              "kind": "denied",
+              "sequence": 136,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31587039
+            },
+            {
+              "kind": "denied",
+              "sequence": 140,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 50162817
+            },
+            {
+              "kind": "denied",
+              "sequence": 24,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27997683
+            },
+            {
+              "kind": "denied",
+              "sequence": 54,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43532011
+            },
+            {
+              "kind": "denied",
+              "sequence": 154,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37927619
+            },
+            {
+              "kind": "denied",
+              "sequence": 61,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43921183
+            },
+            {
+              "kind": "denied",
+              "sequence": 22,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47643390
+            },
+            {
+              "kind": "denied",
+              "sequence": 68,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54999211
+            },
+            {
+              "kind": "denied",
+              "sequence": 64,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 60671836
+            },
+            {
+              "kind": "denied",
+              "sequence": 31,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 67699548
+            },
+            {
+              "kind": "denied",
+              "sequence": 108,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 56272337
+            },
+            {
+              "kind": "denied",
+              "sequence": 163,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 68560081
+            },
+            {
+              "kind": "denied",
+              "sequence": 195,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53807893
+            },
+            {
+              "kind": "denied",
+              "sequence": 167,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 56165701
+            },
+            {
+              "kind": "denied",
+              "sequence": 10,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44709333
+            },
+            {
+              "kind": "denied",
+              "sequence": 94,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44477292
+            },
+            {
+              "kind": "denied",
+              "sequence": 143,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41009074
+            },
+            {
+              "kind": "denied",
+              "sequence": 120,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39013938
+            },
+            {
+              "kind": "denied",
+              "sequence": 106,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41290623
+            },
+            {
+              "kind": "denied",
+              "sequence": 130,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40712350
+            },
+            {
+              "kind": "denied",
+              "sequence": 185,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47588277
+            },
+            {
+              "kind": "denied",
+              "sequence": 157,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36281274
+            },
+            {
+              "kind": "denied",
+              "sequence": 171,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31017500
+            },
+            {
+              "kind": "denied",
+              "sequence": 76,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43955285
+            },
+            {
+              "kind": "denied",
+              "sequence": 98,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36299786
+            },
+            {
+              "kind": "denied",
+              "sequence": 189,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42270177
+            },
+            {
+              "kind": "denied",
+              "sequence": 73,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38431719
+            },
+            {
+              "kind": "denied",
+              "sequence": 174,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48896627
+            },
+            {
+              "kind": "denied",
+              "sequence": 192,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43091881
+            },
+            {
+              "kind": "denied",
+              "sequence": 156,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41586890
+            },
+            {
+              "kind": "denied",
+              "sequence": 116,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44434452
+            },
+            {
+              "kind": "denied",
+              "sequence": 113,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36259791
+            },
+            {
+              "kind": "denied",
+              "sequence": 25,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38582436
+            },
+            {
+              "kind": "denied",
+              "sequence": 84,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 61776984
+            },
+            {
+              "kind": "denied",
+              "sequence": 137,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 60341709
+            },
+            {
+              "kind": "denied",
+              "sequence": 92,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 66607139
+            },
+            {
+              "kind": "denied",
+              "sequence": 72,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 57170463
+            },
+            {
+              "kind": "denied",
+              "sequence": 187,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47248814
+            },
+            {
+              "kind": "denied",
+              "sequence": 75,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 87887359
+            },
+            {
+              "kind": "denied",
+              "sequence": 159,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 67019687
+            },
+            {
+              "kind": "denied",
+              "sequence": 131,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 82639625
+            },
+            {
+              "kind": "denied",
+              "sequence": 70,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54850372
+            },
+            {
+              "kind": "denied",
+              "sequence": 179,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53120206
+            },
+            {
+              "kind": "denied",
+              "sequence": 66,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 64232280
+            },
+            {
+              "kind": "denied",
+              "sequence": 193,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 58413669
+            },
+            {
+              "kind": "denied",
+              "sequence": 30,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 55213034
+            },
+            {
+              "kind": "denied",
+              "sequence": 99,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36541982
+            },
+            {
+              "kind": "denied",
+              "sequence": 91,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28147208
+            },
+            {
+              "kind": "denied",
+              "sequence": 186,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 21120418
+            },
+            {
+              "kind": "denied",
+              "sequence": 46,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26950247
+            },
+            {
+              "kind": "denied",
+              "sequence": 67,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 25081567
+            },
+            {
+              "kind": "denied",
+              "sequence": 173,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 17013266
+            },
+            {
+              "kind": "denied",
+              "sequence": 20,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 14875814
+            }
+          ]
+        },
+        {
+          "arm": "witnessed",
+          "artifact_sha256": "b296b9f2cfd2b12a1298055b8331f5492ec587d08cb3c43fa8e70a1ff4ff3a6d",
+          "artifact_bytes": 262144,
+          "denials": 200,
+          "concurrent_controls": 10,
+          "serial_controls": 3,
+          "stats": {
+            "observed": 200,
+            "persisted": 2,
+            "suppressed": 198,
+            "storage_failures": 0
+          },
+          "witness_floor_verifiable": true,
+          "remaining_events": 62,
+          "retained": 3,
+          "head": {
+            "sequence": 3,
+            "digest": "f845baf866aa5bf6d0d8297040293fcff6fc6216641f352842bb3d3c5755ca19"
+          },
+          "restarted": true,
+          "elapsed_ns": 1184491357,
+          "combined_process_cpu_ns": 2548567029,
+          "requests": [
+            {
+              "kind": "denied",
+              "sequence": 89,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 89988825
+            },
+            {
+              "kind": "denied",
+              "sequence": 41,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 68134570
+            },
+            {
+              "kind": "denied",
+              "sequence": 15,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 73878969
+            },
+            {
+              "kind": "denied",
+              "sequence": 39,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 110125925
+            },
+            {
+              "kind": "denied",
+              "sequence": 165,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 93405437
+            },
+            {
+              "kind": "denied",
+              "sequence": 53,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 88613785
+            },
+            {
+              "kind": "denied",
+              "sequence": 88,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 97660272
+            },
+            {
+              "kind": "denied",
+              "sequence": 27,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 62760199
+            },
+            {
+              "kind": "denied",
+              "sequence": 148,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 68483331
+            },
+            {
+              "kind": "denied",
+              "sequence": 199,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 97946809
+            },
+            {
+              "kind": "denied",
+              "sequence": 60,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 52785746
+            },
+            {
+              "kind": "denied",
+              "sequence": 35,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 75696797
+            },
+            {
+              "kind": "denied",
+              "sequence": 47,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 85408548
+            },
+            {
+              "kind": "denied",
+              "sequence": 128,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 85258777
+            },
+            {
+              "kind": "denied",
+              "sequence": 139,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 86195436
+            },
+            {
+              "kind": "denied",
+              "sequence": 129,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 78560813
+            },
+            {
+              "kind": "denied",
+              "sequence": 198,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 65964655
+            },
+            {
+              "kind": "denied",
+              "sequence": 104,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 65837482
+            },
+            {
+              "kind": "denied",
+              "sequence": 90,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37776229
+            },
+            {
+              "kind": "denied",
+              "sequence": 100,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40797529
+            },
+            {
+              "kind": "denied",
+              "sequence": 97,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33632592
+            },
+            {
+              "kind": "denied",
+              "sequence": 3,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33880030
+            },
+            {
+              "kind": "denied",
+              "sequence": 170,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36693690
+            },
+            {
+              "kind": "denied",
+              "sequence": 134,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42460889
+            },
+            {
+              "kind": "denied",
+              "sequence": 2,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40731764
+            },
+            {
+              "kind": "denied",
+              "sequence": 123,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38960607
+            },
+            {
+              "kind": "control",
+              "sequence": 2,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 49940437
+            },
+            {
+              "kind": "denied",
+              "sequence": 178,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33726884
+            },
+            {
+              "kind": "denied",
+              "sequence": 126,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28962393
+            },
+            {
+              "kind": "denied",
+              "sequence": 197,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31175007
+            },
+            {
+              "kind": "denied",
+              "sequence": 194,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 25773260
+            },
+            {
+              "kind": "denied",
+              "sequence": 48,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 24367805
+            },
+            {
+              "kind": "denied",
+              "sequence": 133,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26983346
+            },
+            {
+              "kind": "denied",
+              "sequence": 184,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30249942
+            },
+            {
+              "kind": "denied",
+              "sequence": 23,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29131590
+            },
+            {
+              "kind": "denied",
+              "sequence": 18,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 24724647
+            },
+            {
+              "kind": "denied",
+              "sequence": 79,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34424596
+            },
+            {
+              "kind": "denied",
+              "sequence": 145,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27065516
+            },
+            {
+              "kind": "denied",
+              "sequence": 155,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 23539449
+            },
+            {
+              "kind": "denied",
+              "sequence": 152,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34592380
+            },
+            {
+              "kind": "denied",
+              "sequence": 114,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 25948679
+            },
+            {
+              "kind": "denied",
+              "sequence": 110,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 25181066
+            },
+            {
+              "kind": "denied",
+              "sequence": 58,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31360953
+            },
+            {
+              "kind": "denied",
+              "sequence": 80,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 24127451
+            },
+            {
+              "kind": "denied",
+              "sequence": 40,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34853609
+            },
+            {
+              "kind": "denied",
+              "sequence": 112,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27589430
+            },
+            {
+              "kind": "control",
+              "sequence": 5,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 53465071
+            },
+            {
+              "kind": "denied",
+              "sequence": 175,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53276831
+            },
+            {
+              "kind": "denied",
+              "sequence": 74,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40866178
+            },
+            {
+              "kind": "denied",
+              "sequence": 16,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38179589
+            },
+            {
+              "kind": "denied",
+              "sequence": 164,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49896670
+            },
+            {
+              "kind": "denied",
+              "sequence": 85,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36235605
+            },
+            {
+              "kind": "denied",
+              "sequence": 158,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 52091193
+            },
+            {
+              "kind": "denied",
+              "sequence": 87,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43267211
+            },
+            {
+              "kind": "denied",
+              "sequence": 44,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35425677
+            },
+            {
+              "kind": "denied",
+              "sequence": 69,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32211652
+            },
+            {
+              "kind": "denied",
+              "sequence": 82,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27302328
+            },
+            {
+              "kind": "denied",
+              "sequence": 109,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31882655
+            },
+            {
+              "kind": "denied",
+              "sequence": 55,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35912282
+            },
+            {
+              "kind": "denied",
+              "sequence": 149,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30163041
+            },
+            {
+              "kind": "denied",
+              "sequence": 4,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34561443
+            },
+            {
+              "kind": "denied",
+              "sequence": 168,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37202474
+            },
+            {
+              "kind": "denied",
+              "sequence": 95,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 61689157
+            },
+            {
+              "kind": "denied",
+              "sequence": 101,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43340956
+            },
+            {
+              "kind": "control",
+              "sequence": 7,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 71442546
+            },
+            {
+              "kind": "control",
+              "sequence": 3,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 56516176
+            },
+            {
+              "kind": "denied",
+              "sequence": 56,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 51293839
+            },
+            {
+              "kind": "denied",
+              "sequence": 182,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54906336
+            },
+            {
+              "kind": "denied",
+              "sequence": 119,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 50913049
+            },
+            {
+              "kind": "denied",
+              "sequence": 12,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39857891
+            },
+            {
+              "kind": "denied",
+              "sequence": 153,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34833619
+            },
+            {
+              "kind": "denied",
+              "sequence": 51,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29289067
+            },
+            {
+              "kind": "denied",
+              "sequence": 6,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29653080
+            },
+            {
+              "kind": "denied",
+              "sequence": 8,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30369267
+            },
+            {
+              "kind": "denied",
+              "sequence": 162,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35324079
+            },
+            {
+              "kind": "denied",
+              "sequence": 52,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27362628
+            },
+            {
+              "kind": "denied",
+              "sequence": 183,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39528109
+            },
+            {
+              "kind": "denied",
+              "sequence": 147,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 24796952
+            },
+            {
+              "kind": "denied",
+              "sequence": 62,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33326154
+            },
+            {
+              "kind": "denied",
+              "sequence": 21,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29321240
+            },
+            {
+              "kind": "denied",
+              "sequence": 96,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32805237
+            },
+            {
+              "kind": "denied",
+              "sequence": 122,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34257189
+            },
+            {
+              "kind": "denied",
+              "sequence": 102,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39061910
+            },
+            {
+              "kind": "denied",
+              "sequence": 115,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35546568
+            },
+            {
+              "kind": "denied",
+              "sequence": 127,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35259231
+            },
+            {
+              "kind": "denied",
+              "sequence": 81,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36109814
+            },
+            {
+              "kind": "denied",
+              "sequence": 121,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36300983
+            },
+            {
+              "kind": "denied",
+              "sequence": 151,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38379570
+            },
+            {
+              "kind": "denied",
+              "sequence": 34,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41088362
+            },
+            {
+              "kind": "denied",
+              "sequence": 11,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32329940
+            },
+            {
+              "kind": "denied",
+              "sequence": 71,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 59536980
+            },
+            {
+              "kind": "control",
+              "sequence": 1,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 94690951
+            },
+            {
+              "kind": "denied",
+              "sequence": 7,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43316139
+            },
+            {
+              "kind": "denied",
+              "sequence": 59,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44105311
+            },
+            {
+              "kind": "denied",
+              "sequence": 160,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40675600
+            },
+            {
+              "kind": "denied",
+              "sequence": 42,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38460898
+            },
+            {
+              "kind": "control",
+              "sequence": 8,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 61929470
+            },
+            {
+              "kind": "denied",
+              "sequence": 36,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33614359
+            },
+            {
+              "kind": "denied",
+              "sequence": 176,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22821566
+            },
+            {
+              "kind": "denied",
+              "sequence": 111,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28810334
+            },
+            {
+              "kind": "denied",
+              "sequence": 181,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32244336
+            },
+            {
+              "kind": "denied",
+              "sequence": 146,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 18010520
+            },
+            {
+              "kind": "denied",
+              "sequence": 19,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30788719
+            },
+            {
+              "kind": "denied",
+              "sequence": 0,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33309528
+            },
+            {
+              "kind": "denied",
+              "sequence": 63,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35614453
+            },
+            {
+              "kind": "denied",
+              "sequence": 43,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31372436
+            },
+            {
+              "kind": "denied",
+              "sequence": 33,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33669627
+            },
+            {
+              "kind": "denied",
+              "sequence": 141,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28837851
+            },
+            {
+              "kind": "denied",
+              "sequence": 172,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36763371
+            },
+            {
+              "kind": "denied",
+              "sequence": 188,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38838167
+            },
+            {
+              "kind": "denied",
+              "sequence": 196,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34557242
+            },
+            {
+              "kind": "denied",
+              "sequence": 103,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35740547
+            },
+            {
+              "kind": "denied",
+              "sequence": 32,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42666228
+            },
+            {
+              "kind": "denied",
+              "sequence": 38,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35683591
+            },
+            {
+              "kind": "denied",
+              "sequence": 83,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36802669
+            },
+            {
+              "kind": "denied",
+              "sequence": 86,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34536219
+            },
+            {
+              "kind": "denied",
+              "sequence": 125,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40150338
+            },
+            {
+              "kind": "denied",
+              "sequence": 118,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38887967
+            },
+            {
+              "kind": "denied",
+              "sequence": 26,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32254522
+            },
+            {
+              "kind": "denied",
+              "sequence": 5,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42316232
+            },
+            {
+              "kind": "denied",
+              "sequence": 17,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38118736
+            },
+            {
+              "kind": "denied",
+              "sequence": 28,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33588279
+            },
+            {
+              "kind": "denied",
+              "sequence": 107,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 24367409
+            },
+            {
+              "kind": "denied",
+              "sequence": 49,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33337290
+            },
+            {
+              "kind": "control",
+              "sequence": 0,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 36399267
+            },
+            {
+              "kind": "denied",
+              "sequence": 117,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29938016
+            },
+            {
+              "kind": "denied",
+              "sequence": 105,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36791519
+            },
+            {
+              "kind": "denied",
+              "sequence": 138,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31562894
+            },
+            {
+              "kind": "control",
+              "sequence": 9,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 47485291
+            },
+            {
+              "kind": "denied",
+              "sequence": 65,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31741072
+            },
+            {
+              "kind": "denied",
+              "sequence": 50,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31662478
+            },
+            {
+              "kind": "denied",
+              "sequence": 180,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37079638
+            },
+            {
+              "kind": "denied",
+              "sequence": 190,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35973364
+            },
+            {
+              "kind": "denied",
+              "sequence": 57,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45735860
+            },
+            {
+              "kind": "denied",
+              "sequence": 166,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49312053
+            },
+            {
+              "kind": "denied",
+              "sequence": 45,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 84023902
+            },
+            {
+              "kind": "denied",
+              "sequence": 29,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 92217489
+            },
+            {
+              "kind": "denied",
+              "sequence": 150,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 81263183
+            },
+            {
+              "kind": "denied",
+              "sequence": 93,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 107176975
+            },
+            {
+              "kind": "denied",
+              "sequence": 191,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 95211297
+            },
+            {
+              "kind": "denied",
+              "sequence": 161,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 73747314
+            },
+            {
+              "kind": "control",
+              "sequence": 4,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 90589301
+            },
+            {
+              "kind": "denied",
+              "sequence": 169,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 103564963
+            },
+            {
+              "kind": "denied",
+              "sequence": 124,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 67559201
+            },
+            {
+              "kind": "denied",
+              "sequence": 78,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 78943065
+            },
+            {
+              "kind": "denied",
+              "sequence": 1,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 61616248
+            },
+            {
+              "kind": "denied",
+              "sequence": 142,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53250668
+            },
+            {
+              "kind": "denied",
+              "sequence": 144,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41211004
+            },
+            {
+              "kind": "denied",
+              "sequence": 77,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 50571444
+            },
+            {
+              "kind": "denied",
+              "sequence": 177,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32540654
+            },
+            {
+              "kind": "denied",
+              "sequence": 9,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35963443
+            },
+            {
+              "kind": "denied",
+              "sequence": 13,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40218651
+            },
+            {
+              "kind": "denied",
+              "sequence": 132,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32999244
+            },
+            {
+              "kind": "denied",
+              "sequence": 14,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22001319
+            },
+            {
+              "kind": "denied",
+              "sequence": 135,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32845578
+            },
+            {
+              "kind": "denied",
+              "sequence": 37,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42982662
+            },
+            {
+              "kind": "control",
+              "sequence": 6,
+              "status": 200,
+              "bytes": 262144,
+              "elapsed_ns": 39025449
+            },
+            {
+              "kind": "denied",
+              "sequence": 136,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39826854
+            },
+            {
+              "kind": "denied",
+              "sequence": 140,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39691955
+            },
+            {
+              "kind": "denied",
+              "sequence": 24,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32149022
+            },
+            {
+              "kind": "denied",
+              "sequence": 54,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33275958
+            },
+            {
+              "kind": "denied",
+              "sequence": 154,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30246750
+            },
+            {
+              "kind": "denied",
+              "sequence": 61,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46343839
+            },
+            {
+              "kind": "denied",
+              "sequence": 22,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22193904
+            },
+            {
+              "kind": "denied",
+              "sequence": 68,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31766350
+            },
+            {
+              "kind": "denied",
+              "sequence": 64,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22364261
+            },
+            {
+              "kind": "denied",
+              "sequence": 31,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35306027
+            },
+            {
+              "kind": "denied",
+              "sequence": 108,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36355901
+            },
+            {
+              "kind": "denied",
+              "sequence": 163,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37080259
+            },
+            {
+              "kind": "denied",
+              "sequence": 195,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45918493
+            },
+            {
+              "kind": "denied",
+              "sequence": 167,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37400667
+            },
+            {
+              "kind": "denied",
+              "sequence": 10,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39703738
+            },
+            {
+              "kind": "denied",
+              "sequence": 94,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45686593
+            },
+            {
+              "kind": "denied",
+              "sequence": 143,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28519294
+            },
+            {
+              "kind": "denied",
+              "sequence": 120,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35361419
+            },
+            {
+              "kind": "denied",
+              "sequence": 106,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41441921
+            },
+            {
+              "kind": "denied",
+              "sequence": 130,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28204064
+            },
+            {
+              "kind": "denied",
+              "sequence": 185,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29521267
+            },
+            {
+              "kind": "denied",
+              "sequence": 157,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33741205
+            },
+            {
+              "kind": "denied",
+              "sequence": 171,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 50607589
+            },
+            {
+              "kind": "denied",
+              "sequence": 76,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35560006
+            },
+            {
+              "kind": "denied",
+              "sequence": 98,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22982899
+            },
+            {
+              "kind": "denied",
+              "sequence": 189,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 23916324
+            },
+            {
+              "kind": "denied",
+              "sequence": 73,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32003197
+            },
+            {
+              "kind": "denied",
+              "sequence": 174,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32059662
+            },
+            {
+              "kind": "denied",
+              "sequence": 192,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29749616
+            },
+            {
+              "kind": "denied",
+              "sequence": 156,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22032390
+            },
+            {
+              "kind": "denied",
+              "sequence": 116,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22976259
+            },
+            {
+              "kind": "denied",
+              "sequence": 113,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 23419974
+            },
+            {
+              "kind": "denied",
+              "sequence": 25,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40739886
+            },
+            {
+              "kind": "denied",
+              "sequence": 84,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46676627
+            },
+            {
+              "kind": "denied",
+              "sequence": 137,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32641496
+            },
+            {
+              "kind": "denied",
+              "sequence": 92,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54423242
+            },
+            {
+              "kind": "denied",
+              "sequence": 72,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 60590365
+            },
+            {
+              "kind": "denied",
+              "sequence": 187,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31900357
+            },
+            {
+              "kind": "denied",
+              "sequence": 75,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 58099776
+            },
+            {
+              "kind": "denied",
+              "sequence": 159,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 73173168
+            },
+            {
+              "kind": "denied",
+              "sequence": 131,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 74128940
+            },
+            {
+              "kind": "denied",
+              "sequence": 70,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43559577
+            },
+            {
+              "kind": "denied",
+              "sequence": 179,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 58286672
+            },
+            {
+              "kind": "denied",
+              "sequence": 66,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43676293
+            },
+            {
+              "kind": "denied",
+              "sequence": 193,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 51541914
+            },
+            {
+              "kind": "denied",
+              "sequence": 30,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 62511558
+            },
+            {
+              "kind": "denied",
+              "sequence": 99,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 62134879
+            },
+            {
+              "kind": "denied",
+              "sequence": 91,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 51486501
+            },
+            {
+              "kind": "denied",
+              "sequence": 186,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45886779
+            },
+            {
+              "kind": "denied",
+              "sequence": 46,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 50007568
+            },
+            {
+              "kind": "denied",
+              "sequence": 67,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47446924
+            },
+            {
+              "kind": "denied",
+              "sequence": 173,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42522072
+            },
+            {
+              "kind": "denied",
+              "sequence": 20,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41316703
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "historical-ARF-zip",
+      "arms": [
+        {
+          "arm": "witnessed",
+          "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+          "artifact_bytes": 776283,
+          "denials": 200,
+          "concurrent_controls": 10,
+          "serial_controls": 3,
+          "stats": {
+            "observed": 200,
+            "persisted": 1,
+            "suppressed": 199,
+            "storage_failures": 0
+          },
+          "witness_floor_verifiable": true,
+          "remaining_events": 63,
+          "retained": 2,
+          "head": {
+            "sequence": 2,
+            "digest": "3004f07a472fc947d39115dfb0a5d2bf6e33526ca7d1a7dbaa44f4c4522ddbfd"
+          },
+          "restarted": true,
+          "elapsed_ns": 942841400,
+          "combined_process_cpu_ns": 1993459594,
+          "requests": [
+            {
+              "kind": "denied",
+              "sequence": 89,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33214901
+            },
+            {
+              "kind": "denied",
+              "sequence": 41,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35428836
+            },
+            {
+              "kind": "denied",
+              "sequence": 15,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37883637
+            },
+            {
+              "kind": "denied",
+              "sequence": 39,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47042949
+            },
+            {
+              "kind": "denied",
+              "sequence": 165,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32555953
+            },
+            {
+              "kind": "denied",
+              "sequence": 53,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35900203
+            },
+            {
+              "kind": "denied",
+              "sequence": 88,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 50173033
+            },
+            {
+              "kind": "denied",
+              "sequence": 27,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33436400
+            },
+            {
+              "kind": "denied",
+              "sequence": 148,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31451103
+            },
+            {
+              "kind": "denied",
+              "sequence": 199,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 24809216
+            },
+            {
+              "kind": "denied",
+              "sequence": 60,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39176562
+            },
+            {
+              "kind": "denied",
+              "sequence": 35,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40277929
+            },
+            {
+              "kind": "denied",
+              "sequence": 47,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 21306239
+            },
+            {
+              "kind": "denied",
+              "sequence": 128,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22257840
+            },
+            {
+              "kind": "denied",
+              "sequence": 139,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33962925
+            },
+            {
+              "kind": "denied",
+              "sequence": 129,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30671798
+            },
+            {
+              "kind": "denied",
+              "sequence": 198,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39640758
+            },
+            {
+              "kind": "denied",
+              "sequence": 104,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40866062
+            },
+            {
+              "kind": "denied",
+              "sequence": 90,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30751714
+            },
+            {
+              "kind": "denied",
+              "sequence": 100,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34396910
+            },
+            {
+              "kind": "denied",
+              "sequence": 97,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34898877
+            },
+            {
+              "kind": "denied",
+              "sequence": 3,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31281667
+            },
+            {
+              "kind": "denied",
+              "sequence": 170,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30153765
+            },
+            {
+              "kind": "denied",
+              "sequence": 134,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29682706
+            },
+            {
+              "kind": "denied",
+              "sequence": 2,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22028194
+            },
+            {
+              "kind": "denied",
+              "sequence": 123,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 21654149
+            },
+            {
+              "kind": "control",
+              "sequence": 2,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 69424902
+            },
+            {
+              "kind": "denied",
+              "sequence": 178,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28414957
+            },
+            {
+              "kind": "denied",
+              "sequence": 126,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26853045
+            },
+            {
+              "kind": "denied",
+              "sequence": 197,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26512151
+            },
+            {
+              "kind": "denied",
+              "sequence": 194,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 21499652
+            },
+            {
+              "kind": "denied",
+              "sequence": 48,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33255586
+            },
+            {
+              "kind": "denied",
+              "sequence": 133,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36191642
+            },
+            {
+              "kind": "denied",
+              "sequence": 184,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31367402
+            },
+            {
+              "kind": "denied",
+              "sequence": 23,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 24936924
+            },
+            {
+              "kind": "denied",
+              "sequence": 18,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27277410
+            },
+            {
+              "kind": "denied",
+              "sequence": 79,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33382828
+            },
+            {
+              "kind": "denied",
+              "sequence": 145,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 21005901
+            },
+            {
+              "kind": "denied",
+              "sequence": 155,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26098747
+            },
+            {
+              "kind": "denied",
+              "sequence": 152,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38047323
+            },
+            {
+              "kind": "denied",
+              "sequence": 114,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 25760446
+            },
+            {
+              "kind": "denied",
+              "sequence": 110,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47614997
+            },
+            {
+              "kind": "denied",
+              "sequence": 58,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 24927263
+            },
+            {
+              "kind": "denied",
+              "sequence": 80,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 17475953
+            },
+            {
+              "kind": "denied",
+              "sequence": 40,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32525780
+            },
+            {
+              "kind": "denied",
+              "sequence": 112,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35919443
+            },
+            {
+              "kind": "control",
+              "sequence": 5,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 47282865
+            },
+            {
+              "kind": "denied",
+              "sequence": 175,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39473436
+            },
+            {
+              "kind": "denied",
+              "sequence": 74,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28509760
+            },
+            {
+              "kind": "denied",
+              "sequence": 16,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43123620
+            },
+            {
+              "kind": "denied",
+              "sequence": 164,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39366930
+            },
+            {
+              "kind": "denied",
+              "sequence": 85,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29969063
+            },
+            {
+              "kind": "denied",
+              "sequence": 158,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35806657
+            },
+            {
+              "kind": "denied",
+              "sequence": 87,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37318643
+            },
+            {
+              "kind": "denied",
+              "sequence": 44,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39109836
+            },
+            {
+              "kind": "denied",
+              "sequence": 69,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33857195
+            },
+            {
+              "kind": "denied",
+              "sequence": 82,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33281117
+            },
+            {
+              "kind": "denied",
+              "sequence": 109,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33915740
+            },
+            {
+              "kind": "denied",
+              "sequence": 55,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36487525
+            },
+            {
+              "kind": "denied",
+              "sequence": 149,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35725730
+            },
+            {
+              "kind": "denied",
+              "sequence": 4,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32844993
+            },
+            {
+              "kind": "denied",
+              "sequence": 168,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31045272
+            },
+            {
+              "kind": "denied",
+              "sequence": 95,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33638521
+            },
+            {
+              "kind": "denied",
+              "sequence": 101,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35726161
+            },
+            {
+              "kind": "control",
+              "sequence": 7,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 50098795
+            },
+            {
+              "kind": "control",
+              "sequence": 3,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 56118540
+            },
+            {
+              "kind": "denied",
+              "sequence": 56,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44119712
+            },
+            {
+              "kind": "denied",
+              "sequence": 182,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30231202
+            },
+            {
+              "kind": "denied",
+              "sequence": 119,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49851322
+            },
+            {
+              "kind": "denied",
+              "sequence": 12,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 24120196
+            },
+            {
+              "kind": "denied",
+              "sequence": 153,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42775594
+            },
+            {
+              "kind": "denied",
+              "sequence": 51,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 60124426
+            },
+            {
+              "kind": "denied",
+              "sequence": 6,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40978848
+            },
+            {
+              "kind": "denied",
+              "sequence": 8,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44218631
+            },
+            {
+              "kind": "denied",
+              "sequence": 162,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53049969
+            },
+            {
+              "kind": "denied",
+              "sequence": 52,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40926869
+            },
+            {
+              "kind": "denied",
+              "sequence": 183,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46285261
+            },
+            {
+              "kind": "denied",
+              "sequence": 147,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34970185
+            },
+            {
+              "kind": "denied",
+              "sequence": 62,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46280238
+            },
+            {
+              "kind": "denied",
+              "sequence": 21,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31606318
+            },
+            {
+              "kind": "denied",
+              "sequence": 96,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35199090
+            },
+            {
+              "kind": "denied",
+              "sequence": 122,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 25167185
+            },
+            {
+              "kind": "denied",
+              "sequence": 102,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31313320
+            },
+            {
+              "kind": "denied",
+              "sequence": 115,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34029165
+            },
+            {
+              "kind": "denied",
+              "sequence": 127,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40128039
+            },
+            {
+              "kind": "denied",
+              "sequence": 81,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 55427112
+            },
+            {
+              "kind": "denied",
+              "sequence": 121,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 25510423
+            },
+            {
+              "kind": "denied",
+              "sequence": 151,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33707859
+            },
+            {
+              "kind": "denied",
+              "sequence": 34,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44946194
+            },
+            {
+              "kind": "denied",
+              "sequence": 11,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32486612
+            },
+            {
+              "kind": "denied",
+              "sequence": 71,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43235714
+            },
+            {
+              "kind": "control",
+              "sequence": 1,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 70169956
+            },
+            {
+              "kind": "denied",
+              "sequence": 7,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36830562
+            },
+            {
+              "kind": "denied",
+              "sequence": 59,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35618694
+            },
+            {
+              "kind": "denied",
+              "sequence": 160,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43660114
+            },
+            {
+              "kind": "denied",
+              "sequence": 42,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26691711
+            },
+            {
+              "kind": "control",
+              "sequence": 8,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 76605037
+            },
+            {
+              "kind": "denied",
+              "sequence": 36,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32079863
+            },
+            {
+              "kind": "denied",
+              "sequence": 176,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31792789
+            },
+            {
+              "kind": "denied",
+              "sequence": 111,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28603673
+            },
+            {
+              "kind": "denied",
+              "sequence": 181,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31104105
+            },
+            {
+              "kind": "denied",
+              "sequence": 146,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36108448
+            },
+            {
+              "kind": "denied",
+              "sequence": 19,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27983085
+            },
+            {
+              "kind": "denied",
+              "sequence": 0,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28568194
+            },
+            {
+              "kind": "denied",
+              "sequence": 63,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32589548
+            },
+            {
+              "kind": "denied",
+              "sequence": 43,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37910842
+            },
+            {
+              "kind": "denied",
+              "sequence": 33,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33236136
+            },
+            {
+              "kind": "denied",
+              "sequence": 141,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35143812
+            },
+            {
+              "kind": "denied",
+              "sequence": 172,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33790419
+            },
+            {
+              "kind": "denied",
+              "sequence": 188,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45945653
+            },
+            {
+              "kind": "denied",
+              "sequence": 196,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39631935
+            },
+            {
+              "kind": "denied",
+              "sequence": 103,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37153343
+            },
+            {
+              "kind": "denied",
+              "sequence": 32,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41326723
+            },
+            {
+              "kind": "denied",
+              "sequence": 38,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35880809
+            },
+            {
+              "kind": "denied",
+              "sequence": 83,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41610301
+            },
+            {
+              "kind": "denied",
+              "sequence": 86,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33017612
+            },
+            {
+              "kind": "denied",
+              "sequence": 125,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36316221
+            },
+            {
+              "kind": "denied",
+              "sequence": 118,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53685699
+            },
+            {
+              "kind": "denied",
+              "sequence": 26,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48912346
+            },
+            {
+              "kind": "denied",
+              "sequence": 5,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28116552
+            },
+            {
+              "kind": "denied",
+              "sequence": 17,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 62968633
+            },
+            {
+              "kind": "denied",
+              "sequence": 28,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49431719
+            },
+            {
+              "kind": "denied",
+              "sequence": 107,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53441470
+            },
+            {
+              "kind": "denied",
+              "sequence": 49,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35975992
+            },
+            {
+              "kind": "control",
+              "sequence": 0,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 74030637
+            },
+            {
+              "kind": "denied",
+              "sequence": 117,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42335410
+            },
+            {
+              "kind": "denied",
+              "sequence": 105,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30770481
+            },
+            {
+              "kind": "denied",
+              "sequence": 138,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45503109
+            },
+            {
+              "kind": "control",
+              "sequence": 9,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 73793509
+            },
+            {
+              "kind": "denied",
+              "sequence": 65,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38816585
+            },
+            {
+              "kind": "denied",
+              "sequence": 50,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36233546
+            },
+            {
+              "kind": "denied",
+              "sequence": 180,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33479420
+            },
+            {
+              "kind": "denied",
+              "sequence": 190,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44523592
+            },
+            {
+              "kind": "denied",
+              "sequence": 57,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33090418
+            },
+            {
+              "kind": "denied",
+              "sequence": 166,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 20383447
+            },
+            {
+              "kind": "denied",
+              "sequence": 45,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 23109170
+            },
+            {
+              "kind": "denied",
+              "sequence": 29,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34161339
+            },
+            {
+              "kind": "denied",
+              "sequence": 150,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22982022
+            },
+            {
+              "kind": "denied",
+              "sequence": 93,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30316402
+            },
+            {
+              "kind": "denied",
+              "sequence": 191,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34655360
+            },
+            {
+              "kind": "denied",
+              "sequence": 161,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27900220
+            },
+            {
+              "kind": "control",
+              "sequence": 4,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 47479047
+            },
+            {
+              "kind": "denied",
+              "sequence": 169,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34328747
+            },
+            {
+              "kind": "denied",
+              "sequence": 124,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33442860
+            },
+            {
+              "kind": "denied",
+              "sequence": 78,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30161803
+            },
+            {
+              "kind": "denied",
+              "sequence": 1,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35340614
+            },
+            {
+              "kind": "denied",
+              "sequence": 142,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29827393
+            },
+            {
+              "kind": "denied",
+              "sequence": 144,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31214141
+            },
+            {
+              "kind": "denied",
+              "sequence": 77,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32870850
+            },
+            {
+              "kind": "denied",
+              "sequence": 177,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34215781
+            },
+            {
+              "kind": "denied",
+              "sequence": 9,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22698475
+            },
+            {
+              "kind": "denied",
+              "sequence": 13,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26826876
+            },
+            {
+              "kind": "denied",
+              "sequence": 132,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33425719
+            },
+            {
+              "kind": "denied",
+              "sequence": 14,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39304315
+            },
+            {
+              "kind": "denied",
+              "sequence": 135,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22266839
+            },
+            {
+              "kind": "denied",
+              "sequence": 37,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33038374
+            },
+            {
+              "kind": "control",
+              "sequence": 6,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 60493313
+            },
+            {
+              "kind": "denied",
+              "sequence": 136,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28604958
+            },
+            {
+              "kind": "denied",
+              "sequence": 140,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27755537
+            },
+            {
+              "kind": "denied",
+              "sequence": 24,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36365611
+            },
+            {
+              "kind": "denied",
+              "sequence": 54,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 24308540
+            },
+            {
+              "kind": "denied",
+              "sequence": 154,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27288642
+            },
+            {
+              "kind": "denied",
+              "sequence": 61,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29158545
+            },
+            {
+              "kind": "denied",
+              "sequence": 22,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 25140886
+            },
+            {
+              "kind": "denied",
+              "sequence": 68,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26469507
+            },
+            {
+              "kind": "denied",
+              "sequence": 64,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31124786
+            },
+            {
+              "kind": "denied",
+              "sequence": 31,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35070611
+            },
+            {
+              "kind": "denied",
+              "sequence": 108,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30728482
+            },
+            {
+              "kind": "denied",
+              "sequence": 163,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36215114
+            },
+            {
+              "kind": "denied",
+              "sequence": 195,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32977910
+            },
+            {
+              "kind": "denied",
+              "sequence": 167,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26314347
+            },
+            {
+              "kind": "denied",
+              "sequence": 10,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33454547
+            },
+            {
+              "kind": "denied",
+              "sequence": 94,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41859817
+            },
+            {
+              "kind": "denied",
+              "sequence": 143,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30917823
+            },
+            {
+              "kind": "denied",
+              "sequence": 120,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33886474
+            },
+            {
+              "kind": "denied",
+              "sequence": 106,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40161705
+            },
+            {
+              "kind": "denied",
+              "sequence": 130,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27576501
+            },
+            {
+              "kind": "denied",
+              "sequence": 185,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32824121
+            },
+            {
+              "kind": "denied",
+              "sequence": 157,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43370135
+            },
+            {
+              "kind": "denied",
+              "sequence": 171,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 25552933
+            },
+            {
+              "kind": "denied",
+              "sequence": 76,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39095451
+            },
+            {
+              "kind": "denied",
+              "sequence": 98,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39789047
+            },
+            {
+              "kind": "denied",
+              "sequence": 189,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33551419
+            },
+            {
+              "kind": "denied",
+              "sequence": 73,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 56838927
+            },
+            {
+              "kind": "denied",
+              "sequence": 174,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36939977
+            },
+            {
+              "kind": "denied",
+              "sequence": 192,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36618122
+            },
+            {
+              "kind": "denied",
+              "sequence": 156,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 62246484
+            },
+            {
+              "kind": "denied",
+              "sequence": 116,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34705426
+            },
+            {
+              "kind": "denied",
+              "sequence": 113,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32961287
+            },
+            {
+              "kind": "denied",
+              "sequence": 25,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 18990084
+            },
+            {
+              "kind": "denied",
+              "sequence": 84,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27454774
+            },
+            {
+              "kind": "denied",
+              "sequence": 137,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 23391410
+            },
+            {
+              "kind": "denied",
+              "sequence": 92,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27837224
+            },
+            {
+              "kind": "denied",
+              "sequence": 72,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27748516
+            },
+            {
+              "kind": "denied",
+              "sequence": 187,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39331257
+            },
+            {
+              "kind": "denied",
+              "sequence": 75,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28462404
+            },
+            {
+              "kind": "denied",
+              "sequence": 159,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29659540
+            },
+            {
+              "kind": "denied",
+              "sequence": 131,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39234825
+            },
+            {
+              "kind": "denied",
+              "sequence": 70,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27707354
+            },
+            {
+              "kind": "denied",
+              "sequence": 179,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29021092
+            },
+            {
+              "kind": "denied",
+              "sequence": 66,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32463457
+            },
+            {
+              "kind": "denied",
+              "sequence": 193,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27950736
+            },
+            {
+              "kind": "denied",
+              "sequence": 30,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22688450
+            },
+            {
+              "kind": "denied",
+              "sequence": 99,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 23461987
+            },
+            {
+              "kind": "denied",
+              "sequence": 91,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 22240344
+            },
+            {
+              "kind": "denied",
+              "sequence": 186,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 18919337
+            },
+            {
+              "kind": "denied",
+              "sequence": 46,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 19804177
+            },
+            {
+              "kind": "denied",
+              "sequence": 67,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 17021674
+            },
+            {
+              "kind": "denied",
+              "sequence": 173,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 16518589
+            },
+            {
+              "kind": "denied",
+              "sequence": 20,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 14850462
+            }
+          ]
+        },
+        {
+          "arm": "local-only",
+          "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+          "artifact_bytes": 776283,
+          "denials": 200,
+          "concurrent_controls": 10,
+          "serial_controls": 3,
+          "stats": {
+            "observed": 200,
+            "persisted": 200,
+            "suppressed": 0,
+            "storage_failures": 0
+          },
+          "witness_floor_verifiable": false,
+          "remaining_events": null,
+          "retained": 64,
+          "head": {
+            "sequence": 201,
+            "digest": "2a89a0bcfa3ad5fd6c1f70ebe408ae037668a9b793cc2e3250d3c2e2ba4df574"
+          },
+          "restarted": true,
+          "elapsed_ns": 1044375565,
+          "combined_process_cpu_ns": 2138149084,
+          "requests": [
+            {
+              "kind": "denied",
+              "sequence": 89,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 25478300
+            },
+            {
+              "kind": "denied",
+              "sequence": 41,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37379810
+            },
+            {
+              "kind": "denied",
+              "sequence": 15,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33985933
+            },
+            {
+              "kind": "denied",
+              "sequence": 39,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33606485
+            },
+            {
+              "kind": "denied",
+              "sequence": 165,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 19971369
+            },
+            {
+              "kind": "denied",
+              "sequence": 53,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53448460
+            },
+            {
+              "kind": "denied",
+              "sequence": 88,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 63520639
+            },
+            {
+              "kind": "denied",
+              "sequence": 27,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36804092
+            },
+            {
+              "kind": "denied",
+              "sequence": 148,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48751342
+            },
+            {
+              "kind": "denied",
+              "sequence": 199,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49398648
+            },
+            {
+              "kind": "denied",
+              "sequence": 60,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49002531
+            },
+            {
+              "kind": "denied",
+              "sequence": 35,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 52395051
+            },
+            {
+              "kind": "denied",
+              "sequence": 47,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40324846
+            },
+            {
+              "kind": "denied",
+              "sequence": 128,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45240810
+            },
+            {
+              "kind": "denied",
+              "sequence": 139,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35375346
+            },
+            {
+              "kind": "denied",
+              "sequence": 129,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29774864
+            },
+            {
+              "kind": "denied",
+              "sequence": 198,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30538467
+            },
+            {
+              "kind": "denied",
+              "sequence": 104,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33436500
+            },
+            {
+              "kind": "denied",
+              "sequence": 90,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26982380
+            },
+            {
+              "kind": "denied",
+              "sequence": 100,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38189794
+            },
+            {
+              "kind": "denied",
+              "sequence": 97,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31744026
+            },
+            {
+              "kind": "denied",
+              "sequence": 3,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 19221667
+            },
+            {
+              "kind": "denied",
+              "sequence": 170,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32768337
+            },
+            {
+              "kind": "denied",
+              "sequence": 134,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29914691
+            },
+            {
+              "kind": "denied",
+              "sequence": 2,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28759822
+            },
+            {
+              "kind": "denied",
+              "sequence": 123,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39224966
+            },
+            {
+              "kind": "control",
+              "sequence": 2,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 57396850
+            },
+            {
+              "kind": "denied",
+              "sequence": 178,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31356641
+            },
+            {
+              "kind": "denied",
+              "sequence": 126,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40576064
+            },
+            {
+              "kind": "denied",
+              "sequence": 197,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26049282
+            },
+            {
+              "kind": "denied",
+              "sequence": 194,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48185372
+            },
+            {
+              "kind": "denied",
+              "sequence": 48,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34879932
+            },
+            {
+              "kind": "denied",
+              "sequence": 133,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53607721
+            },
+            {
+              "kind": "denied",
+              "sequence": 184,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47259221
+            },
+            {
+              "kind": "denied",
+              "sequence": 23,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49757451
+            },
+            {
+              "kind": "denied",
+              "sequence": 18,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44477102
+            },
+            {
+              "kind": "denied",
+              "sequence": 79,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34451292
+            },
+            {
+              "kind": "denied",
+              "sequence": 145,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42646810
+            },
+            {
+              "kind": "denied",
+              "sequence": 155,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33053016
+            },
+            {
+              "kind": "denied",
+              "sequence": 152,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32192048
+            },
+            {
+              "kind": "denied",
+              "sequence": 114,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29688084
+            },
+            {
+              "kind": "denied",
+              "sequence": 110,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32507058
+            },
+            {
+              "kind": "denied",
+              "sequence": 58,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47234223
+            },
+            {
+              "kind": "denied",
+              "sequence": 80,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 51825928
+            },
+            {
+              "kind": "denied",
+              "sequence": 40,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37661042
+            },
+            {
+              "kind": "denied",
+              "sequence": 112,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 62446075
+            },
+            {
+              "kind": "control",
+              "sequence": 5,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 71209040
+            },
+            {
+              "kind": "denied",
+              "sequence": 175,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 61692902
+            },
+            {
+              "kind": "denied",
+              "sequence": 74,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 63091960
+            },
+            {
+              "kind": "denied",
+              "sequence": 16,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 55143338
+            },
+            {
+              "kind": "denied",
+              "sequence": 164,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47679279
+            },
+            {
+              "kind": "denied",
+              "sequence": 85,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49427162
+            },
+            {
+              "kind": "denied",
+              "sequence": 158,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39566355
+            },
+            {
+              "kind": "denied",
+              "sequence": 87,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35470013
+            },
+            {
+              "kind": "denied",
+              "sequence": 44,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30306170
+            },
+            {
+              "kind": "denied",
+              "sequence": 69,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29799762
+            },
+            {
+              "kind": "denied",
+              "sequence": 82,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48147937
+            },
+            {
+              "kind": "denied",
+              "sequence": 109,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31250301
+            },
+            {
+              "kind": "denied",
+              "sequence": 55,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28121128
+            },
+            {
+              "kind": "denied",
+              "sequence": 149,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34198785
+            },
+            {
+              "kind": "denied",
+              "sequence": 4,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41910344
+            },
+            {
+              "kind": "denied",
+              "sequence": 168,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40082445
+            },
+            {
+              "kind": "denied",
+              "sequence": 95,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37167741
+            },
+            {
+              "kind": "denied",
+              "sequence": 101,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35364159
+            },
+            {
+              "kind": "control",
+              "sequence": 7,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 53012182
+            },
+            {
+              "kind": "control",
+              "sequence": 3,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 47744673
+            },
+            {
+              "kind": "denied",
+              "sequence": 56,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38544033
+            },
+            {
+              "kind": "denied",
+              "sequence": 182,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42146921
+            },
+            {
+              "kind": "denied",
+              "sequence": 119,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32201891
+            },
+            {
+              "kind": "denied",
+              "sequence": 12,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 50084594
+            },
+            {
+              "kind": "denied",
+              "sequence": 153,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45033196
+            },
+            {
+              "kind": "denied",
+              "sequence": 51,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35660823
+            },
+            {
+              "kind": "denied",
+              "sequence": 6,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48176515
+            },
+            {
+              "kind": "denied",
+              "sequence": 8,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34751520
+            },
+            {
+              "kind": "denied",
+              "sequence": 162,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47212020
+            },
+            {
+              "kind": "denied",
+              "sequence": 52,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32266634
+            },
+            {
+              "kind": "denied",
+              "sequence": 183,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44013877
+            },
+            {
+              "kind": "denied",
+              "sequence": 147,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39924025
+            },
+            {
+              "kind": "denied",
+              "sequence": 62,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42343157
+            },
+            {
+              "kind": "denied",
+              "sequence": 21,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42892139
+            },
+            {
+              "kind": "denied",
+              "sequence": 96,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40016510
+            },
+            {
+              "kind": "denied",
+              "sequence": 122,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41209801
+            },
+            {
+              "kind": "denied",
+              "sequence": 102,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41282636
+            },
+            {
+              "kind": "denied",
+              "sequence": 115,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31136594
+            },
+            {
+              "kind": "denied",
+              "sequence": 127,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33732066
+            },
+            {
+              "kind": "denied",
+              "sequence": 81,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43351203
+            },
+            {
+              "kind": "denied",
+              "sequence": 121,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36958750
+            },
+            {
+              "kind": "denied",
+              "sequence": 151,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42445887
+            },
+            {
+              "kind": "denied",
+              "sequence": 34,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41353773
+            },
+            {
+              "kind": "denied",
+              "sequence": 11,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40832142
+            },
+            {
+              "kind": "denied",
+              "sequence": 71,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32016216
+            },
+            {
+              "kind": "control",
+              "sequence": 1,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 65595228
+            },
+            {
+              "kind": "denied",
+              "sequence": 7,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31869830
+            },
+            {
+              "kind": "denied",
+              "sequence": 59,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41976198
+            },
+            {
+              "kind": "denied",
+              "sequence": 160,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31843837
+            },
+            {
+              "kind": "denied",
+              "sequence": 42,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32528195
+            },
+            {
+              "kind": "control",
+              "sequence": 8,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 68607187
+            },
+            {
+              "kind": "denied",
+              "sequence": 36,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33388233
+            },
+            {
+              "kind": "denied",
+              "sequence": 176,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43917423
+            },
+            {
+              "kind": "denied",
+              "sequence": 111,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40799958
+            },
+            {
+              "kind": "denied",
+              "sequence": 181,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31527239
+            },
+            {
+              "kind": "denied",
+              "sequence": 146,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42066354
+            },
+            {
+              "kind": "denied",
+              "sequence": 19,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26763594
+            },
+            {
+              "kind": "denied",
+              "sequence": 0,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30291268
+            },
+            {
+              "kind": "denied",
+              "sequence": 63,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39825306
+            },
+            {
+              "kind": "denied",
+              "sequence": 43,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44736027
+            },
+            {
+              "kind": "denied",
+              "sequence": 33,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33804930
+            },
+            {
+              "kind": "denied",
+              "sequence": 141,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34275466
+            },
+            {
+              "kind": "denied",
+              "sequence": 172,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39154559
+            },
+            {
+              "kind": "denied",
+              "sequence": 188,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 51457777
+            },
+            {
+              "kind": "denied",
+              "sequence": 196,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 53437614
+            },
+            {
+              "kind": "denied",
+              "sequence": 103,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38195252
+            },
+            {
+              "kind": "denied",
+              "sequence": 32,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 56119772
+            },
+            {
+              "kind": "denied",
+              "sequence": 38,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43853592
+            },
+            {
+              "kind": "denied",
+              "sequence": 83,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 58363428
+            },
+            {
+              "kind": "denied",
+              "sequence": 86,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44796454
+            },
+            {
+              "kind": "denied",
+              "sequence": 125,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 44705827
+            },
+            {
+              "kind": "denied",
+              "sequence": 118,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40033957
+            },
+            {
+              "kind": "denied",
+              "sequence": 26,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39303029
+            },
+            {
+              "kind": "denied",
+              "sequence": 5,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31019573
+            },
+            {
+              "kind": "denied",
+              "sequence": 17,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38498950
+            },
+            {
+              "kind": "denied",
+              "sequence": 28,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38067469
+            },
+            {
+              "kind": "denied",
+              "sequence": 107,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30437174
+            },
+            {
+              "kind": "denied",
+              "sequence": 49,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30752600
+            },
+            {
+              "kind": "control",
+              "sequence": 0,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 42517480
+            },
+            {
+              "kind": "denied",
+              "sequence": 117,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32009446
+            },
+            {
+              "kind": "denied",
+              "sequence": 105,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30544552
+            },
+            {
+              "kind": "denied",
+              "sequence": 138,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33456591
+            },
+            {
+              "kind": "control",
+              "sequence": 9,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 50642532
+            },
+            {
+              "kind": "denied",
+              "sequence": 65,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36156701
+            },
+            {
+              "kind": "denied",
+              "sequence": 50,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35371270
+            },
+            {
+              "kind": "denied",
+              "sequence": 180,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 27580843
+            },
+            {
+              "kind": "denied",
+              "sequence": 190,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33228066
+            },
+            {
+              "kind": "denied",
+              "sequence": 57,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35143912
+            },
+            {
+              "kind": "denied",
+              "sequence": 166,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37772469
+            },
+            {
+              "kind": "denied",
+              "sequence": 45,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38007042
+            },
+            {
+              "kind": "denied",
+              "sequence": 29,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38135456
+            },
+            {
+              "kind": "denied",
+              "sequence": 150,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31542036
+            },
+            {
+              "kind": "denied",
+              "sequence": 93,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 23390139
+            },
+            {
+              "kind": "denied",
+              "sequence": 191,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28140708
+            },
+            {
+              "kind": "denied",
+              "sequence": 161,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29813858
+            },
+            {
+              "kind": "control",
+              "sequence": 4,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 36921329
+            },
+            {
+              "kind": "denied",
+              "sequence": 169,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 26665001
+            },
+            {
+              "kind": "denied",
+              "sequence": 124,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29786142
+            },
+            {
+              "kind": "denied",
+              "sequence": 78,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29973114
+            },
+            {
+              "kind": "denied",
+              "sequence": 1,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30525222
+            },
+            {
+              "kind": "denied",
+              "sequence": 142,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32508946
+            },
+            {
+              "kind": "denied",
+              "sequence": 144,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30872937
+            },
+            {
+              "kind": "denied",
+              "sequence": 77,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36942401
+            },
+            {
+              "kind": "denied",
+              "sequence": 177,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33994778
+            },
+            {
+              "kind": "denied",
+              "sequence": 9,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34462944
+            },
+            {
+              "kind": "denied",
+              "sequence": 13,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40956358
+            },
+            {
+              "kind": "denied",
+              "sequence": 132,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36164186
+            },
+            {
+              "kind": "denied",
+              "sequence": 14,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36317824
+            },
+            {
+              "kind": "denied",
+              "sequence": 135,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42556583
+            },
+            {
+              "kind": "denied",
+              "sequence": 37,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38023262
+            },
+            {
+              "kind": "control",
+              "sequence": 6,
+              "status": 200,
+              "bytes": 776283,
+              "elapsed_ns": 48416497
+            },
+            {
+              "kind": "denied",
+              "sequence": 136,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31663139
+            },
+            {
+              "kind": "denied",
+              "sequence": 140,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38031300
+            },
+            {
+              "kind": "denied",
+              "sequence": 24,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 28720679
+            },
+            {
+              "kind": "denied",
+              "sequence": 54,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33021248
+            },
+            {
+              "kind": "denied",
+              "sequence": 154,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35213492
+            },
+            {
+              "kind": "denied",
+              "sequence": 61,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41075896
+            },
+            {
+              "kind": "denied",
+              "sequence": 22,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35427273
+            },
+            {
+              "kind": "denied",
+              "sequence": 68,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40291964
+            },
+            {
+              "kind": "denied",
+              "sequence": 64,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36550747
+            },
+            {
+              "kind": "denied",
+              "sequence": 31,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36945283
+            },
+            {
+              "kind": "denied",
+              "sequence": 108,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46602029
+            },
+            {
+              "kind": "denied",
+              "sequence": 163,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47389343
+            },
+            {
+              "kind": "denied",
+              "sequence": 195,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 49520059
+            },
+            {
+              "kind": "denied",
+              "sequence": 167,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 42229798
+            },
+            {
+              "kind": "denied",
+              "sequence": 10,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 45704966
+            },
+            {
+              "kind": "denied",
+              "sequence": 94,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48608444
+            },
+            {
+              "kind": "denied",
+              "sequence": 143,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 39402887
+            },
+            {
+              "kind": "denied",
+              "sequence": 120,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46777560
+            },
+            {
+              "kind": "denied",
+              "sequence": 106,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34689890
+            },
+            {
+              "kind": "denied",
+              "sequence": 130,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 37669677
+            },
+            {
+              "kind": "denied",
+              "sequence": 185,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34249265
+            },
+            {
+              "kind": "denied",
+              "sequence": 157,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35147510
+            },
+            {
+              "kind": "denied",
+              "sequence": 171,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 33190648
+            },
+            {
+              "kind": "denied",
+              "sequence": 76,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36545310
+            },
+            {
+              "kind": "denied",
+              "sequence": 98,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 29440067
+            },
+            {
+              "kind": "denied",
+              "sequence": 189,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32040420
+            },
+            {
+              "kind": "denied",
+              "sequence": 73,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 35646347
+            },
+            {
+              "kind": "denied",
+              "sequence": 174,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 36687995
+            },
+            {
+              "kind": "denied",
+              "sequence": 192,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 38222951
+            },
+            {
+              "kind": "denied",
+              "sequence": 156,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40188728
+            },
+            {
+              "kind": "denied",
+              "sequence": 116,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32092911
+            },
+            {
+              "kind": "denied",
+              "sequence": 113,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32586334
+            },
+            {
+              "kind": "denied",
+              "sequence": 25,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 40244762
+            },
+            {
+              "kind": "denied",
+              "sequence": 84,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 30215097
+            },
+            {
+              "kind": "denied",
+              "sequence": 137,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31168471
+            },
+            {
+              "kind": "denied",
+              "sequence": 92,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 32943873
+            },
+            {
+              "kind": "denied",
+              "sequence": 72,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31372303
+            },
+            {
+              "kind": "denied",
+              "sequence": 187,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34702308
+            },
+            {
+              "kind": "denied",
+              "sequence": 75,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46757811
+            },
+            {
+              "kind": "denied",
+              "sequence": 159,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 46408214
+            },
+            {
+              "kind": "denied",
+              "sequence": 131,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 47668104
+            },
+            {
+              "kind": "denied",
+              "sequence": 70,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43727011
+            },
+            {
+              "kind": "denied",
+              "sequence": 179,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 55495381
+            },
+            {
+              "kind": "denied",
+              "sequence": 66,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 55910728
+            },
+            {
+              "kind": "denied",
+              "sequence": 193,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 58417726
+            },
+            {
+              "kind": "denied",
+              "sequence": 30,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 54728349
+            },
+            {
+              "kind": "denied",
+              "sequence": 99,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 43182174
+            },
+            {
+              "kind": "denied",
+              "sequence": 91,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 48096295
+            },
+            {
+              "kind": "denied",
+              "sequence": 186,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 41675582
+            },
+            {
+              "kind": "denied",
+              "sequence": 46,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 34925451
+            },
+            {
+              "kind": "denied",
+              "sequence": 67,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 31766999
+            },
+            {
+              "kind": "denied",
+              "sequence": 173,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 23730601
+            },
+            {
+              "kind": "denied",
+              "sequence": 20,
+              "status": 401,
+              "bytes": 0,
+              "elapsed_ns": 18016257
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "denials": 800,
+    "exact_controls": 52,
+    "completed_restarts": 4,
+    "witnessed_writes": 3,
+    "local_only_writes": 400,
+    "witnessed_suppressed": 397
+  }
+}

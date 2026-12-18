@@ -10,6 +10,7 @@ import sqlite3
 import socket
 import stat
 import threading
+import time
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from .chunks import BLOCK,MAX_ARTIFACT,MAX_REFERENCE
 from .access import AccessPolicy,AccessDenied
@@ -162,17 +163,26 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     request_queue_size=32
-    def __init__(self,addr,root,token,cert,key,max_connections=16,timeout_seconds=15,*,access_file=None,tcp_nodelay=False,client_ca=None,security_state_path=None,audit_capacity=2048):
+    def __init__(self,addr,root,token,cert,key,max_connections=16,timeout_seconds=15,*,access_file=None,tcp_nodelay=False,client_ca=None,security_state_path=None,audit_capacity=2048,witness_approval=None,witness_public_key=None,witness_origin_id=None):
         if access_file is not None and token is not None:raise ValueError('choose ACL or legacy token, never both')
         if access_file is None and (not isinstance(token,str) or len(token)<32 or len(token)>512 or not token.isascii() or not token.isprintable()):
             raise ValueError('operator token must be printable ASCII, length 32–512')
         if not 1<=max_connections<=128 or not 1<=timeout_seconds<=120:raise ValueError('connection limits')
         if (client_ca is None)!=(security_state_path is None) or (client_ca is not None and access_file is None):
             raise ValueError('mutual TLS requires ACL/2, client CA and durable security state')
+        witness_args=(witness_approval,witness_public_key,witness_origin_id)
+        if any(x is not None for x in witness_args) and (client_ca is None or any(x is None for x in witness_args)):
+            raise ValueError('witness requires hardened mTLS and complete enrollment')
+        witness=None
+        if witness_approval is not None:
+            from .witness import open_witness
+            witness=open_witness(*witness_args)
+        self.witness=witness
+        self.audit_observed=0;self.audit_persisted=0;self.audit_suppressed=0;self.audit_last={}
         self.root=root;self.token=token;self.timeout_seconds=timeout_seconds;self.tcp_nodelay=bool(tcp_nodelay)
         self.require_mtls=client_ca is not None;self.security_state=None;self.audit_failed=False;self.audit_failures=0;self.audit_lock=threading.Lock()
         try:
-            if self.require_mtls:self.security_state=SecurityState(security_state_path,audit_capacity)
+            if self.require_mtls:self.security_state=SecurityState(security_state_path,audit_capacity,witness=witness)
             self.access=AccessPolicy(access_file,require_mtls=self.require_mtls,security_state=self.security_state) if access_file is not None else None
             self.request_queue_size=min(256,max(32,max_connections*2))
             self.semaphore=threading.BoundedSemaphore(max_connections)
@@ -193,9 +203,26 @@ class Server(ThreadingHTTPServer):
         if self.security_state is None:return True
         with self.audit_lock:
             if self.audit_failed:return False
-            try:self.security_state.record(code);return True
+            try:
+                self.audit_observed+=1
+                # Witnessed logs are sampled; never erase the independently approved floor.
+                now=time.monotonic()
+                if self.witness is not None and now-self.audit_last.get(code,float('-inf'))<1.0:
+                    self.audit_suppressed+=1;return True
+                persisted=self.security_state.record(code)
+                if persisted:
+                    self.audit_persisted+=1
+                    if self.witness is not None:self.audit_last[code]=now
+                else:
+                    self.audit_suppressed+=1
+                    if self.witness is not None:self.audit_last[code]=now
+                return True
             except (sqlite3.Error,ValueError,OSError,TypeError,RecursionError):
                 self.audit_failures+=1;self.audit_failed=True;return False
+    def audit_stats(self):
+        with self.audit_lock:
+            return dict(observed=self.audit_observed,persisted=self.audit_persisted,
+                        suppressed=self.audit_suppressed,storage_failures=self.audit_failures)
     def server_close(self):
         try:super().server_close()
         finally:

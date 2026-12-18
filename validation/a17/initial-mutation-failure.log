@@ -1,0 +1,27 @@
+test_audit_storage_failure_fails_closed_in_witness_mode (test_witness_origin.WitnessOriginTests.test_audit_storage_failure_fails_closed_in_witness_mode) ... ok
+test_denial_sampling_does_not_erase_floor (test_witness_origin.WitnessOriginTests.test_denial_sampling_does_not_erase_floor) ... ok
+test_incomplete_witness_config_rejected (test_witness_origin.WitnessOriginTests.test_incomplete_witness_config_rejected) ... ok
+test_live_unsigned_upgrade_and_conflict_denied (test_witness_origin.WitnessOriginTests.test_live_unsigned_upgrade_and_conflict_denied) ... ok
+test_signed_rotation_restored_db_missing_db_and_recovery (test_witness_origin.WitnessOriginTests.test_signed_rotation_restored_db_missing_db_and_recovery) ... ok
+test_changed_checkpoint_fingerprint_even_with_same_head_denied (test_witness_origin.WitnessStateTests.test_changed_checkpoint_fingerprint_even_with_same_head_denied) ... ok
+test_exact_approval_and_budget (test_witness_origin.WitnessStateTests.test_exact_approval_and_budget) ... ok
+test_independent_floor_rejects_restored_and_forked_state (test_witness_origin.WitnessStateTests.test_independent_floor_rejects_restored_and_forked_state) ... ok
+test_lost_lineage_after_unwitnessed_pruning_denied (test_witness_origin.WitnessStateTests.test_lost_lineage_after_unwitnessed_pruning_denied) ... ok
+test_missing_state_is_not_recreated (test_witness_origin.WitnessStateTests.test_missing_state_is_not_recreated) ... ok
+test_seeded_single_byte_approval_mutations_rejected (test_witness_origin.WitnessStateTests.test_seeded_single_byte_approval_mutations_rejected) ... FAIL
+test_signature_scope_key_and_canonical_binding (test_witness_origin.WitnessStateTests.test_signature_scope_key_and_canonical_binding) ... ok
+test_witness_rejects_uninstalled_predecessor_and_policy_conflict (test_witness_origin.WitnessStateTests.test_witness_rejects_uninstalled_predecessor_and_policy_conflict) ... ok
+
+======================================================================
+FAIL: test_seeded_single_byte_approval_mutations_rejected (test_witness_origin.WitnessStateTests.test_seeded_single_byte_approval_mutations_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/fe2f3d20a4f6/arf/tests/test_witness_origin.py", line 46, in test_seeded_single_byte_approval_mutations_rejected
+    with self.assertRaises(ValueError):verify_approval(bytes(raw),self.public,'lab')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.795s
+
+FAILED (failures=1)
