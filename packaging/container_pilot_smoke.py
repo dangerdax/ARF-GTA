@@ -126,6 +126,14 @@ def execute(image,output):
                 and 'ALL' in hc['CapDrop'] and any('no-new-privileges' in x for x in hc['SecurityOpt'])
                 and hc['PidsLimit']==64 and hc['Memory']==512*1024**2 and hc['NetworkMode']==network
                 and not any((i['NetworkSettings'].get('Ports') or {}).values()))
+            # Verify effective kernel controls, not only Docker configuration.
+            status=docker('exec',name,'/opt/arf/bin/python','-c','print(open("/proc/self/status").read())').stdout
+            fields=dict(line.split(':',1) for line in status.splitlines() if ':' in line)
+            gates['kernel_no_new_privileges']=fields.get('NoNewPrivs','').strip()=='1'
+            gates['kernel_no_effective_capabilities']=int(fields.get('CapEff','-1').strip(),16)==0
+            gates['kernel_nonroot_identity']=fields.get('Uid','').split()==[str(UID)]*4
+            gates['kernel_seccomp_filter']=fields.get('Seccomp','').strip()=='2'
+            gates['runtime_root_write_denied']=docker('exec',name,'/opt/arf/bin/python','-c','open("/opt/arf/.qualification-write","w").close()',check=False).returncode!=0
             gates['network_is_internal']=json.loads(docker('network','inspect',network).stdout)[0]['Internal'] is True
             monitor=json.loads(docker('exec',name,'/opt/arf/bin/pilot-container','probe').stdout)
             gates['pinned_local_monitor']=monitor['ready'] and monitor['remaining_witness_events']>=32
