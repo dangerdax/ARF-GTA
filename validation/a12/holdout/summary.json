@@ -1,0 +1,236 @@
+{
+  "seed_start": 71000,
+  "seeds": 20,
+  "steps": 800,
+  "scenarios": {
+    "stable": {
+      "static": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.11369095323100464,
+        "total_seconds": 6248.350520055259,
+        "wire_bytes": 38784932915,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a11": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.11369095323100464,
+        "total_seconds": 6248.350520055259,
+        "wire_bytes": 38784932915,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a12": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.015562883112987702,
+        "total_seconds": 6237.328922863849,
+        "wire_bytes": 36666935177,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 617066022,
+        "recommendations": 326,
+        "probes": 87,
+        "harmful_over_10pct": 53
+      }
+    },
+    "reference-shift": {
+      "static": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 1.264629832295951,
+        "total_seconds": 16996.526112625517,
+        "wire_bytes": 38784932915,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a11": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 1.264629832295951,
+        "total_seconds": 16996.526112625517,
+        "wire_bytes": 38784932915,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a12": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.3570154954689826,
+        "total_seconds": 16209.551892597758,
+        "wire_bytes": 64422448551,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 26375251781,
+        "recommendations": 1600,
+        "probes": 104,
+        "harmful_over_10pct": 31
+      }
+    },
+    "cpu-shift": {
+      "static": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.1584556028999169,
+        "total_seconds": 8854.842789890916,
+        "wire_bytes": 38784932915,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a11": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.1584556028999169,
+        "total_seconds": 8854.842789890916,
+        "wire_bytes": 38784932915,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a12": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.13847872992304233,
+        "total_seconds": 8845.828484253116,
+        "wire_bytes": 40303145170,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 2493304066,
+        "recommendations": 295,
+        "probes": 87,
+        "harmful_over_10pct": 54
+      }
+    },
+    "network-shift": {
+      "static": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 1.1805564935640867,
+        "total_seconds": 13869.613175331835,
+        "wire_bytes": 38784932915,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a11": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 1.1805564935640867,
+        "total_seconds": 13869.613175331835,
+        "wire_bytes": 38784932915,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a12": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 13523.858812857101,
+        "wire_bytes": 31584654954,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 373502788,
+        "recommendations": 959,
+        "probes": 83,
+        "harmful_over_10pct": 40
+      }
+    },
+    "mixed-cache": {
+      "static": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.15336953368656858,
+        "total_seconds": 15920.386997092262,
+        "wire_bytes": 80121896262,
+        "raw_bytes": 402628018176,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a11": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.15336953368656858,
+        "total_seconds": 15920.386997092262,
+        "wire_bytes": 80121896262,
+        "raw_bytes": 402628018176,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a12": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.10248723657081493,
+        "total_seconds": 15916.135977078642,
+        "wire_bytes": 81502493405,
+        "raw_bytes": 402628018176,
+        "extra_wire_bytes": 2250160267,
+        "recommendations": 259,
+        "probes": 89,
+        "harmful_over_10pct": 61
+      }
+    },
+    "transient": {
+      "static": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.8487667139653421,
+        "total_seconds": 11536.63697879782,
+        "wire_bytes": 38784932915,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a11": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.8487667139653421,
+        "total_seconds": 11536.63697879782,
+        "wire_bytes": 38784932915,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 0,
+        "recommendations": 0,
+        "probes": 0,
+        "harmful_over_10pct": 0
+      },
+      "a12": {
+        "cases": 12000,
+        "median_regret": 0.0,
+        "p95_regret": 0.5334085131220982,
+        "total_seconds": 11298.172575798297,
+        "wire_bytes": 57715462767,
+        "raw_bytes": 403936641024,
+        "extra_wire_bytes": 19722959726,
+        "recommendations": 1164,
+        "probes": 95,
+        "harmful_over_10pct": 452
+      }
+    }
+  },
+  "authority_invariant": "PASS"
+}

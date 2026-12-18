@@ -8,7 +8,7 @@ import math
 import time
 from .chunks import BLOCK,iterate,sha
 
-STRATEGIES=('auto','whole','whole-zstd','fixed','cdc','fixed-zstd','cdc-zstd','reference-zstd','segmented-reference')
+STRATEGIES=('auto','whole','whole-zstd','fixed','cdc','fixed-zstd','cdc-zstd','reference-zstd','segmented-reference','window-reference')
 CPU_REBUILD=350*BLOCK
 CPU_DECODE=600*BLOCK
 BATCH=8*BLOCK
@@ -108,6 +108,25 @@ def guard_segments(chosen,options,size,params,manifest_header_ns):
     return selected,{'manifest_header_ms':manifest_header_ns/1e6,'fast_stress_ratio':ratio,
         'selected':selected.name,'reason':'low-latency-fast-stress'}
 
+def guard_windows(chosen,options,size,params,manifest_header_ns):
+    """Low header latency is ambiguous: stress against fast-path alternatives.
+    Window route must beat the actual-prior conventional route AND not exceed
+    fast-stress costs. No inference of throughput from tiny headers.
+    """
+    if chosen.name!='window-reference':return chosen,None
+    header_ms=manifest_header_ns/1e6
+    uncertain=(not manifest_header_ns or header_ms<=min(30,max(12,params[1]*1.25)))
+    if not uncertain:return chosen,{'manifest_header_ms':header_ms,'selected':chosen.name,'reason':'higher-observed-header'}
+    conventional=[c for c in options if c.name!='window-reference']
+    fallback=select(conventional,lambda c:cost_at(c,size,params))
+    fast=(max(params[0],1000),0,params[2],params[3])
+    fastest=select(conventional,lambda c:cost_at(c,size,fast))
+    denom=cost_at(fastest,size,fast)
+    ratio=cost_at(chosen,size,fast)/max(denom,1e-9)
+    selected=fallback if ratio>1.05 else chosen
+    return selected,{'manifest_header_ms':header_ms,'fast_stress_ratio':ratio,'selected':selected.name,
+                     'reason':'uncertain-low-latency-fast-stress'}
+
 def choose(m,partial,resuming,previous,state,strategy,link_mbps,rtt_ms,prior_inventory=None,*,rebuild_bps=CPU_REBUILD,decode_bps=CPU_DECODE,reference_ready=False,segment_candidate=None):
     validate_hints(link_mbps,rtt_ms)
     if not all(isinstance(x,(int,float)) and math.isfinite(x) and BLOCK<=x<=4000*BLOCK for x in (rebuild_bps,decode_bps)):
@@ -129,8 +148,8 @@ def choose(m,partial,resuming,previous,state,strategy,link_mbps,rtt_ms,prior_inv
     if segment_candidate is not None:
         segment_candidate.score=cost_at(segment_candidate,size,(link_mbps,rtt_ms,rebuild_bps,decode_bps))
         options.append(segment_candidate)
-    if strategy=='segmented-reference':
-        if segment_candidate is None:raise ValueError('no segmented reference base available')
+    if strategy in ('segmented-reference','window-reference'):
+        if segment_candidate is None or segment_candidate.name!=strategy:raise ValueError('requested reference mode unavailable')
         return segment_candidate,options,time.perf_counter_ns()-started
     if strategy=='reference-zstd':
         if not reference_ready:raise ValueError('no exact signed reference base available')

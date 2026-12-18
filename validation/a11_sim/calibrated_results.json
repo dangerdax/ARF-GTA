@@ -1,0 +1,22 @@
+{
+  "False": {
+    "cases": 12000,
+    "baseline_median_regret": 0.0,
+    "shadow_median_regret": 0.0,
+    "baseline_p95": 0.0,
+    "shadow_p95": 0.0,
+    "recommendations": 0,
+    "harmful_over_10pct": 0,
+    "execution_overrides": 0
+  },
+  "True": {
+    "cases": 12000,
+    "baseline_median_regret": 0.0,
+    "shadow_median_regret": 0.0,
+    "baseline_p95": 1.8789096165891226,
+    "shadow_p95": 1.8789096165891226,
+    "recommendations": 0,
+    "harmful_over_10pct": 0,
+    "execution_overrides": 0
+  }
+}

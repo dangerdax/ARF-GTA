@@ -15,7 +15,7 @@ from .chunks import BLOCK,ZERO_BLOCK,MAX,MAX_ARTIFACT,MAX_METADATA,iterate,sha,f
 from .metadata import IntegrityError,verify,hex32,key_id
 from .store import fsync_dir
 from .trust import verify_policy
-from .policy import choose,explain,validate_hints,STRATEGIES,guarded_selection,guard_segments,select,CPU_REBUILD,CPU_DECODE
+from .policy import choose,explain,validate_hints,STRATEGIES,guarded_selection,guard_segments,guard_windows,select,CPU_REBUILD,CPU_DECODE
 from .profile import Measurements,Profiles,scope,inputs,describe,guarded_inputs,link_discontinuity
 
 class RangeUnsupported(Exception):pass
@@ -171,8 +171,8 @@ def _plan(m,partial,resuming,previous,state):
             break
     return min(candidates,key=lambda a:(a[0],a[1],a[2]))
 
-def download(origin,token,ca,public,release_id,pin,project,version,output,state_dir,*,quota=128*1024**2,previous_path=None,whole=False,stop_after_batches=None,on_durable_batch=None,trust_policy=None,root_public=None,policy_generation=None,strategy="auto",link_mbps=100.0,rtt_ms=20.0,learn=False,guard_profile=True,allow_reference=True):
-    if strategy not in STRATEGIES or (whole and strategy not in ('auto','whole')) or (strategy in ('reference-zstd','segmented-reference') and not allow_reference):
+def download(origin,token,ca,public,release_id,pin,project,version,output,state_dir,*,quota=128*1024**2,previous_path=None,whole=False,stop_after_batches=None,on_durable_batch=None,trust_policy=None,root_public=None,policy_generation=None,strategy="auto",link_mbps=100.0,rtt_ms=20.0,learn=False,guard_profile=True,allow_reference=True,window_optimization=True):
+    if strategy not in STRATEGIES or (whole and strategy not in ('auto','whole')) or (strategy in ('reference-zstd','segmented-reference','window-reference') and not allow_reference):
         raise ValueError('conflicting or invalid strategy')
     validate_hints(link_mbps,rtt_ms)
     if not hex32(release_id) or not hex32(pin) or not isinstance(project,str) or type(version) is not int:
@@ -214,14 +214,17 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
             except (sqlite3.Error,ValueError):profiles=None
         actual=inputs(values,link_mbps,rtt_ms);used=values[:4]
         if learn and guard_profile:reset_network=link_discontinuity(values,measured.manifest_header_ns)
-        if output.is_file() and output.stat().st_size==size and file_sha(output)==pin:
+        partpath=output.parent/('.arf-part-'+ident+'-'+release_id)
+        resuming=partpath.exists()
+        same_size=output.is_file() and output.stat().st_size==size
+        existing_scan_skipped=bool(same_size and window_optimization and m['schema']=='arf-release/5' and
+            previous_path is None and not resuming and state.older_base_hint(authority,output,size,m['segments']['base_sha256'],version))
+        if same_size and not existing_scan_skipped and file_sha(output)==pin:
             if trust is not None:trust.authorize(public)
             state.accept_release(authority,version,pin,trust)
             try:state.save_inventory(authority,output,size,m['layouts'])
             except (OSError,sqlite3.Error):pass
             return {'layout':'existing','artifact_bytes':size,'http_body_bytes':net.bytes,'requests':net.requests,'reused_bytes':size,'downloaded_bytes':0}
-        partpath=output.parent/('.arf-part-'+ident+'-'+release_id)
-        resuming=partpath.exists()
         part=_safe_open_partial(partpath,size)
         prior=Path(previous_path) if previous_path else output
         if prior.is_file() and 0<prior.stat().st_size<=MAX_ARTIFACT:previous=open(prior,'rb')
@@ -237,20 +240,25 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
         if strategy=='reference-zstd' and base is None:
             raise ValueError('no exact signed reference base available')
         segment=m.get('segments');segment_candidate=None;segment_staged=set();segment_check_ns=0;segment_exact=None
-        if (segment is not None and allow_reference and not whole and strategy in ('auto','segmented-reference')
-            and previous is not None and os.fstat(previous.fileno()).st_size==segment['base_size']):
-            from .segments import staged_windows,groups,WINDOW
+        window_mode=m['schema']=='arf-release/5' and strategy in ('auto','window-reference')
+        if (segment is not None and allow_reference and not whole and strategy in ('auto','segmented-reference','window-reference')
+            and ((window_mode and (previous is not None or strategy=='window-reference' or resuming))
+                or (strategy!='window-reference' and previous is not None and os.fstat(previous.fileno()).st_size==segment['base_size']))):
+            from .segments import staged_windows,groups,WINDOW,estimate_windows
             from .policy import Candidate
             segment_staged=staged_windows(segment,size,part,resuming)
-            wire=requests=raw=compressed=0
-            for _,amount,group in groups(segment,size,segment_staged):
-                wire+=amount;requests+=bool(amount)
-                for i,row in group:
-                    n=min(WINDOW,size-i*WINDOW)
-                    if row[0]!='copy':raw+=n
-                    if 0<row[3]<n:compressed+=n
-            segment_candidate=Candidate('segmented-reference',wire,requests,raw,0,{}, {},compressed,segment['base_size'])
-        if m['schema'] in ('arf-release/2','arf-release/3','arf-release/4') or strategy!='auto':
+            if window_mode:
+                wire,requests,raw,compressed=estimate_windows(segment,size,segment_staged,os.fstat(previous.fileno()).st_size if previous is not None else 0)
+            else:
+                wire=requests=raw=compressed=0
+                for _,amount,group in groups(segment,size,segment_staged):
+                    wire+=amount;requests+=bool(amount)
+                    for i,row in group:
+                        n=min(WINDOW,size-i*WINDOW)
+                        if row[0]!='copy':raw+=n
+                        if 0<row[3]<n:compressed+=n
+            segment_candidate=Candidate('window-reference' if window_mode else 'segmented-reference',wire,requests,raw,0,{}, {},compressed,0 if window_mode else segment['base_size'])
+        if m['schema'] in ('arf-release/2','arf-release/3','arf-release/4','arf-release/5') or strategy!='auto':
             prior_inventory=state.prior_inventory(authority,output,os.fstat(previous.fileno()).st_size) if previous is not None and previous_path is None else None
             if learn and guard_profile and strategy=='auto' and not whole:
                 indexed=prior_inventory is not None and not resuming
@@ -264,7 +272,7 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
                 candidate=chosen;guard.update(detail)
             segment_guard=None
             if strategy=='auto' and segment_candidate is not None:
-                candidate,segment_guard=guard_segments(candidate,options,size,actual,net.manifest_header_ns)
+                candidate,segment_guard=(guard_windows if window_mode else guard_segments)(candidate,options,size,actual,net.manifest_header_ns)
             if candidate.name=='segmented-reference':
                 from .segments import base_matches
                 t=time.perf_counter_ns();segment_exact=base_matches(previous,segment);segment_check_ns=time.perf_counter_ns()-t
@@ -275,12 +283,19 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
                     candidate=select(options,lambda c:c.score)
                     if guard is not None:guard['reason']='segment-base-mismatch'
             decision=explain(candidate,options,elapsed,actual[0],actual[1],prior_inventory)
-            if segment is not None:decision['segments']={'size_eligible':segment_candidate is not None,'base_exact':segment_exact,'base_check_ns':segment_check_ns,'base_bytes':segment['base_size'],'pack_bytes':segment['size'],'durable_windows':len(segment_staged)}
+            if m['schema']=='arf-release/5':decision['existing_target_scan_skipped']=existing_scan_skipped
+            if segment is not None:decision['segments']={'size_eligible':segment_candidate is not None,'window_mode':window_mode,'manifest_header_ns':net.manifest_header_ns,'base_exact':segment_exact,'base_check_ns':segment_check_ns,'base_bytes':segment['base_size'],'pack_bytes':segment['size'],'durable_windows':len(segment_staged)}
             if guard is not None:decision['profile_guard']=guard
             if segment_guard is not None:decision['segment_guard']=segment_guard
             if ref is not None:decision['reference']={'eligible':base is not None,'base_check_ns':reference_check_ns,
                 'base_bytes':ref['base_size'],'patch_bytes':ref['size'],'enabled':allow_reference}
-        if candidate is not None and candidate.name=='segmented-reference':
+        if candidate is not None and candidate.name=='window-reference':
+            from .segments import reconstruct_windows
+            try:
+                reused,received,batches,detail=reconstruct_windows(net,path,segment,size,pin,previous,part,segment_staged,on_durable_batch,stop_after_batches,verified_once=window_optimization)
+            except RangeUnsupported as exc:raise IntegrityError('window range unsupported; no automatic downgrade') from exc
+            decision['segments'].update(detail);method='window-reference'
+        elif candidate is not None and candidate.name=='segmented-reference':
             from .segments import reconstruct
             try:
                 reused,received,batches=reconstruct(net,path,segment,size,previous,part,segment_staged,on_durable_batch,stop_after_batches)

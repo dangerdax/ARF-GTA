@@ -41,12 +41,39 @@ def _frame(patch,expected):
             raise IntegrityError('reference frame size/window/dictionary mismatch')
     except zstd.ZstdError as exc:raise IntegrityError('invalid reference frame') from exc
 
+class _VerifiedDictionary:
+    # Private evidence object, not a security boundary against arbitrary code
+    # running in this process. The constructor alone hashes exact immutable bytes.
+    __slots__=('_data','_digest')
+    def __init__(self,data,size,digest):
+        if hasattr(self,'_data'):raise AttributeError('immutable verified dictionary')
+        if type(data) is not bytes or not 0<len(data)==size<=MAX_REFERENCE or sha(data)!=digest:
+            raise IntegrityError('reference base mismatch')
+        object.__setattr__(self,'_data',data)
+        object.__setattr__(self,'_digest',digest)
+    def __setattr__(self,name,value):raise AttributeError('immutable verified dictionary')
+    def __delattr__(self,name):raise AttributeError('immutable verified dictionary')
+
+def _verify_dictionary(data,size,digest):
+    try:return _VerifiedDictionary(data,size,digest)
+    except IntegrityError:return None
+
 def decode_reference(base,patch,info,target_size,target_sha256):
     if (not isinstance(base,bytes) or not isinstance(patch,bytes) or
         not 0<len(base)==info['base_size']<=MAX_REFERENCE or
         not 0<len(patch)==info['size']<target_size<=MAX_REFERENCE or
         sha(base)!=info['base_sha256'] or sha(patch)!=info['sha256']):
         raise IntegrityError('reference base or encoded body mismatch')
+    return _decode_reference_frame(base,patch,target_size,target_sha256)
+
+def _decode_verified_reference(proof,patch,info,target_size,target_sha256):
+    if (type(proof) is not _VerifiedDictionary or not isinstance(patch,bytes) or
+        not 0<len(proof._data)==info['base_size']<=MAX_REFERENCE or proof._digest!=info['base_sha256'] or
+        not 0<len(patch)==info['size']<target_size<=MAX_REFERENCE or sha(patch)!=info['sha256']):
+        raise IntegrityError('reference proof or encoded body mismatch')
+    return _decode_reference_frame(proof._data,patch,target_size,target_sha256)
+
+def _decode_reference_frame(base,patch,target_size,target_sha256):
     _frame(patch,target_size)
     try:
         data=zstd.ZstdDecompressor(dict_data=dictionary(base),max_window_size=MAX_REFERENCE).decompress(

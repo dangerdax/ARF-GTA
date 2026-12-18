@@ -1,13 +1,15 @@
-# ARF-GTA | Allen Relay Fabric
+# Adaptive Relay Fabric (ARF)
 
-> **Separate controlled download-optimizer engineering alpha:** [ARF-GTA Fusion 0.1.0a7](README_RELEASE_SEGMENTS.md) adds bounded segmented reference delivery, dual-release ACL authorization, durable window resume and fast-link stress selection, retaining independent whole/chunk and prior reference alternatives. It does not replace or change the original ARF v0.3 research protocol.
+> **a12 research checkpoint:** [partial-feedback adaptive recovery and restored a8/a9 evidence](validation/a12/README.md). No live route override; performance gates remain open. Historical ARF-GTA names and package identifiers remain for compatibility.
+
+> **Separate controlled download-optimizer engineering alpha:** [ARF-GTA Fusion 0.1.0a9](README_RELEASE_VERIFIED.md) adds verified-once dictionary binding, a prior-installation scan hint and bounded publisher pruning atop release/5, while retaining strict segmented delivery and conventional alternatives. It does not replace or change the original ARF v0.3 research protocol.
 
 > **Research branch: adaptive cache/reference negotiation.** Preregistered experiment did not meet the go gates; production v0.3.0 unchanged. See [success/kill criteria](docs/ARF_NEGOTIATION_SUCCESS_CRITERIA_2026-12-17.md), [measured results](validation/2026-12-17/adaptive-negotiation/README.md) and [prior freshness results](validation/2026-12-17/fresh-broker/README.md).
 
 **Principal researcher: Greg Thomas Allen (GTA)**  
 **Current imported prototype: v0.3.0 | Preserved baseline: v0.2.0**
 
-Allen Relay Fabric (ARF) investigates an adaptive intelligence data plane and information movement / computation placement coprocessor. It aims to minimize total cost per verified correct task while retaining local raw evidence and exact provenance. The local prototype supports exact deterministic reductions, direct and relay query modes, a cost-model interface, schema registry, in-process metrics and an offline shadow evaluator. The current live chooser still compares compressed response sizes.
+Adaptive Relay Fabric (ARF) investigates an adaptive intelligence data plane and information movement / computation placement coprocessor. It aims to minimize total cost per verified correct task while retaining local raw evidence and exact provenance. The local prototype supports exact deterministic reductions, direct and relay query modes, a cost-model interface, schema registry, in-process metrics and an offline shadow evaluator. The current live chooser still compares compressed response sizes.
 
 ARF-GTA is an independent research program, not QuasarOS, a production security system, distributed cluster, AI inference service or energy-generation system. No public release or license grant is implied.
 

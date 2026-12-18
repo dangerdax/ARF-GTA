@@ -1,0 +1,188 @@
+{
+  "boundary": "actual TLS separate processes; physical random file with eight 16 KiB modifications; prior local file; single matched forced-mode pair",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "mib": 1024,
+  "seed": 1457283,
+  "base_publication": {
+    "release_id": "ffb3cb54696132dc6181a1e1db8c652d35bdda8ef870708f8449a58a4654c6fb",
+    "sha256": "2b8ce0c0d7c6097f7331420c7eb1987cd8106e3ae42f584fa755f7d5fd9a216c",
+    "size": 1073741824,
+    "project": "segment-capacity",
+    "version": 1,
+    "cpu_ns": 5195789870,
+    "wall_ns": 5514530835,
+    "peak_rss_kib": 62820,
+    "stored_logical_bytes": 1073904033,
+    "stored_allocated_bytes": 1073909760,
+    "metadata_bytes": 162209
+  },
+  "update_publication": {
+    "release_id": "7a0ffc672ca824f00f6c173ccbb085ad9f6859b792be629eb6d3ec305472c961",
+    "sha256": "1b0fa300e32dd85836c50d6cbf559df0e40ae775d3bef72dc0e4e4e87dd14b4f",
+    "size": 1073741824,
+    "project": "segment-capacity",
+    "version": 2,
+    "encoded_sizes": {},
+    "min_pack_savings_pct": 8,
+    "segment_status": "retained",
+    "segment_size": 134343,
+    "schema": "arf-release/5",
+    "cpu_ns": 15239438708,
+    "wall_ns": 16305504171,
+    "peak_rss_kib": 103496,
+    "stored_logical_bytes": 1074077642,
+    "stored_allocated_bytes": 1074085888,
+    "metadata_bytes": 201475
+  },
+  "client": {
+    "layout": "window-reference",
+    "artifact_bytes": 1073741824,
+    "http_body_bytes": 335818,
+    "requests": 9,
+    "reused_bytes": 1040187392,
+    "downloaded_bytes": 33554432,
+    "decision": {
+      "selected": "window-reference",
+      "link_mbps_prior": 1000,
+      "rtt_ms_prior": 0,
+      "planning_ns": 21172,
+      "prior_inventory_hint": false,
+      "candidate_estimates": [
+        {
+          "strategy": "whole",
+          "body_bytes": 1073741824,
+          "requests": 1,
+          "score_seconds": 8.589935
+        },
+        {
+          "strategy": "window-reference",
+          "body_bytes": 134343,
+          "requests": 8,
+          "score_seconds": 2.988122
+        }
+      ],
+      "segments": {
+        "size_eligible": true,
+        "window_mode": true,
+        "manifest_header_ns": 15621840,
+        "base_exact": null,
+        "base_check_ns": 0,
+        "base_bytes": 1073741824,
+        "pack_bytes": 134343,
+        "durable_windows": 0,
+        "fallback_windows": 0,
+        "fallback_bytes": 0,
+        "base_window_read_bytes": 1073741824
+      }
+    },
+    "cpu_ns": 2971627833,
+    "wall_ns": 3420903409,
+    "peak_rss_kib": 48644
+  },
+  "server_cpu_ns": 49599996,
+  "server_peak_rss_kib": 30664,
+  "comparison": [
+    {
+      "forced_strategy": "segmented-reference",
+      "client": {
+        "layout": "segmented-reference",
+        "artifact_bytes": 1073741824,
+        "http_body_bytes": 335818,
+        "requests": 9,
+        "reused_bytes": 1040187392,
+        "downloaded_bytes": 33554432,
+        "decision": {
+          "selected": "segmented-reference",
+          "link_mbps_prior": 1000,
+          "rtt_ms_prior": 0,
+          "planning_ns": 17356,
+          "prior_inventory_hint": false,
+          "candidate_estimates": [
+            {
+              "strategy": "whole",
+              "body_bytes": 1073741824,
+              "requests": 1,
+              "score_seconds": 8.589935
+            },
+            {
+              "strategy": "segmented-reference",
+              "body_bytes": 134343,
+              "requests": 8,
+              "score_seconds": 5.913837
+            }
+          ],
+          "segments": {
+            "size_eligible": true,
+            "window_mode": false,
+            "manifest_header_ns": 8317367,
+            "base_exact": true,
+            "base_check_ns": 842921185,
+            "base_bytes": 1073741824,
+            "pack_bytes": 134343,
+            "durable_windows": 0
+          }
+        },
+        "cpu_ns": 4164955540,
+        "wall_ns": 4587870205,
+        "peak_rss_kib": 48676
+      },
+      "server_cpu_ns": 33714423,
+      "server_peak_rss_kib": 30664,
+      "oracle": "PASS"
+    },
+    {
+      "forced_strategy": "window-reference",
+      "client": {
+        "layout": "window-reference",
+        "artifact_bytes": 1073741824,
+        "http_body_bytes": 335818,
+        "requests": 9,
+        "reused_bytes": 1040187392,
+        "downloaded_bytes": 33554432,
+        "decision": {
+          "selected": "window-reference",
+          "link_mbps_prior": 1000,
+          "rtt_ms_prior": 0,
+          "planning_ns": 21172,
+          "prior_inventory_hint": false,
+          "candidate_estimates": [
+            {
+              "strategy": "whole",
+              "body_bytes": 1073741824,
+              "requests": 1,
+              "score_seconds": 8.589935
+            },
+            {
+              "strategy": "window-reference",
+              "body_bytes": 134343,
+              "requests": 8,
+              "score_seconds": 2.988122
+            }
+          ],
+          "segments": {
+            "size_eligible": true,
+            "window_mode": true,
+            "manifest_header_ns": 15621840,
+            "base_exact": null,
+            "base_check_ns": 0,
+            "base_bytes": 1073741824,
+            "pack_bytes": 134343,
+            "durable_windows": 0,
+            "fallback_windows": 0,
+            "fallback_bytes": 0,
+            "base_window_read_bytes": 1073741824
+          }
+        },
+        "cpu_ns": 2971627833,
+        "wall_ns": 3420903409,
+        "peak_rss_kib": 48644
+      },
+      "server_cpu_ns": 49599996,
+      "server_peak_rss_kib": 30664,
+      "oracle": "PASS"
+    }
+  ],
+  "physical_source_bytes": 1073745920,
+  "physical_output_bytes": 1073745920,
+  "oracle": "PASS"
+}

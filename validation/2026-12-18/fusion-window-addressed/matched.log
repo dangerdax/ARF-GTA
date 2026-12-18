@@ -1,0 +1,10 @@
+sparse-random-update fast-loopback-known-nodelay passed 21
+sparse-random-update fast-loopback-unknown-nodelay passed 21
+sparse-random-update paced-80Mbps-40ms-nodelay passed 21
+shifted-mixed-update fast-loopback-known-nodelay passed 30
+shifted-mixed-update fast-loopback-unknown-nodelay passed 30
+shifted-mixed-update paced-80Mbps-40ms-nodelay passed 30
+unrelated-compressible fast-loopback-known-nodelay passed 24
+unrelated-compressible fast-loopback-unknown-nodelay passed 24
+unrelated-compressible paced-80Mbps-40ms-nodelay passed 24
+Total exact verified trials: 225

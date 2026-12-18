@@ -1,0 +1,23 @@
+test_exact_and_no_global_preflight (test_fusion_window_reference.WindowReferenceTest.test_exact_and_no_global_preflight) ... ok
+test_guard_uses_uncertainty_not_a_header_bandwidth_estimate (test_fusion_window_reference.WindowReferenceTest.test_guard_uses_uncertainty_not_a_header_bandwidth_estimate) ... FAIL
+test_mutation_after_read_does_not_change_verified_immutable_buffer (test_fusion_window_reference.WindowReferenceTest.test_mutation_after_read_does_not_change_verified_immutable_buffer) ... ok
+test_patch_tamper_denial_and_no_downgrade (test_fusion_window_reference.WindowReferenceTest.test_patch_tamper_denial_and_no_downgrade) ... ok
+test_raw_fallback_corruption_and_range_failure (test_fusion_window_reference.WindowReferenceTest.test_raw_fallback_corruption_and_range_failure) ... ok
+test_release4_compatibility_and_release5_validation (test_fusion_window_reference.WindowReferenceTest.test_release4_compatibility_and_release5_validation) ... ok
+test_resume_corrupt_staged_window (test_fusion_window_reference.WindowReferenceTest.test_resume_corrupt_staged_window) ... ok
+test_truncated_and_missing_prior (test_fusion_window_reference.WindowReferenceTest.test_truncated_and_missing_prior) ... ok
+test_wrong_patch_and_copy_window_get_raw_before_patch (test_fusion_window_reference.WindowReferenceTest.test_wrong_patch_and_copy_window_get_raw_before_patch) ... ok
+
+======================================================================
+FAIL: test_guard_uses_uncertainty_not_a_header_bandwidth_estimate (test_fusion_window_reference.WindowReferenceTest.test_guard_uses_uncertainty_not_a_header_bandwidth_estimate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d2ed45b6071b/arf/tests/test_fusion_window_reference.py", line 156, in test_guard_uses_uncertainty_not_a_header_bandwidth_estimate
+    self.assertNotEqual(chosen.name,'window-reference');self.assertGreater(detail['fast_stress_ratio'],1.05)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'window-reference' == 'window-reference'
+
+----------------------------------------------------------------------
+Ran 9 tests in 11.801s
+
+FAILED (failures=1)

@@ -70,7 +70,7 @@ def worker(pipe,origin,token,ca,pub,rootpub,policy,info,out,state,mode,mbps,rtt)
     try:
         pub=Ed25519PublicKey.from_public_bytes(pub);rootpub=Ed25519PublicKey.from_public_bytes(rootpub)
         r=measure(lambda:download(origin,token,ca,pub,info['release_id'],info['sha256'],info['project'],info['version'],out,state,
-             quota=0,trust_policy=policy,root_public=rootpub,policy_generation=1,strategy='auto' if mode in ('auto-learn','auto-v4','auto-no-reference','auto-learn-no-reference') else 'whole' if mode=='seed-learn' else mode,link_mbps=mbps,rtt_ms=rtt,learn=mode in ('auto-learn','auto-v4','seed-learn','auto-learn-no-reference'),guard_profile=mode!='auto-v4',allow_reference=mode not in ('auto-no-reference','auto-learn-no-reference')))
+             quota=0,trust_policy=policy,root_public=rootpub,policy_generation=1,strategy='auto' if mode in ('auto-learn','auto-v4','auto-no-reference','auto-learn-no-reference','auto-a8') else 'window-reference' if mode=='window-reference-a8' else 'whole' if mode=='seed-learn' else mode,link_mbps=mbps,rtt_ms=rtt,learn=mode in ('auto-learn','auto-v4','seed-learn','auto-learn-no-reference'),guard_profile=mode!='auto-v4',allow_reference=mode not in ('auto-no-reference','auto-learn-no-reference'),window_optimization=mode not in ('auto-a8','window-reference-a8')))
         pipe.send(r)
     except BaseException as exc:pipe.send({'error':str(exc)})
     finally:pipe.close()
@@ -107,12 +107,12 @@ def train_shape(profile,pace,delay):
     if profile.startswith('changed-paced-to-fast'):return (3125000,.06)
     return pace,delay
 
-def execute(root,case,previous,current,profiles,rounds,seed,warm_prior=False,min_savings_pct=1,learn_trials=False,guard_trials=False,selector_only=False,reference_trials=False,segment_trials=False):
+def execute(root,case,previous,current,profiles,rounds,seed,warm_prior=False,min_savings_pct=1,learn_trials=False,guard_trials=False,selector_only=False,reference_trials=False,segment_trials=False,window_trials=False,verified_trials=False):
     directory=root/case;directory.mkdir();store=directory/'store'
     key=Ed25519PrivateKey.generate();offline=Ed25519PrivateKey.generate()
     policy=issue(offline,case,1,[key_id(key.public_key())])
     seed_info=measure(lambda:publish(store,previous,case,1,key)) if warm_prior and previous else None
-    info=measure(lambda:publish(store,current,case,2 if seed_info else 1,key,compress=True,min_savings_pct=min_savings_pct,reference_base=previous if reference_trials else None,segment_base_release=seed_info['release_id'] if segment_trials and seed_info else None))
+    info=measure(lambda:publish(store,current,case,2 if seed_info else 1,key,compress=True,min_savings_pct=min_savings_pct,reference_base=previous if reference_trials else None,segment_base_release=seed_info['release_id'] if segment_trials and not window_trials and seed_info else None,window_base_release=seed_info['release_id'] if window_trials and seed_info else None))
     conventional_pub=None
     if reference_trials or segment_trials:
         conventional_pub=measure(lambda:publish(directory/'conventional-store',current,case,2 if seed_info else 1,key,compress=True,min_savings_pct=min_savings_pct))
@@ -136,7 +136,12 @@ def execute(root,case,previous,current,profiles,rounds,seed,warm_prior=False,min
         if info.get('reference_status')=='retained':modes.append('reference-zstd')
     if segment_trials:
         modes.insert(1,'auto-no-reference')
-        if info.get('segment_status')=='retained':modes.append('segmented-reference')
+        if info.get('segment_status')=='retained':
+            modes.append('segmented-reference')
+            if window_trials:modes.append('window-reference')
+    if verified_trials:
+        modes.insert(1,'auto-a8')
+        if 'window-reference' in modes:modes.append('window-reference-a8')
     if learn_trials:modes.insert(1,'auto-learn')
     if learn_trials and reference_trials:modes.insert(2,'auto-learn-no-reference')
     if guard_trials:modes.insert(2,'auto-v4')
@@ -189,7 +194,11 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--mib',type=int,default=4);p.add_argument('--rounds',type=int,default=2);p.add_argument('--seed',type=int,default=62831)
     p.add_argument('--pair-dir');p.add_argument('--output',required=True,type=Path);p.add_argument('--only',nargs='+');p.add_argument('--fast-only',action='store_true');p.add_argument('--warm-prior',action='store_true');p.add_argument('--pack-savings-pct',type=int,default=1);p.add_argument('--include-repeated',action='store_true');p.add_argument('--learn-trials',action='store_true',help='compare fixed 100/20 priors to passive learning on previous verified release');p.add_argument('--changed-link-only',action='store_true',help='train on fast loopback, then slow the same origin before matched trials');p.add_argument('--guard-trials',action='store_true',help='include unguarded v4 policy control');p.add_argument('--transition-suite',action='store_true',help='combined, bandwidth-only and reverse changes');p.add_argument('--selector-only',action='store_true',help='matched selector arms only for holdout');p.add_argument('--reference-trials',action='store_true',help='publish conditional reference and compare same-release no-reference and forced paths');p.add_argument('--latency-ablation',action='store_true',help='experimental matched server TCP_NODELAY on/off fast loopback')
     p.add_argument('--segment-trials',action='store_true',help='matched segmented reference trial including fast known/unknown priors')
+    p.add_argument('--window-trials',action='store_true',help='release/5 window vs strict reference and conventional arms')
+    p.add_argument('--verified-trials',action='store_true',help='release/5 with matched a8 client control')
     a=p.parse_args()
+    if a.verified_trials:a.window_trials=True
+    if a.window_trials:a.segment_trials=True
     if not 2<=a.mib<=(64 if a.segment_trials else 16) or not 1<=a.rounds<=7 or not 1<=a.pack_savings_pct<=90:p.error('bounded test')
     build()
     profiles=[('fast-loopback',0,0,1000,0)]
@@ -215,13 +224,13 @@ def main():
         profiles=[('changed-fast-to-paced-25Mbps-60ms',3125000,.06,100,20),('changed-bandwidth-only-25Mbps',3125000,0,100,20),('changed-paced-to-fast',0,0,100,20)]
     report={'boundary':'separate Linux publisher/client and HTTPS service processes, actual TLS; per-response app write pacing not WAN; exact cmp independent outside timing',
       'security':'same root policy, scoped ACL, release manifest and exact output hash per case; all forced baselines share publication metadata',
-      'platform':platform.platform(),'python':platform.python_version(),'seed':a.seed,'rounds':a.rounds,'size_mib':a.mib,'warm_prior':a.warm_prior,'learn_trials':a.learn_trials,'guard_trials':a.guard_trials,'reference_trials':a.reference_trials,'segment_trials':a.segment_trials,'latency_ablation':a.latency_ablation,'selector_only':a.selector_only,'min_pack_savings_pct':a.pack_savings_pct,
+      'platform':platform.platform(),'python':platform.python_version(),'seed':a.seed,'rounds':a.rounds,'size_mib':a.mib,'warm_prior':a.warm_prior,'learn_trials':a.learn_trials,'guard_trials':a.guard_trials,'reference_trials':a.reference_trials,'segment_trials':a.segment_trials,'window_trials':a.window_trials,'verified_trials':a.verified_trials,'latency_ablation':a.latency_ablation,'selector_only':a.selector_only,'min_pack_savings_pct':a.pack_savings_pct,
       'profiles':[{'name':p,'pace_bytes_per_second':rate,'delay_per_request_s':d,'training_pace_bytes_per_second':train_shape(p,rate,d)[0],'training_delay_s':train_shape(p,rate,d)[1],'link_mbps_prior':m,'rtt_ms_prior':r,'server_tcp_nodelay':True if p.endswith('-nodelay') else False if p.endswith('-nagle') else None} for p,rate,d,m,r in profiles],'cases':[]}
     with tempfile.TemporaryDirectory(prefix='arf-adaptive-') as td:
         root=Path(td)
         for case,old,new in cases(root,a.seed,a.mib,a.pair_dir,a.include_repeated):
             if a.only and case not in a.only:continue
-            report['cases'].append(execute(root,case,old,new,profiles,a.rounds,a.seed,a.warm_prior,a.pack_savings_pct,a.learn_trials,a.guard_trials,a.selector_only,a.reference_trials,a.segment_trials))
+            report['cases'].append(execute(root,case,old,new,profiles,a.rounds,a.seed,a.warm_prior,a.pack_savings_pct,a.learn_trials,a.guard_trials,a.selector_only,a.reference_trials,a.segment_trials,a.window_trials,a.verified_trials))
             a.output.write_text(json.dumps(report,indent=2)+'\n')
     print('Total exact verified trials:',sum(c['verified'] for c in report['cases']),flush=True)
 if __name__=='__main__':main()

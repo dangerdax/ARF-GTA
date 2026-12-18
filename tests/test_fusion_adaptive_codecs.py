@@ -50,13 +50,13 @@ class AdaptiveCodecsTest(unittest.TestCase):
     def test_all_modes_exact_same_release(self):
         self.assertEqual(set(self.info['encoded_sizes']),{'fixed','cdc','whole'})
         stats={}
-        for mode in (m for m in STRATEGIES if m not in ('reference-zstd','segmented-reference')):
+        for mode in (m for m in STRATEGIES if m not in ('reference-zstd','segmented-reference','window-reference')):
             out,row=self.get(mode,tag=mode)
             self.assertEqual(out.read_bytes(),self.new)
             if mode!='auto':self.assertEqual(row['layout'],mode)
             stats[mode]=row
         # Conditional modes must fail rather than fabricate unavailable representations.
-        for mode in ('reference-zstd','segmented-reference'):
+        for mode in ('reference-zstd','segmented-reference','window-reference'):
             with self.assertRaises(ValueError):self.get(mode,tag='unavailable-'+mode)
         self.assertLess(stats['whole-zstd']['http_body_bytes'],stats['whole']['http_body_bytes'])
         self.assertLess(stats['cdc-zstd']['http_body_bytes'],stats['whole-zstd']['http_body_bytes'])

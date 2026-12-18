@@ -1,0 +1,32 @@
+matched.json 225 exact outcomes; auto 8 / 9 ; forced improvement 3 / 6
+PASS sparse-random-update fast-loopback-known-nodelay ['window-reference', 'window-reference', 'window-reference'] wall 1.278x, bytes 0.018x, auto/no-ref 0.764x
+PASS sparse-random-update fast-loopback-unknown-nodelay ['window-reference', 'window-reference', 'window-reference'] wall 1.249x, bytes 0.018x, auto/no-ref 0.843x
+PASS sparse-random-update paced-80Mbps-40ms-nodelay ['window-reference', 'window-reference', 'window-reference'] wall 0.403x, bytes 0.018x, auto/no-ref 0.383x
+PASS shifted-mixed-update fast-loopback-known-nodelay ['cdc-zstd', 'cdc-zstd', 'cdc-zstd'] wall 1.098x, bytes 0.080x, auto/no-ref 0.918x
+PASS shifted-mixed-update fast-loopback-unknown-nodelay ['cdc-zstd', 'cdc-zstd', 'cdc-zstd'] wall 0.863x, bytes 1.000x, auto/no-ref 0.845x
+PASS shifted-mixed-update paced-80Mbps-40ms-nodelay ['window-reference', 'window-reference', 'window-reference'] wall 0.638x, bytes 0.008x, auto/no-ref 0.628x
+PASS unrelated-compressible fast-loopback-known-nodelay ['whole-zstd', 'whole-zstd', 'whole-zstd'] wall 0.987x, bytes 1.000x, auto/no-ref 0.996x
+FAIL unrelated-compressible fast-loopback-unknown-nodelay ['whole-zstd', 'whole-zstd', 'whole-zstd'] wall 1.430x, bytes 1.000x, auto/no-ref 1.257x
+PASS unrelated-compressible paced-80Mbps-40ms-nodelay ['whole-zstd', 'whole-zstd', 'whole-zstd'] wall 0.935x, bytes 1.000x, auto/no-ref 1.085x
+PASS sparse-random-update fast-loopback-known-nodelay window/exact wall 0.955x, CPU 0.932x, same bytes True, no preflight True, RSS 192192/192192 KiB
+PASS sparse-random-update fast-loopback-unknown-nodelay window/exact wall 0.838x, CPU 0.863x, same bytes True, no preflight True, RSS 192192/192192 KiB
+FAIL sparse-random-update paced-80Mbps-40ms-nodelay window/exact wall 1.063x, CPU 0.855x, same bytes True, no preflight True, RSS 192192/192192 KiB
+FAIL shifted-mixed-update fast-loopback-known-nodelay window/exact wall 1.185x, CPU 1.139x, same bytes True, no preflight True, RSS 192192/192192 KiB
+FAIL shifted-mixed-update fast-loopback-unknown-nodelay window/exact wall 1.253x, CPU 1.149x, same bytes True, no preflight True, RSS 192192/192192 KiB
+PASS shifted-mixed-update paced-80Mbps-40ms-nodelay window/exact wall 0.974x, CPU 0.757x, same bytes True, no preflight True, RSS 192192/192192 KiB
+holdout.json 150 exact outcomes; auto 4 / 9 ; forced improvement 3 / 6
+PASS sparse-random-update fast-loopback-known-nodelay ['window-reference', 'window-reference'] wall 1.228x, bytes 0.001x, auto/no-ref 0.704x
+PASS sparse-random-update fast-loopback-unknown-nodelay ['window-reference', 'window-reference'] wall 1.432x, bytes 0.019x, auto/no-ref 0.989x
+PASS sparse-random-update paced-80Mbps-40ms-nodelay ['window-reference', 'window-reference'] wall 0.784x, bytes 0.019x, auto/no-ref 0.648x
+FAIL shifted-mixed-update fast-loopback-known-nodelay ['cdc-zstd', 'cdc-zstd'] wall 1.928x, bytes 0.017x, auto/no-ref 1.375x
+FAIL shifted-mixed-update fast-loopback-unknown-nodelay ['cdc-zstd', 'cdc-zstd'] wall 2.095x, bytes 0.017x, auto/no-ref 1.809x
+FAIL shifted-mixed-update paced-80Mbps-40ms-nodelay ['cdc-zstd', 'cdc-zstd'] wall 1.303x, bytes 1.000x, auto/no-ref 1.157x
+FAIL unrelated-compressible fast-loopback-known-nodelay ['whole-zstd', 'whole-zstd'] wall 1.362x, bytes 1.000x, auto/no-ref 1.105x
+PASS unrelated-compressible fast-loopback-unknown-nodelay ['whole-zstd', 'whole-zstd'] wall 0.837x, bytes 1.000x, auto/no-ref 0.656x
+FAIL unrelated-compressible paced-80Mbps-40ms-nodelay ['whole-zstd', 'whole-zstd'] wall 1.188x, bytes 1.000x, auto/no-ref 1.378x
+PASS sparse-random-update fast-loopback-known-nodelay window/exact wall 0.846x, CPU 0.828x, same bytes True, no preflight True, RSS 323380.0/323380.0 KiB
+PASS sparse-random-update fast-loopback-unknown-nodelay window/exact wall 0.978x, CPU 0.950x, same bytes True, no preflight True, RSS 323380.0/323380.0 KiB
+FAIL sparse-random-update paced-80Mbps-40ms-nodelay window/exact wall 1.387x, CPU 1.328x, same bytes True, no preflight True, RSS 323380.0/323380.0 KiB
+FAIL shifted-mixed-update fast-loopback-known-nodelay window/exact wall 1.039x, CPU 1.002x, same bytes True, no preflight True, RSS 323380.0/323380.0 KiB
+PASS shifted-mixed-update fast-loopback-unknown-nodelay window/exact wall 0.728x, CPU 0.713x, same bytes True, no preflight True, RSS 323380.0/323380.0 KiB
+FAIL shifted-mixed-update paced-80Mbps-40ms-nodelay window/exact wall 1.298x, CPU 1.002x, same bytes True, no preflight True, RSS 323380.0/323380.0 KiB

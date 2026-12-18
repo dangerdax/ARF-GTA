@@ -1,0 +1,5 @@
+6b6697c740a3b8575502f8675631e61a63ba76cb4348e4d0c2f8ffd24fddc8c8  validation/a12/holdout/raw.csv
+56fc7cd5193e0f8631d3355051945d5963ece43c0738b5045d3bbca2afe13396  validation/a12/holdout/summary.json
+8b81e0dee87fdf24b6f7e23aa0cf452d84826d14e102153cf2443d02c8859cee  validation/2026-12-18/fusion-verified-window/ablation.json
+4600f78907dba4a209c8b29289db4efa7aa7ed3ef4ec55f5d91330f3e1da690b  validation/2026-12-18/fusion-verified-window/matched.json
+23fdb057f499b822d4fbe4c95a5c15884f335dc8bf1f58f611bd2d0005602d8c  validation/2026-12-18/fusion-verified-window/holdout.json

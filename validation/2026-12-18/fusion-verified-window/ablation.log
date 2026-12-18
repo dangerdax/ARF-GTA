@@ -1,0 +1,7 @@
+Publisher exact sparse-random-update
+Publisher exact shifted-mixed-update
+Publisher exact unrelated-compressible
+Publisher exact related-compressible
+Publisher exact unrelated-random
+Publisher exact real-arf-tar
+Publisher exact real-arf-zip

@@ -1,0 +1,10 @@
+test_old_install_shortcut_and_retry_are_exact (test_fusion_verified_window.InstalledWindowTest.test_old_install_shortcut_and_retry_are_exact) ... ok
+test_prefilter_and_budget_still_verify_entire_prior_and_target (test_fusion_verified_window.PublicationEconomyTest.test_prefilter_and_budget_still_verify_entire_prior_and_target) ... ok
+test_tiny_anchor_filter_preserves_relevant_and_non_tiny (test_fusion_verified_window.PublicationEconomyTest.test_tiny_anchor_filter_preserves_relevant_and_non_tiny) ... ok
+test_exact_binding_and_fail_closed (test_fusion_verified_window.VerifiedDictionaryTest.test_exact_binding_and_fail_closed) ... ok
+test_one_base_hash_only (test_fusion_verified_window.VerifiedDictionaryTest.test_one_base_hash_only) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.891s
+
+OK
