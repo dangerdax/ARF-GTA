@@ -170,12 +170,16 @@ jobs:
           du -sb "$root" > container-evidence/minimal-root-size.txt
           tar -C "$root" -cf "$RUNNER_TEMP/arf-minimal-root.tar" .
           tar -tvf "$RUNNER_TEMP/arf-minimal-root.tar" > container-evidence/minimal-root-files.txt
-          docker import "$RUNNER_TEMP/arf-minimal-root.tar" arf-pilot:minimal-experiment
+          docker import --change 'USER 10001:10001' --change 'ENV PATH=/opt/arf/bin:/usr/local/bin:/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1' --change 'ENTRYPOINT ["/opt/arf/bin/pilot-container"]' --change 'CMD ["serve"]' --change 'EXPOSE 8443' --change 'STOPSIGNAL SIGINT' --change 'HEALTHCHECK --interval=15s --timeout=8s --start-period=10s --retries=3 CMD ["/opt/arf/bin/pilot-container","probe"]' "$RUNNER_TEMP/arf-minimal-root.tar" arf-pilot:minimal-experiment
           docker run --rm --network none --user 10001:10001 --entrypoint /opt/arf/bin/python arf-pilot:minimal-experiment -c 'import ssl, sqlite3, ctypes, zlib; assert sqlite3.connect(":memory:").execute("select 1").fetchone()==(1,)'
           docker run --rm --network none --user 10001:10001 --entrypoint /bin/sh arf-pilot:minimal-experiment -ec 'test -x /opt/arf/bin/pilot-container'
       - name: Qualify isolated container network and persistent restart
+        if: ${{ !cancelled() && steps.image.outputs.built == 'true' }}
         run: |
           "$RUNNER_TEMP/pilot-build/bin/python" packaging/container_pilot_smoke.py --image arf-pilot:qualification --output container-evidence/container-smoke.json
+      - name: Qualify minimal image with identical operational gates
+        run: |
+          "$RUNNER_TEMP/pilot-build/bin/python" packaging/container_pilot_smoke.py --image arf-pilot:minimal-experiment --output container-evidence/minimal-container-smoke.json
       - name: Scan exact image archive for high and critical vulnerabilities
         if: ${{ !cancelled() && steps.image.outputs.built == 'true' }}
         run: |
@@ -206,6 +210,7 @@ jobs:
           if docker image inspect arf-pilot:minimal-experiment >/dev/null 2>&1; then
             docker save arf-pilot:minimal-experiment -o "$RUNNER_TEMP/minimal-image.tar"
             docker image inspect arf-pilot:minimal-experiment > container-evidence/minimal-image-inspect.json
+            sha256sum "$RUNNER_TEMP/minimal-image.tar" > container-evidence/minimal-image-tar.sha256
             set +e
             "$RUNNER_TEMP/arf-trivy/trivy" --cache-dir "$RUNNER_TEMP/arf-trivy-cache" image --input "$RUNNER_TEMP/minimal-image.tar" --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --timeout 10m --format json --output container-evidence/minimal-vulnerability-scan.json
             minimal_status=$?
@@ -217,6 +222,12 @@ jobs:
             scan_status=1
           fi
           exit "$scan_status"
+      - name: Hash all collected qualification evidence
+        if: ${{ !cancelled() }}
+        run: |
+          cd container-evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+          sha256sum --check SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: ${{ !cancelled() }}
         with:
