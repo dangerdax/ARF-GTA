@@ -1,0 +1,474 @@
+{
+  "label": "a20",
+  "loopback_tls": [
+    {
+      "denied": 24,
+      "elapsed_seconds": 3.025020795,
+      "exact": 24,
+      "max_ms": 335.762172,
+      "median_ms": 245.708991,
+      "requests": 48,
+      "requests_per_second": 15.867659514717484,
+      "retained": 2048,
+      "samples": [
+        {
+          "legitimate": true,
+          "ms": 118.364892
+        },
+        {
+          "legitimate": false,
+          "ms": 238.636044
+        },
+        {
+          "legitimate": true,
+          "ms": 135.319489
+        },
+        {
+          "legitimate": false,
+          "ms": 297.289412
+        },
+        {
+          "legitimate": true,
+          "ms": 240.188804
+        },
+        {
+          "legitimate": false,
+          "ms": 280.574515
+        },
+        {
+          "legitimate": true,
+          "ms": 254.80315
+        },
+        {
+          "legitimate": false,
+          "ms": 248.290309
+        },
+        {
+          "legitimate": true,
+          "ms": 253.938022
+        },
+        {
+          "legitimate": false,
+          "ms": 246.108375
+        },
+        {
+          "legitimate": true,
+          "ms": 304.738207
+        },
+        {
+          "legitimate": false,
+          "ms": 256.894158
+        },
+        {
+          "legitimate": true,
+          "ms": 240.664168
+        },
+        {
+          "legitimate": false,
+          "ms": 245.309607
+        },
+        {
+          "legitimate": true,
+          "ms": 184.622097
+        },
+        {
+          "legitimate": false,
+          "ms": 225.227808
+        },
+        {
+          "legitimate": true,
+          "ms": 306.017497
+        },
+        {
+          "legitimate": false,
+          "ms": 252.128958
+        },
+        {
+          "legitimate": true,
+          "ms": 243.226432
+        },
+        {
+          "legitimate": false,
+          "ms": 296.187018
+        },
+        {
+          "legitimate": true,
+          "ms": 292.804122
+        },
+        {
+          "legitimate": false,
+          "ms": 224.824603
+        },
+        {
+          "legitimate": true,
+          "ms": 283.876949
+        },
+        {
+          "legitimate": false,
+          "ms": 250.43779
+        },
+        {
+          "legitimate": true,
+          "ms": 255.878764
+        },
+        {
+          "legitimate": false,
+          "ms": 229.870744
+        },
+        {
+          "legitimate": true,
+          "ms": 287.875248
+        },
+        {
+          "legitimate": false,
+          "ms": 247.475457
+        },
+        {
+          "legitimate": true,
+          "ms": 250.027024
+        },
+        {
+          "legitimate": false,
+          "ms": 251.860045
+        },
+        {
+          "legitimate": true,
+          "ms": 200.306759
+        },
+        {
+          "legitimate": false,
+          "ms": 224.84988
+        },
+        {
+          "legitimate": true,
+          "ms": 221.077511
+        },
+        {
+          "legitimate": false,
+          "ms": 243.6981
+        },
+        {
+          "legitimate": true,
+          "ms": 316.120755
+        },
+        {
+          "legitimate": false,
+          "ms": 331.93432
+        },
+        {
+          "legitimate": true,
+          "ms": 335.762172
+        },
+        {
+          "legitimate": false,
+          "ms": 316.545602
+        },
+        {
+          "legitimate": true,
+          "ms": 242.203016
+        },
+        {
+          "legitimate": false,
+          "ms": 220.873736
+        },
+        {
+          "legitimate": true,
+          "ms": 216.196698
+        },
+        {
+          "legitimate": false,
+          "ms": 215.986814
+        },
+        {
+          "legitimate": true,
+          "ms": 232.205106
+        },
+        {
+          "legitimate": false,
+          "ms": 239.355204
+        },
+        {
+          "legitimate": true,
+          "ms": 248.810459
+        },
+        {
+          "legitimate": false,
+          "ms": 227.740998
+        },
+        {
+          "legitimate": true,
+          "ms": 198.762422
+        },
+        {
+          "legitimate": false,
+          "ms": 183.521115
+        }
+      ],
+      "workers": 4
+    },
+    {
+      "denied": 24,
+      "elapsed_seconds": 10.304445061,
+      "exact": 24,
+      "max_ms": 991.895973,
+      "median_ms": 877.582682,
+      "requests": 48,
+      "requests_per_second": 4.658183892082571,
+      "retained": 8192,
+      "samples": [
+        {
+          "legitimate": true,
+          "ms": 750.757712
+        },
+        {
+          "legitimate": false,
+          "ms": 384.051461
+        },
+        {
+          "legitimate": true,
+          "ms": 931.746637
+        },
+        {
+          "legitimate": false,
+          "ms": 557.134863
+        },
+        {
+          "legitimate": true,
+          "ms": 750.950496
+        },
+        {
+          "legitimate": false,
+          "ms": 922.098815
+        },
+        {
+          "legitimate": true,
+          "ms": 914.537438
+        },
+        {
+          "legitimate": false,
+          "ms": 939.05178
+        },
+        {
+          "legitimate": true,
+          "ms": 923.928595
+        },
+        {
+          "legitimate": false,
+          "ms": 764.05053
+        },
+        {
+          "legitimate": true,
+          "ms": 755.084146
+        },
+        {
+          "legitimate": false,
+          "ms": 913.262469
+        },
+        {
+          "legitimate": true,
+          "ms": 901.17061
+        },
+        {
+          "legitimate": false,
+          "ms": 888.77746
+        },
+        {
+          "legitimate": true,
+          "ms": 927.148363
+        },
+        {
+          "legitimate": false,
+          "ms": 766.018224
+        },
+        {
+          "legitimate": true,
+          "ms": 806.229118
+        },
+        {
+          "legitimate": false,
+          "ms": 991.895973
+        },
+        {
+          "legitimate": true,
+          "ms": 955.844351
+        },
+        {
+          "legitimate": false,
+          "ms": 923.177812
+        },
+        {
+          "legitimate": true,
+          "ms": 897.815742
+        },
+        {
+          "legitimate": false,
+          "ms": 709.433735
+        },
+        {
+          "legitimate": true,
+          "ms": 735.865646
+        },
+        {
+          "legitimate": false,
+          "ms": 888.403981
+        },
+        {
+          "legitimate": true,
+          "ms": 909.381541
+        },
+        {
+          "legitimate": false,
+          "ms": 909.729466
+        },
+        {
+          "legitimate": true,
+          "ms": 880.730125
+        },
+        {
+          "legitimate": false,
+          "ms": 729.391553
+        },
+        {
+          "legitimate": true,
+          "ms": 712.089608
+        },
+        {
+          "legitimate": false,
+          "ms": 883.42324
+        },
+        {
+          "legitimate": true,
+          "ms": 872.264277
+        },
+        {
+          "legitimate": false,
+          "ms": 882.929199
+        },
+        {
+          "legitimate": true,
+          "ms": 857.084516
+        },
+        {
+          "legitimate": false,
+          "ms": 677.511029
+        },
+        {
+          "legitimate": true,
+          "ms": 707.273318
+        },
+        {
+          "legitimate": false,
+          "ms": 841.112115
+        },
+        {
+          "legitimate": true,
+          "ms": 879.806467
+        },
+        {
+          "legitimate": false,
+          "ms": 903.888136
+        },
+        {
+          "legitimate": true,
+          "ms": 893.843375
+        },
+        {
+          "legitimate": false,
+          "ms": 749.85622
+        },
+        {
+          "legitimate": true,
+          "ms": 719.297776
+        },
+        {
+          "legitimate": false,
+          "ms": 889.369183
+        },
+        {
+          "legitimate": true,
+          "ms": 875.358897
+        },
+        {
+          "legitimate": false,
+          "ms": 866.42211
+        },
+        {
+          "legitimate": true,
+          "ms": 888.275891
+        },
+        {
+          "legitimate": false,
+          "ms": 695.041765
+        },
+        {
+          "legitimate": true,
+          "ms": 716.591354
+        },
+        {
+          "legitimate": false,
+          "ms": 871.314013
+        }
+      ],
+      "workers": 4
+    }
+  ],
+  "policy": [
+    {
+      "median_ms": 0.387422,
+      "retained": 16,
+      "samples_ms": [
+        0.453362,
+        0.328063,
+        0.440513,
+        0.387422,
+        0.286771
+      ]
+    },
+    {
+      "median_ms": 2.618136,
+      "retained": 128,
+      "samples_ms": [
+        2.183773,
+        2.618136,
+        2.582603,
+        2.910125,
+        3.585781
+      ]
+    },
+    {
+      "median_ms": 38.592898,
+      "retained": 2048,
+      "samples_ms": [
+        40.384651,
+        40.542198,
+        37.216468,
+        38.592898,
+        35.92098
+      ]
+    },
+    {
+      "median_ms": 152.747959,
+      "retained": 8192,
+      "samples_ms": [
+        151.015555,
+        165.103428,
+        152.747959,
+        153.003994,
+        149.639446
+      ]
+    },
+    {
+      "median_ms": 1247.144028,
+      "retained": 65536,
+      "samples_ms": [
+        1334.005709,
+        1256.438377,
+        1247.144028,
+        1230.897189,
+        1193.641132
+      ]
+    }
+  ],
+  "python": "3.12.16",
+  "sqlite": "3.55.0"
+}
