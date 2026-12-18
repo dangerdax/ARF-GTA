@@ -9,14 +9,18 @@ RUN --network=none python -m venv /opt/arf && \
     /opt/arf/bin/python -m pip check
 
 FROM docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
-# a26 qualification candidate: exact security package versions from a25 scan.
-# Networked package acquisition is not yet a reproducible release input.
-# Fail closed if these versions are unavailable; never silently downgrade.
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 \
-    libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 \
-    libzstd1=1.5.7+dfsg-1+deb13u1 \
-    login.defs=1:4.17.5-0+deb13u1 passwd=1:4.17.5-0+deb13u1 && \
+# Qualification candidate: authenticated APT acquisition occurs outside build.
+# Bind mount keeps downloaded packages out of final image layers.
+RUN --network=none --mount=type=bind,source=os-patches,target=/patches,readonly \
+    cd /patches && sha256sum --check SHA256SUMS && \
+    apt-get -y --no-download --no-install-recommends install /patches/*.deb && \
+    test "$(dpkg-query -W -f='${Version}' libc6)" = '2.41-12+deb13u6' && \
+    test "$(dpkg-query -W -f='${Version}' libc-bin)" = '2.41-12+deb13u6' && \
+    test "$(dpkg-query -W -f='${Version}' libssl3t64)" = '3.5.10-1~deb13u1' && \
+    test "$(dpkg-query -W -f='${Version}' openssl)" = '3.5.10-1~deb13u1' && \
+    test "$(dpkg-query -W -f='${Version}' libzstd1)" = '1.5.7+dfsg-1+deb13u1' && \
+    test "$(dpkg-query -W -f='${Version}' login.defs)" = '1:4.17.5-0+deb13u1' && \
+    test "$(dpkg-query -W -f='${Version}' passwd)" = '1:4.17.5-0+deb13u1' && \
     rm -rf /var/lib/apt/lists/*
 COPY --from=installed /opt/arf /opt/arf
 COPY pilot-container.sh /opt/arf/bin/pilot-container
