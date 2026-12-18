@@ -24,6 +24,10 @@ class LiveIntegrityQualification(unittest.TestCase):
                     db.execute("UPDATE security_events SET digest=? WHERE seq=1", ('0'*64,))
                 with self.assertRaises(ValueError):
                     s.snapshot()
+                with self.assertRaises(ValueError):
+                    s.accept_policy(1, 'a'*64)
+                with self.assertRaises(ValueError):
+                    s.record('AUTH_DENIED')
             finally:
                 s.close()
             with self.assertRaises(ValueError):
