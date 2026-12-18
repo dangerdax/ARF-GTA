@@ -132,6 +132,20 @@ jobs:
             exit 1
           fi
           docker run --rm --network none --entrypoint /usr/local/bin/python --user 10001:10001 arf-pilot:qualification -c 'import ssl, sqlite3, ctypes, zlib; print(ssl.OPENSSL_VERSION); print(sqlite3.sqlite_version); assert sqlite3.connect(":memory:").execute("select 1").fetchone()==(1,)' > container-evidence/runtime-primitives.txt
+      - name: Map resolved native libraries to package provenance
+        run: |
+          set -euo pipefail
+          awk '/=> \/|^[[:space:]]*\/.*\(0x/ {for(i=1;i<=NF;i++) if($i ~ /^\//) print $i}' container-evidence/runtime-closure.txt | sort -u > container-evidence/native-library-paths.txt
+          test -s container-evidence/native-library-paths.txt
+          docker run --rm -i --network none --entrypoint /bin/sh --user 10001:10001 arf-pilot:qualification -ec '
+            while IFS= read -r p; do
+              test -f "$p"
+              resolved=$(readlink -f "$p")
+              printf "%s\t%s\t" "$p" "$resolved"
+              sha256sum "$resolved"
+              dpkg-query -S "$p" 2>/dev/null || dpkg-query -S "$resolved" 2>/dev/null || printf "UNMAPPED %s\n" "$resolved"
+            done
+          ' < container-evidence/native-library-paths.txt > container-evidence/native-library-provenance.txt
       - name: Qualify isolated container network and persistent restart
         run: |
           "$RUNNER_TEMP/pilot-build/bin/python" packaging/container_pilot_smoke.py --image arf-pilot:qualification --output container-evidence/container-smoke.json
