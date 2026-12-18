@@ -3,6 +3,7 @@ import json
 import os
 import random
 import shutil
+import sqlite3
 import tempfile
 import threading
 import time
@@ -162,6 +163,25 @@ class WitnessOriginTests(unittest.TestCase):
             self.assertEqual(f.request(token=new_token()),(503,b''))
             self.assertEqual(f.request(),(503,b''))
         self.assertEqual(f.server.audit_stats()['storage_failures'],1)
+    def test_corrupt_oversized_journal_denies_live_transfer_and_recovers(self):
+        f=self.f;f.start()
+        self.assertEqual(f.request(),(200,f.src.read_bytes()))
+        before=read_export(f.state)
+        with sqlite3.connect(f.state) as db:
+            db.execute('UPDATE security_events SET event=zeroblob(2097152)')
+        self.assertEqual(f.request(),(503,b''))
+        self.assertEqual(f.request(),(503,b''))
+        f.stop()
+        # Repair only the previously captured canonical record, then require
+        # full independent witness validation again on controlled restart.
+        with sqlite3.connect(f.state) as db:
+            for row in before['journal']['events']:
+                event=row['event']
+                db.execute('UPDATE security_events SET event=? WHERE seq=?',
+                           (canonical(event),event['sequence']))
+        self.assertEqual(read_export(f.state),before)
+        f.start()
+        self.assertEqual(f.request(),(200,f.src.read_bytes()))
     def test_incomplete_witness_config_rejected(self):
         f=self.f
         with self.assertRaises(ValueError):
