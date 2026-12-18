@@ -54,3 +54,73 @@ jobs:
         with:
           name: fusion-linux-py${{ matrix.python }}
           path: dist/
+  pilot-container:
+    # Separate Linux runner: no deploy/publish permissions, no customer
+    # credentials, no host ports. The image and scanner are digest-locked.
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Reproduce reviewed wheel and stage minimal pilot context
+        run: |
+          set -euo pipefail
+          mkdir -p container-evidence
+          sudo apt-get update && sudo apt-get install -y build-essential liblz4-dev
+          python -m pip --isolated download --index-url https://pypi.org/simple --require-hashes --only-binary=:all: -r requirements-release.lock -r requirements-build.lock --dest "$RUNNER_TEMP/pilot-wheelhouse"
+          python packaging/dependency_gate.py --wheelhouse "$RUNNER_TEMP/pilot-wheelhouse" --output container-evidence/dependencies.json
+          python -m venv "$RUNNER_TEMP/pilot-build"
+          "$RUNNER_TEMP/pilot-build/bin/python" -m pip --isolated install --no-index --find-links "$RUNNER_TEMP/pilot-wheelhouse" --require-hashes --only-binary=:all: --force-reinstall -r requirements-release.lock -r requirements-build.lock
+          "$RUNNER_TEMP/pilot-build/bin/python" -m pip check
+          "$RUNNER_TEMP/pilot-build/bin/python" packaging/reproducible_build.py --wheelhouse "$RUNNER_TEMP/pilot-wheelhouse" --output "$RUNNER_TEMP/pilot-release" --source-ref "$(git rev-parse HEAD)"
+          "$RUNNER_TEMP/pilot-build/bin/python" packaging/container_gate.py --wheelhouse "$RUNNER_TEMP/pilot-wheelhouse" --release "$RUNNER_TEMP/pilot-release" --context "$RUNNER_TEMP/pilot-context" --evidence container-evidence/context.json
+          cp "$RUNNER_TEMP/pilot-release/build-evidence.json" container-evidence/
+      - name: Build digest-pinned pilot image with offline RUN steps
+        id: image
+        run: |
+          set -euo pipefail
+          docker build --network none --platform linux/amd64 -t arf-pilot:qualification "$RUNNER_TEMP/pilot-context"
+          docker image inspect arf-pilot:qualification > container-evidence/image-inspect.json
+          docker save -o "$RUNNER_TEMP/pilot-image.tar" arf-pilot:qualification
+          sha256sum "$RUNNER_TEMP/pilot-image.tar" > container-evidence/image-tar.sha256
+          echo "built=true" >> "$GITHUB_OUTPUT"
+      - name: Qualify isolated container network and persistent restart
+        run: |
+          "$RUNNER_TEMP/pilot-build/bin/python" packaging/container_pilot_smoke.py --image arf-pilot:qualification --output container-evidence/container-smoke.json
+      - name: Scan exact image archive for high and critical vulnerabilities
+        if: ${{ !cancelled() && steps.image.outputs.built == 'true' }}
+        run: |
+          set -euo pipefail
+          # Official released binary digest is reviewed in container-input-lock.json.
+          python - <<'PY'
+          import json, os, pathlib
+          s=json.loads(pathlib.Path('packaging/container-input-lock.json').read_text())['scanner']
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])
+          (root/'arf-trivy-url').write_text('https://github.com/'+s['repository']+'/releases/download/'+s['tag']+'/'+s['asset'])
+          (root/'arf-trivy-sha256').write_text(s['sha256']+'  '+str(root/'arf-trivy.tar.gz')+'\n')
+          PY
+          curl --fail --silent --show-error --location --retry 3 --proto '=https' "$(cat "$RUNNER_TEMP/arf-trivy-url")" --output "$RUNNER_TEMP/arf-trivy.tar.gz"
+          sha256sum --check "$RUNNER_TEMP/arf-trivy-sha256"
+          mkdir -p "$RUNNER_TEMP/arf-trivy"
+          tar -xzf "$RUNNER_TEMP/arf-trivy.tar.gz" -C "$RUNNER_TEMP/arf-trivy" trivy
+          "$RUNNER_TEMP/arf-trivy/trivy" --version | tee container-evidence/scanner-version.txt
+          # No ignore-unfixed, no ignore policy, no success on scan failure.
+          set +e
+          "$RUNNER_TEMP/arf-trivy/trivy" --cache-dir "$RUNNER_TEMP/arf-trivy-cache" image --input "$RUNNER_TEMP/pilot-image.tar" --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --timeout 10m --format json --output container-evidence/vulnerability-scan.json
+          scan_status=$?
+          set -e
+          printf '%s\n' "$scan_status" > container-evidence/scanner-exit-code.txt
+          if [ -f "$RUNNER_TEMP/arf-trivy-cache/db/metadata.json" ]; then
+            cp "$RUNNER_TEMP/arf-trivy-cache/db/metadata.json" container-evidence/scanner-db-metadata.json
+          fi
+          exit "$scan_status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: fusion-pilot-container-evidence
+          path: container-evidence/
+          if-no-files-found: error

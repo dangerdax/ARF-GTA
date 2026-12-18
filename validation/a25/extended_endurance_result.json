@@ -1,0 +1,828 @@
+{
+  "after_drain": {
+    "os": {
+      "Threads": 2,
+      "VmHWM": 42244,
+      "VmRSS": 41408,
+      "fd_count": 7
+    },
+    "status": {
+      "audit": {
+        "observed": 15976,
+        "persisted": 297,
+        "storage_failures": 0,
+        "suppressed": 15679
+      },
+      "ready": true,
+      "remaining_witness_events": 1751,
+      "resources": {
+        "accepted": 31973,
+        "active": 1,
+        "finished": 31972,
+        "handshake_deadlines": 0,
+        "header_deadlines": 0,
+        "malformed_heads": 0,
+        "max_active": 16,
+        "max_pending": 7,
+        "oversize_heads": 0,
+        "pending": 0,
+        "rejected_pending": 0,
+        "rejected_total": 0,
+        "requests": 31973,
+        "response_deadlines": 0
+      },
+      "schema": "arf-pilot-status/1",
+      "uptime_seconds": 301,
+      "witness_budget_warning": false
+    }
+  },
+  "artifact_bytes": 262144,
+  "baseline": {
+    "os": {
+      "Threads": 2,
+      "VmHWM": 34956,
+      "VmRSS": 34956,
+      "fd_count": 7
+    },
+    "status": {
+      "audit": {
+        "observed": 1,
+        "persisted": 1,
+        "storage_failures": 0,
+        "suppressed": 0
+      },
+      "ready": true,
+      "remaining_witness_events": 2047,
+      "resources": {
+        "accepted": 3,
+        "active": 1,
+        "finished": 2,
+        "handshake_deadlines": 0,
+        "header_deadlines": 0,
+        "malformed_heads": 0,
+        "max_active": 1,
+        "max_pending": 1,
+        "oversize_heads": 0,
+        "pending": 0,
+        "rejected_pending": 0,
+        "rejected_total": 0,
+        "requests": 3,
+        "response_deadlines": 0
+      },
+      "schema": "arf-pilot-status/1",
+      "uptime_seconds": 0,
+      "witness_budget_warning": false
+    }
+  },
+  "denied": 15975,
+  "final_witness_budget": 1750,
+  "gates": {
+    "active_at_most_1": true,
+    "fd_growth_at_most_2": true,
+    "latency_histogram_not_clipped": true,
+    "no_incorrect_outcomes": true,
+    "no_probe_errors": true,
+    "no_storage_failures": true,
+    "rss_growth_at_most_32_mib": true,
+    "thread_growth_at_most_1": true,
+    "witness_budget_at_least_32": true
+  },
+  "incorrect": 0,
+  "latency_histogram_overflow": 0,
+  "median_ms_upper_bucket": 73,
+  "monitor_errors": [],
+  "monitor_samples": [
+    {
+      "elapsed_seconds": 15.000500216000091,
+      "os": {
+        "Threads": 14,
+        "VmHWM": 40728,
+        "VmRSS": 40728,
+        "fd_count": 19
+      },
+      "status": {
+        "audit": {
+          "observed": 773,
+          "persisted": 16,
+          "storage_failures": 0,
+          "suppressed": 757
+        },
+        "ready": true,
+        "remaining_witness_events": 2032,
+        "resources": {
+          "accepted": 1557,
+          "active": 13,
+          "finished": 1544,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 15,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 1,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 1556,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 15,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 30.072789296999872,
+      "os": {
+        "Threads": 13,
+        "VmHWM": 40752,
+        "VmRSS": 40752,
+        "fd_count": 18
+      },
+      "status": {
+        "audit": {
+          "observed": 1544,
+          "persisted": 31,
+          "storage_failures": 0,
+          "suppressed": 1513
+        },
+        "ready": true,
+        "remaining_witness_events": 2017,
+        "resources": {
+          "accepted": 3098,
+          "active": 12,
+          "finished": 3086,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 15,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 3098,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 30,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 45.14945139699989,
+      "os": {
+        "Threads": 10,
+        "VmHWM": 41500,
+        "VmRSS": 41432,
+        "fd_count": 15
+      },
+      "status": {
+        "audit": {
+          "observed": 2320,
+          "persisted": 46,
+          "storage_failures": 0,
+          "suppressed": 2274
+        },
+        "ready": true,
+        "remaining_witness_events": 2002,
+        "resources": {
+          "accepted": 4649,
+          "active": 9,
+          "finished": 4640,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 4649,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 45,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 60.222070053999914,
+      "os": {
+        "Threads": 12,
+        "VmHWM": 41676,
+        "VmRSS": 41676,
+        "fd_count": 17
+      },
+      "status": {
+        "audit": {
+          "observed": 3123,
+          "persisted": 61,
+          "storage_failures": 0,
+          "suppressed": 3062
+        },
+        "ready": true,
+        "remaining_witness_events": 1987,
+        "resources": {
+          "accepted": 6258,
+          "active": 12,
+          "finished": 6246,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 6258,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 60,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 75.29651973099999,
+      "os": {
+        "Threads": 11,
+        "VmHWM": 41648,
+        "VmRSS": 41648,
+        "fd_count": 16
+      },
+      "status": {
+        "audit": {
+          "observed": 3970,
+          "persisted": 76,
+          "storage_failures": 0,
+          "suppressed": 3894
+        },
+        "ready": true,
+        "remaining_witness_events": 1972,
+        "resources": {
+          "accepted": 7952,
+          "active": 11,
+          "finished": 7941,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 1,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 7952,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 75,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 90.3790282120001,
+      "os": {
+        "Threads": 12,
+        "VmHWM": 41656,
+        "VmRSS": 41656,
+        "fd_count": 17
+      },
+      "status": {
+        "audit": {
+          "observed": 4788,
+          "persisted": 91,
+          "storage_failures": 0,
+          "suppressed": 4697
+        },
+        "ready": true,
+        "remaining_witness_events": 1957,
+        "resources": {
+          "accepted": 9590,
+          "active": 11,
+          "finished": 9579,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 9590,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 90,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 105.44979480899997,
+      "os": {
+        "Threads": 14,
+        "VmHWM": 41668,
+        "VmRSS": 41668,
+        "fd_count": 19
+      },
+      "status": {
+        "audit": {
+          "observed": 5594,
+          "persisted": 105,
+          "storage_failures": 0,
+          "suppressed": 5489
+        },
+        "ready": true,
+        "remaining_witness_events": 1943,
+        "resources": {
+          "accepted": 11205,
+          "active": 13,
+          "finished": 11192,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 11205,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 105,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 120.52670314500006,
+      "os": {
+        "Threads": 14,
+        "VmHWM": 41712,
+        "VmRSS": 41712,
+        "fd_count": 19
+      },
+      "status": {
+        "audit": {
+          "observed": 6395,
+          "persisted": 120,
+          "storage_failures": 0,
+          "suppressed": 6275
+        },
+        "ready": true,
+        "remaining_witness_events": 1928,
+        "resources": {
+          "accepted": 12808,
+          "active": 14,
+          "finished": 12794,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 1,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 12808,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 121,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 135.60358913699997,
+      "os": {
+        "Threads": 15,
+        "VmHWM": 41760,
+        "VmRSS": 41672,
+        "fd_count": 19
+      },
+      "status": {
+        "audit": {
+          "observed": 7233,
+          "persisted": 135,
+          "storage_failures": 0,
+          "suppressed": 7098
+        },
+        "ready": true,
+        "remaining_witness_events": 1913,
+        "resources": {
+          "accepted": 14487,
+          "active": 13,
+          "finished": 14474,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 14487,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 136,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 150.68261913399988,
+      "os": {
+        "Threads": 13,
+        "VmHWM": 41760,
+        "VmRSS": 41668,
+        "fd_count": 18
+      },
+      "status": {
+        "audit": {
+          "observed": 8032,
+          "persisted": 150,
+          "storage_failures": 0,
+          "suppressed": 7882
+        },
+        "ready": true,
+        "remaining_witness_events": 1898,
+        "resources": {
+          "accepted": 16082,
+          "active": 12,
+          "finished": 16070,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 16082,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 151,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 165.77400138100006,
+      "os": {
+        "Threads": 14,
+        "VmHWM": 42244,
+        "VmRSS": 41672,
+        "fd_count": 19
+      },
+      "status": {
+        "audit": {
+          "observed": 8806,
+          "persisted": 165,
+          "storage_failures": 0,
+          "suppressed": 8641
+        },
+        "ready": true,
+        "remaining_witness_events": 1883,
+        "resources": {
+          "accepted": 17632,
+          "active": 13,
+          "finished": 17619,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 17632,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 166,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 180.858638444,
+      "os": {
+        "Threads": 13,
+        "VmHWM": 42244,
+        "VmRSS": 41692,
+        "fd_count": 18
+      },
+      "status": {
+        "audit": {
+          "observed": 9577,
+          "persisted": 180,
+          "storage_failures": 0,
+          "suppressed": 9397
+        },
+        "ready": true,
+        "remaining_witness_events": 1868,
+        "resources": {
+          "accepted": 19174,
+          "active": 12,
+          "finished": 19162,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 19174,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 181,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 195.940234443,
+      "os": {
+        "Threads": 15,
+        "VmHWM": 42244,
+        "VmRSS": 41700,
+        "fd_count": 20
+      },
+      "status": {
+        "audit": {
+          "observed": 10347,
+          "persisted": 195,
+          "storage_failures": 0,
+          "suppressed": 10152
+        },
+        "ready": true,
+        "remaining_witness_events": 1853,
+        "resources": {
+          "accepted": 20717,
+          "active": 14,
+          "finished": 20703,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 20717,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 196,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 211.046229929,
+      "os": {
+        "Threads": 12,
+        "VmHWM": 42244,
+        "VmRSS": 41660,
+        "fd_count": 18
+      },
+      "status": {
+        "audit": {
+          "observed": 11038,
+          "persisted": 209,
+          "storage_failures": 0,
+          "suppressed": 10829
+        },
+        "ready": true,
+        "remaining_witness_events": 1839,
+        "resources": {
+          "accepted": 22098,
+          "active": 11,
+          "finished": 22087,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 22098,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 211,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 226.117619225,
+      "os": {
+        "Threads": 10,
+        "VmHWM": 42244,
+        "VmRSS": 41632,
+        "fd_count": 15
+      },
+      "status": {
+        "audit": {
+          "observed": 11826,
+          "persisted": 224,
+          "storage_failures": 0,
+          "suppressed": 11602
+        },
+        "ready": true,
+        "remaining_witness_events": 1824,
+        "resources": {
+          "accepted": 23673,
+          "active": 10,
+          "finished": 23663,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 1,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 23673,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 226,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 241.19569980699998,
+      "os": {
+        "Threads": 13,
+        "VmHWM": 42244,
+        "VmRSS": 41668,
+        "fd_count": 18
+      },
+      "status": {
+        "audit": {
+          "observed": 12664,
+          "persisted": 239,
+          "storage_failures": 0,
+          "suppressed": 12425
+        },
+        "ready": true,
+        "remaining_witness_events": 1809,
+        "resources": {
+          "accepted": 25353,
+          "active": 13,
+          "finished": 25340,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 1,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 25353,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 241,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 256.27318584499994,
+      "os": {
+        "Threads": 11,
+        "VmHWM": 42244,
+        "VmRSS": 41636,
+        "fd_count": 16
+      },
+      "status": {
+        "audit": {
+          "observed": 13509,
+          "persisted": 254,
+          "storage_failures": 0,
+          "suppressed": 13255
+        },
+        "ready": true,
+        "remaining_witness_events": 1794,
+        "resources": {
+          "accepted": 27040,
+          "active": 9,
+          "finished": 27031,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 27040,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 256,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 271.3541186969999,
+      "os": {
+        "Threads": 14,
+        "VmHWM": 42244,
+        "VmRSS": 41696,
+        "fd_count": 19
+      },
+      "status": {
+        "audit": {
+          "observed": 14350,
+          "persisted": 269,
+          "storage_failures": 0,
+          "suppressed": 14081
+        },
+        "ready": true,
+        "remaining_witness_events": 1779,
+        "resources": {
+          "accepted": 28728,
+          "active": 14,
+          "finished": 28714,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 1,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 28728,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 271,
+        "witness_budget_warning": false
+      }
+    },
+    {
+      "elapsed_seconds": 286.42685651400006,
+      "os": {
+        "Threads": 11,
+        "VmHWM": 42244,
+        "VmRSS": 41640,
+        "fd_count": 16
+      },
+      "status": {
+        "audit": {
+          "observed": 15219,
+          "persisted": 284,
+          "storage_failures": 0,
+          "suppressed": 14935
+        },
+        "ready": true,
+        "remaining_witness_events": 1764,
+        "resources": {
+          "accepted": 30463,
+          "active": 10,
+          "finished": 30453,
+          "handshake_deadlines": 0,
+          "header_deadlines": 0,
+          "malformed_heads": 0,
+          "max_active": 16,
+          "max_pending": 7,
+          "oversize_heads": 0,
+          "pending": 0,
+          "rejected_pending": 0,
+          "rejected_total": 0,
+          "requests": 30463,
+          "response_deadlines": 0
+        },
+        "schema": "arf-pilot-status/1",
+        "uptime_seconds": 286,
+        "witness_budget_warning": false
+      }
+    }
+  ],
+  "p95_ms_upper_bucket": 96,
+  "p99_ms_upper_bucket": 125,
+  "requested_seconds": 300,
+  "requests": 31950,
+  "requests_per_second": 106.462105438147,
+  "retained_events": 2048,
+  "scope": "separate origin process; client process on same host; Linux loopback, no WAN",
+  "seconds": 300.1067832399999,
+  "valid_exact": 15975,
+  "workers": 8
+}

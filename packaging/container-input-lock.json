@@ -1,0 +1,16 @@
+{
+  "schema": "arf-container-input-lock/1",
+  "platform": "linux/amd64",
+  "base": {
+    "repository": "docker.io/library/python",
+    "observed_tag": "3.12-slim",
+    "index_digest": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "manifest_digest": "sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217"
+  },
+  "scanner": {
+    "repository": "aquasecurity/trivy",
+    "tag": "v0.77.0",
+    "asset": "trivy_0.77.0_Linux-64bit.tar.gz",
+    "sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
+  }
+}
