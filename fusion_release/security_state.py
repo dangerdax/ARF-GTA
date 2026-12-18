@@ -10,6 +10,8 @@ import stat
 import threading
 import time
 import json
+import re
+from contextlib import contextmanager
 from pathlib import Path
 from .metadata import canonical,digest,hex32,_unique
 
@@ -20,6 +22,13 @@ ZERO='0'*64
 # maximum-width SQLite integers fit comfortably within this record limit.
 MAX_EVENT_BYTES=512
 MAX_STATE_ROW_BYTES=4096
+
+# Exactly the bytes emitted by canonical() for the version-1 five-field
+# event. No escapes, optional whitespace, alternate key order, duplicate
+# fields, leading zeros, floats, negative values, or unknown codes.
+_EVENT_V1=re.compile(
+    rb'\{"code":"(?:'+b'|'.join(re.escape(code.encode('ascii')) for code in sorted(CODES))+
+    rb')","generation":(0|[1-9][0-9]*),"previous":"([0-9a-f]{64})","sequence":(0|[1-9][0-9]*),"time_ns":(?:0|[1-9][0-9]*)\}')
 
 
 def _private_file(path,create=False):
@@ -57,37 +66,79 @@ def verify_snapshot(snapshot,expected_head=None):
     if prev!=head['digest']:raise ValueError('audit head digest')
     return True
 
-def _read(db,expected_capacity=None):
-    # SQLite's limit applies to stored result rows as well as individual
-    # strings/blobs. Scope it to the read so unrelated write fault injection
-    # and connection settings are not changed.
+@contextmanager
+def _bounded_read(db):
+    # Restore the connection's pre-existing SQLite limit on all exit paths.
     previous=db.getlimit(sqlite3.SQLITE_LIMIT_LENGTH)
     db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,min(previous,MAX_STATE_ROW_BYTES))
-    try:
-        row=db.execute('SELECT mode,generation,fingerprint,capacity,seq,head FROM security_checkpoint WHERE id=1').fetchone()
-        if row is None:raise ValueError('audit checkpoint missing')
-        mode,generation,fp,capacity,seq,head=row
-        if mode!='mtls' or type(generation) is not int or generation<0 or type(capacity) is not int or not 1<=capacity<=65536 or type(seq) is not int or seq<0 or not hex32(head):
-            raise ValueError('audit checkpoint bounds')
-        if expected_capacity is not None and capacity!=expected_capacity:
-            raise ValueError('audit capacity change requires explicit state migration')
-        if (generation==0 and fp is not None) or (generation!=0 and not hex32(fp)):raise ValueError('audit policy checkpoint')
-        entries=[];retained=min(capacity,seq)
-        # Fetch at most one more than the expected number, to detect extra
-        # rows without scanning or parsing an arbitrarily large journal.
-        for row_seq,raw,dg in db.execute('SELECT seq,event,digest FROM security_events ORDER BY seq LIMIT ?', (retained+1,)):
-            if len(entries)>=retained:raise ValueError('audit retention count')
-            if type(raw) is not bytes or not 0<len(raw)<=MAX_EVENT_BYTES or not hex32(dg):raise ValueError('audit stored record bounds')
+    try:yield
+    except sqlite3.DataError as exc:
+        raise ValueError('audit stored row bounds') from exc
+    finally:
+        db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,previous)
+
+def _checkpoint(db,expected_capacity):
+    row=db.execute('SELECT mode,generation,fingerprint,capacity,seq,head FROM security_checkpoint WHERE id=1').fetchone()
+    if row is None:raise ValueError('audit checkpoint missing')
+    mode,generation,fp,capacity,seq,head=row
+    if mode!='mtls' or type(generation) is not int or generation<0 or type(capacity) is not int or not 1<=capacity<=65536 or type(seq) is not int or seq<0 or not hex32(head):
+        raise ValueError('audit checkpoint bounds')
+    if expected_capacity is not None and capacity!=expected_capacity:
+        raise ValueError('audit capacity change requires explicit state migration')
+    if (generation==0 and fp is not None) or (generation!=0 and not hex32(fp)):raise ValueError('audit policy checkpoint')
+    return row
+
+def _retained_rows(db,retained):
+    # Check overflow with one extra row; never decode beyond retention.
+    count=0
+    for row_seq,raw,dg in db.execute('SELECT seq,event,digest FROM security_events ORDER BY seq LIMIT ?', (retained+1,)):
+        if count>=retained:raise ValueError('audit retention count')
+        if type(raw) is not bytes or not 0<len(raw)<=MAX_EVENT_BYTES or not hex32(dg):raise ValueError('audit stored record bounds')
+        count+=1
+        yield row_seq,raw,dg
+    if count!=retained:raise ValueError('audit retention count')
+
+def _read(db,expected_capacity=None):
+    with _bounded_read(db):
+        mode,generation,fp,capacity,seq,head=_checkpoint(db,expected_capacity)
+        entries=[]
+        for row_seq,raw,dg in _retained_rows(db,min(capacity,seq)):
             event=json.loads(raw,object_pairs_hook=_unique)
             if type(event) is not dict or event.get('sequence')!=row_seq or canonical(event)!=raw:raise ValueError('audit stored record mismatch')
             entries.append({'event':event,'digest':dg})
         out=dict(schema='arf-security-events/1',mode=mode,generation=generation,capacity=capacity,head=dict(sequence=seq,digest=head),events=entries)
         verify_snapshot(out)
         return out
-    except sqlite3.DataError as exc:
-        raise ValueError('audit stored row bounds') from exc
-    finally:
-        db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,previous)
+
+def _verify_witnessed_db(db,expected_capacity,body):
+    # Every operation scans the same retained rows under BEGIN IMMEDIATE.
+    # Only canonical bytes are accepted, so hashing the stored BLOB is
+    # equivalent to hashing the canonical parsed event. No cached verdict,
+    # data_version shortcut, or unverified journal prefix.
+    if not db.in_transaction:raise ValueError('witness verification requires a transaction')
+    from .witness import _check_verified_lineage
+    with _bounded_read(db):
+        mode,generation,fp,capacity,seq,head=_checkpoint(db,expected_capacity)
+        retained=min(capacity,seq);expected=seq-retained+1
+        anchor_seq=body['checkpoint']['head']['sequence']
+        first=None;anchor=None;prev=None;last_generation=0
+        for row_seq,raw,dg in _retained_rows(db,retained):
+            m=_EVENT_V1.fullmatch(raw)
+            if m is None:raise ValueError('audit stored record mismatch')
+            gen=int(m[1]);event_seq=int(m[3]);previous=m[2]
+            if type(row_seq) is not int or event_seq!=row_seq or event_seq!=expected or not last_generation<=gen<=generation:
+                raise ValueError('audit event shape/order')
+            if event_seq==1 and previous!=ZERO.encode('ascii'):raise ValueError('audit first link')
+            if prev is not None and previous!=prev:raise ValueError('audit chain linkage')
+            if digest(raw)!=dg:raise ValueError('audit digest')
+            if first is None:first=(event_seq,gen,previous.decode('ascii'),dg)
+            if event_seq==anchor_seq:anchor=(event_seq,gen,previous.decode('ascii'),dg)
+            prev=dg.encode('ascii');last_generation=gen;expected+=1
+        if prev is None:
+            if seq!=0 or head!=ZERO:raise ValueError('audit empty head')
+        elif prev!=head.encode('ascii'):raise ValueError('audit head digest')
+        return _check_verified_lineage(dict(generation=generation,fingerprint=fp),capacity,
+                                       dict(sequence=seq,digest=head),first,anchor,last_generation,body)
 
 def _export(db,expected_capacity=None):
     snapshot=_read(db,expected_capacity)
@@ -124,8 +175,7 @@ class SecurityState:
             self.db.execute('CREATE TABLE IF NOT EXISTS security_events (seq INTEGER PRIMARY KEY, event BLOB NOT NULL, digest TEXT NOT NULL)')
             self.db.execute('INSERT OR IGNORE INTO security_checkpoint VALUES (1,?,?,?,?,?,?)',('mtls',0,None,capacity,0,ZERO))
             if self.witness is not None:
-                from .witness import check_lineage
-                check_lineage(_export(self.db,self.capacity),self.witness)
+                _verify_witnessed_db(self.db,self.capacity,self.witness)
             else:_read(self.db,capacity)
             self.db.commit()
         except BaseException:
@@ -143,8 +193,7 @@ class SecurityState:
     def _verify_transaction(self):
         # Validate within the same SQLite transaction as the protected operation.
         if self.witness is not None:
-            from .witness import check_lineage
-            check_lineage(_export(self.db,self.capacity),self.witness)
+            _verify_witnessed_db(self.db,self.capacity,self.witness)
     def _room(self):
         if self.witness is None:return True
         seq,capacity=self.db.execute('SELECT seq,capacity FROM security_checkpoint WHERE id=1').fetchone()
