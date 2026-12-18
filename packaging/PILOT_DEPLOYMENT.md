@@ -113,3 +113,13 @@ scan or genuine multi-host/WAN qualification is asserted.
 
 A failed gate blocks advancement; preserve evidence and quarantine rather
 than resetting security state, weakening trust or retrying until a pass.
+
+## a25 digest-pinned container candidate
+
+The new [container pilot guide](CONTAINER_PILOT.md) describes a **separate**
+strict image, fixed witnessed startup, minimal verified build context, numeric
+nonroot UID, local pinned health probe, restricted runtime invocation, and
+a CI-only isolated-network transfer/restart plus vulnerability-scan gate.
+The legacy Dockerfile remains an engineering configuration and should not
+be selected for a commercial pilot. Check the exact workflow outcome and
+scan report rather than inferring approval from the existence of the recipe.

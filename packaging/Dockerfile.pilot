@@ -1,0 +1,21 @@
+# Linux/amd64 manifest selected from reviewed python:3.12-slim index.
+# Build only with the verified minimal context created by container_gate.py.
+FROM docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217 AS installed
+WORKDIR /inputs
+COPY requirements-release.lock release-wheel.lock ./
+COPY wheels/ ./wheels/
+RUN --network=none python -m venv /opt/arf && \
+    /opt/arf/bin/python -m pip --isolated install --no-index --find-links /inputs/wheels --require-hashes --only-binary=:all: -r requirements-release.lock -r release-wheel.lock && \
+    /opt/arf/bin/python -m pip check
+
+FROM docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+COPY --from=installed /opt/arf /opt/arf
+COPY pilot-container.sh /opt/arf/bin/pilot-container
+RUN --network=none chmod 0555 /opt/arf/bin/pilot-container
+ENV PATH="/opt/arf/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+USER 10001:10001
+EXPOSE 8443
+STOPSIGNAL SIGINT
+HEALTHCHECK --interval=15s --timeout=8s --start-period=10s --retries=3 CMD ["/opt/arf/bin/pilot-container","probe"]
+ENTRYPOINT ["/opt/arf/bin/pilot-container"]
+CMD ["serve"]

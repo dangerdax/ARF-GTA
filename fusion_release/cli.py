@@ -38,7 +38,7 @@ def receipt_private(path):
         return private_from_pem(f.read(8192))
 
 def _main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a24');sub=p.add_subparsers(dest='cmd',required=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a25');sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('build-native')
     health=sub.add_parser('health',help='local HTTPS readiness probe');health.add_argument('--origin',required=True);health.add_argument('--ca')
     health.add_argument('--client-cert');health.add_argument('--client-key');health.add_argument('--tls-spki-sha256')

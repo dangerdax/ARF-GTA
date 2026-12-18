@@ -24,7 +24,7 @@ def main(exe):
         env['PATH']=str(d/'no-compiler')
         def cli(*args,check=True):
             return subprocess.run([exe,*map(str,args)],cwd=d,env=env,capture_output=True,text=True,timeout=40,check=check)
-        assert cli('--version').stdout.strip()=='Adaptive Relay Fabric 0.1.0a24'
+        assert cli('--version').stdout.strip()=='Adaptive Relay Fabric 0.1.0a25'
         cli('build-native')
         for name in ('root','signer','next'):
             cli('keygen','--private',d/(name+'.key'),'--public',d/(name+'.pub'))

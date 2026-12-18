@@ -1,0 +1,28 @@
+{
+  "base": {
+    "index_digest": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+    "manifest_digest": "sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+    "observed_tag": "3.12-slim",
+    "repository": "docker.io/library/python"
+  },
+  "files": {
+    "Dockerfile": "b4b4d2b8f7ac73ec43d35cf4e2b01786c2cbc13eff69f0c075c264dd96a584c9",
+    "pilot-container.sh": "ed9f94976f71745433f60f0140df106757759d580457ed1ccc5a0e70a4c0d63a",
+    "release-wheel.lock": "09bcebc2f6a5bd70d140d62033657d2a1d082761b26efe338ab94043425b9c3a",
+    "requirements-release.lock": "920fc62e5cdacdf0b07baafe1a10068220c090ada233d0f9a86e25f6592b8e0d",
+    "wheels/arf_gta_fusion-0.1.0a25-cp312-cp312-linux_x86_64.whl": "d94acdadacbc35c665725c9a3f307b19835440b6c362a866f14ebc452019b5dd",
+    "wheels/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf",
+    "wheels/cryptography-50.0.0-cp311-abi3-manylinux_2_34_x86_64.whl": "82148ec5bddac30b51a5b3c1945075f896fa022cb93f8e4a01e9f6ee95292c5f",
+    "wheels/pycparser-3.0-py3-none-any.whl": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+    "wheels/zstandard-0.25.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "5a56ba0db2d244117ed744dfa8f6f5b366e14148e00de44723413b2f3938a902"
+  },
+  "platform": "linux/amd64",
+  "scanner": {
+    "asset": "trivy_0.77.0_Linux-64bit.tar.gz",
+    "repository": "aquasecurity/trivy",
+    "sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+    "tag": "v0.77.0"
+  },
+  "schema": "arf-pilot-context/1",
+  "source_ref": "reconstructed-a25"
+}
