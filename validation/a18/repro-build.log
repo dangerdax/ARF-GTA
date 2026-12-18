@@ -1,0 +1,6 @@
+PASS wheel scope, native binary and RECORD hashes: arf_gta_fusion-0.1.0a18-cp312-cp312-linux_x86_64.whl
+PASS wheel scope, native binary and RECORD hashes: arf_gta_fusion-0.1.0a18-cp312-cp312-linux_x86_64.whl
+default {'sha256': ['9ba6d391b349d7f7f929c0776346a535269c689b431a480cdc55933ac0720409', '217a5505ab7cc85f16f97ca668352b78b48e8434154a771d6f7a69c215d8e2ae'], 'byte_identical': False, 'different_members': ['arf_gta_fusion-0.1.0a18.dist-info/RECORD', 'fusion_release/_gear.cpython-312-x86_64-linux-gnu.so']}
+PASS wheel scope, native binary and RECORD hashes: arf_gta_fusion-0.1.0a18-cp312-cp312-linux_x86_64.whl
+PASS wheel scope, native binary and RECORD hashes: arf_gta_fusion-0.1.0a18-cp312-cp312-linux_x86_64.whl
+no-debug {'sha256': ['e96cb197988d24186fd969821544f6b2d5cd54a738cf85bf57f87e59cbfb31f7', 'e96cb197988d24186fd969821544f6b2d5cd54a738cf85bf57f87e59cbfb31f7'], 'byte_identical': True, 'different_members': []}

@@ -1,0 +1,21 @@
+test_unread_large_response_releases_slot (test_resource_guard.BackpressureTests.test_unread_large_response_releases_slot) ... ok
+test_absolute_partial_header_recovery (test_resource_guard.GuardedOriginTests.test_absolute_partial_header_recovery) ... ok
+test_ambiguous_and_overlimit_headers_fail_empty (test_resource_guard.GuardedOriginTests.test_ambiguous_and_overlimit_headers_fail_empty) ... ok
+test_corrupt_nonregular_store_files_fail_without_blocking (test_resource_guard.GuardedOriginTests.test_corrupt_nonregular_store_files_fail_without_blocking) ... ok
+test_guarded_exact_artifact_and_scope (test_resource_guard.GuardedOriginTests.test_guarded_exact_artifact_and_scope) ... ok
+test_pending_cap_and_handshake_recovery (test_resource_guard.GuardedOriginTests.test_pending_cap_and_handshake_recovery) ... ok
+test_pending_saturation_does_not_interrupt_admitted_response (test_resource_guard.GuardedOriginTests.test_pending_saturation_does_not_interrupt_admitted_response) ... ok
+test_request_cap_close_and_reconnect (test_resource_guard.GuardedOriginTests.test_request_cap_close_and_reconnect) ... ok
+test_response_deadline_interrupts_socket_stall (test_resource_guard.GuardedOriginTests.test_response_deadline_interrupts_socket_stall) ... ok
+test_ambiguous_or_unsupported_head_matrix (test_resource_guard.HeadTests.test_ambiguous_or_unsupported_head_matrix) ... ok
+test_bounds_line_count_total (test_resource_guard.HeadTests.test_bounds_line_count_total) ... ok
+test_configuration_bounds (test_resource_guard.HeadTests.test_configuration_bounds) ... ok
+test_narrow_profile_and_pipeline_boundary (test_resource_guard.HeadTests.test_narrow_profile_and_pipeline_boundary) ... ok
+test_seeded_parser_mutations_bounded (test_resource_guard.HeadTests.test_seeded_parser_mutations_bounded) ... ok
+test_deadline_and_phase_reentry_no_renewal (test_resource_guard.LeaseTests.test_deadline_and_phase_reentry_no_renewal) ... ok
+test_shutdown_releases_raw_socket_without_owning_fd (test_resource_guard.LeaseTests.test_shutdown_releases_raw_socket_without_owning_fd) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 8.956s
+
+OK

@@ -1,0 +1,213 @@
+{
+  "boundary": "Actual local TLS sockets, two stalls per phase, fixed 4 worker cap, absolute 0.5s guard vs existing 2s inactivity timeout. Deliberately bounded fixture, no WAN or real attack/load.",
+  "cases": [
+    {
+      "case": "synthetic-256KiB",
+      "arms": [
+        {
+          "arm": "unguarded",
+          "sha256": "b296b9f2cfd2b12a1298055b8331f5492ec587d08cb3c43fa8e70a1ff4ff3a6d",
+          "artifact_bytes": 262144,
+          "rows": [
+            {
+              "trial": 0,
+              "exact_control_bytes": [
+                262144,
+                262144,
+                262144
+              ],
+              "denied_status": 401,
+              "denied_bytes": 0,
+              "stalled_handshake_sockets": 2,
+              "stalled_header_sockets": 2,
+              "handshake_recovery_seconds": 2.0040733810001257,
+              "header_recovery_seconds": 3.216009557000689,
+              "occupied_after_drip": 2,
+              "successful_client_drip_sends": 20
+            },
+            {
+              "trial": 1,
+              "exact_control_bytes": [
+                262144,
+                262144,
+                262144
+              ],
+              "denied_status": 401,
+              "denied_bytes": 0,
+              "stalled_handshake_sockets": 2,
+              "stalled_header_sockets": 2,
+              "handshake_recovery_seconds": 2.0076337750006132,
+              "header_recovery_seconds": 3.2190387440004997,
+              "occupied_after_drip": 2,
+              "successful_client_drip_sends": 20
+            }
+          ],
+          "stats": null
+        },
+        {
+          "arm": "guarded",
+          "sha256": "b296b9f2cfd2b12a1298055b8331f5492ec587d08cb3c43fa8e70a1ff4ff3a6d",
+          "artifact_bytes": 262144,
+          "rows": [
+            {
+              "trial": 0,
+              "exact_control_bytes": [
+                262144,
+                262144,
+                262144
+              ],
+              "denied_status": 401,
+              "denied_bytes": 0,
+              "stalled_handshake_sockets": 2,
+              "stalled_header_sockets": 2,
+              "handshake_recovery_seconds": 0.5050066030007656,
+              "header_recovery_seconds": 0.6139446259994656,
+              "occupied_after_drip": 0,
+              "successful_client_drip_sends": 10
+            },
+            {
+              "trial": 1,
+              "exact_control_bytes": [
+                262144,
+                262144,
+                262144
+              ],
+              "denied_status": 401,
+              "denied_bytes": 0,
+              "stalled_handshake_sockets": 2,
+              "stalled_header_sockets": 2,
+              "handshake_recovery_seconds": 0.5067065359999106,
+              "header_recovery_seconds": 0.6129691050000474,
+              "occupied_after_drip": 0,
+              "successful_client_drip_sends": 10
+            }
+          ],
+          "stats": {
+            "accepted": 16,
+            "finished": 16,
+            "rejected_total": 0,
+            "rejected_pending": 0,
+            "handshake_deadlines": 4,
+            "header_deadlines": 4,
+            "response_deadlines": 0,
+            "malformed_heads": 0,
+            "oversize_heads": 0,
+            "requests": 8,
+            "max_active": 2,
+            "max_pending": 2,
+            "active": 0,
+            "pending": 0
+          }
+        }
+      ]
+    },
+    {
+      "case": "historical-ARF-zip",
+      "arms": [
+        {
+          "arm": "guarded",
+          "sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+          "artifact_bytes": 776283,
+          "rows": [
+            {
+              "trial": 0,
+              "exact_control_bytes": [
+                776283,
+                776283,
+                776283
+              ],
+              "denied_status": 401,
+              "denied_bytes": 0,
+              "stalled_handshake_sockets": 2,
+              "stalled_header_sockets": 2,
+              "handshake_recovery_seconds": 0.511063015000218,
+              "header_recovery_seconds": 0.6126502039996922,
+              "occupied_after_drip": 0,
+              "successful_client_drip_sends": 10
+            },
+            {
+              "trial": 1,
+              "exact_control_bytes": [
+                776283,
+                776283,
+                776283
+              ],
+              "denied_status": 401,
+              "denied_bytes": 0,
+              "stalled_handshake_sockets": 2,
+              "stalled_header_sockets": 2,
+              "handshake_recovery_seconds": 0.5038758800001233,
+              "header_recovery_seconds": 0.6093454499996369,
+              "occupied_after_drip": 0,
+              "successful_client_drip_sends": 10
+            }
+          ],
+          "stats": {
+            "accepted": 16,
+            "finished": 16,
+            "rejected_total": 0,
+            "rejected_pending": 0,
+            "handshake_deadlines": 4,
+            "header_deadlines": 4,
+            "response_deadlines": 0,
+            "malformed_heads": 0,
+            "oversize_heads": 0,
+            "requests": 8,
+            "max_active": 2,
+            "max_pending": 2,
+            "active": 0,
+            "pending": 0
+          }
+        },
+        {
+          "arm": "unguarded",
+          "sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+          "artifact_bytes": 776283,
+          "rows": [
+            {
+              "trial": 0,
+              "exact_control_bytes": [
+                776283,
+                776283,
+                776283
+              ],
+              "denied_status": 401,
+              "denied_bytes": 0,
+              "stalled_handshake_sockets": 2,
+              "stalled_header_sockets": 2,
+              "handshake_recovery_seconds": 2.004818700999749,
+              "header_recovery_seconds": 3.2217203679992963,
+              "occupied_after_drip": 2,
+              "successful_client_drip_sends": 20
+            },
+            {
+              "trial": 1,
+              "exact_control_bytes": [
+                776283,
+                776283,
+                776283
+              ],
+              "denied_status": 401,
+              "denied_bytes": 0,
+              "stalled_handshake_sockets": 2,
+              "stalled_header_sockets": 2,
+              "handshake_recovery_seconds": 2.0127051829995253,
+              "header_recovery_seconds": 3.231775473000198,
+              "occupied_after_drip": 2,
+              "successful_client_drip_sends": 20
+            }
+          ],
+          "stats": null
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "rounds": 8,
+    "exact_controls": 24,
+    "denied_controls": 8,
+    "stalled_sockets": 32,
+    "guarded_complete_recovery": 4,
+    "unguarded_still_occupied": 4
+  }
+}
