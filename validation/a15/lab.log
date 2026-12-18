@@ -1,0 +1,20 @@
+synthetic-sparse fast exact 12
+synthetic-sparse paced exact 12
+real-arf-zip fast exact 12
+real-arf-zip paced exact 12
+real-arf-tar fast exact 12
+real-arf-tar paced exact 12
+{
+  "exact": 72,
+  "warm_seeds": 6,
+  "receipts": 36,
+  "replay_denied": 36,
+  "learning_observations": 36,
+  "receipt_bytes_min": 2011,
+  "receipt_bytes_max": 2655,
+  "receipt_bytes_median": 2266.5,
+  "median_verifier_ingest_ms": 1.1535585,
+  "median_wall_delta_ms": -2.8382055,
+  "median_wall_ratio": 0.9797232955827004,
+  "median_cpu_delta_ms": -1.763608
+}

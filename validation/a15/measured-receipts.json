@@ -1,0 +1,4656 @@
+{
+  "boundary": "Actual separate client/origin processes; signed TLS; independent cmp; receipt claims are receiver attestation, not remote proof; application-paced loopback not WAN",
+  "seed": 98201,
+  "cases": [
+    {
+      "case": "synthetic-sparse",
+      "old_sha256": "03211f4cb0af36ba267c01c1f82bffdcba60c5dd1c3eb6aa2af4724a2f917c75",
+      "new_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+      "size": 8388608,
+      "receiver_public": "0610420d290ac3a2fae4a1cebd16954b08f6508d1e3f2a349ec69dba50da3899",
+      "verifier_public": "c44b0e1ff105454f04a216a5313748972718221b9fc1f9069df0e19fef62532e",
+      "exact": 24,
+      "warm": [
+        {
+          "profile": "fast",
+          "oracle": "PASS",
+          "wall_ns": 317491167
+        },
+        {
+          "profile": "paced",
+          "oracle": "PASS",
+          "wall_ns": 973840869
+        }
+      ],
+      "replay_denials": 12,
+      "learning_observations": 12,
+      "model_entries": 6,
+      "rows": [
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 129694274,
+          "cpu_ns": 127713580,
+          "http_body_bytes": 68700,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "cdc",
+          "wall_ns": 58531420,
+          "cpu_ns": 54976274,
+          "http_body_bytes": 678040,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 45951832,
+          "cpu_ns": 43319479,
+          "http_body_bytes": 68700,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "fcf91eaf2948c7a7d5dcd87f473830c50aec9e0e55c3d006a356f6227068ded227e294d2d8774133d3d7f361d4dac2d2b4d82cb5a7c065452b5ef88e3266d503",
+                "expires": 1797607066,
+                "issued": 1797603466,
+                "nonce": "9ba50759f03c55f6510e83586753c252479782024a2a2f9a948999d30c636fd0",
+                "origin_scope": "94fab988301e803c2624a201dda45e44d5c82bb103c16b96901017f24e62c7ca",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 68700,
+              "requests": 2,
+              "reused_bytes": 4194304,
+              "downloaded_bytes": 4194304,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 65952,
+                    "requests": 1,
+                    "raw_network": 4194304,
+                    "compressed": 4194304,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 13534314,
+                  "planning": 879327,
+                  "execution": 22630640,
+                  "verification": 7436732,
+                  "installation": 237718,
+                  "advisory": 109315
+                },
+                "total_ns": 44828046,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "8c51a95e337b277762ee21d6fcea1946f2b17f563946ad95e1c74d32bd35df494ab5e781926f97ed8d403854712704b03653a14032c348248e3befd6b5325806"
+          },
+          "receipt_bytes": 2180,
+          "receipt_sha256": "6a51e52e89f0cfec707545f0184d785db46d86b090715b8fd6d6a3ee1548849a",
+          "verify_ingest_ns": 1109970,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "cdc",
+          "wall_ns": 35155500,
+          "cpu_ns": 32702575,
+          "http_body_bytes": 678040,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "d8eca2f7951029de5b4dae814e697d8070d8e1ff24a0a801ede748bbb0c88a32c0ab710e759f3136911f16cf377acfc0461f49af907dcf8d954270628d206c0e",
+                "expires": 1797607066,
+                "issued": 1797603466,
+                "nonce": "856519c7aca567bf4483fa682958f494deadeca8ed6444a49920dfdf5476a87e",
+                "origin_scope": "94fab988301e803c2624a201dda45e44d5c82bb103c16b96901017f24e62c7ca",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "cdc",
+              "http_body_bytes": 678040,
+              "requests": 2,
+              "reused_bytes": 7713316,
+              "downloaded_bytes": 675292,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "cdc",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 65952,
+                    "requests": 1,
+                    "raw_network": 4194304,
+                    "compressed": 4194304,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 1048576,
+                    "requests": 1,
+                    "raw_network": 1048576,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 675292,
+                    "requests": 1,
+                    "raw_network": 675292,
+                    "compressed": 0,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 12063844,
+                  "planning": 510580,
+                  "execution": 12884623,
+                  "verification": 8096027,
+                  "installation": 374095,
+                  "advisory": 260493
+                },
+                "total_ns": 34189662,
+                "observed": "cdc",
+                "learning_eligible": true
+              }
+            },
+            "signature": "d888575b5def7124a43cb59a04552fe57bf85aae9a0afb8cc93ae7e1162c02e800848be0b47d6b637d02de67c55f29fdc3881062d7405cb0e751c8ee776e5b0c"
+          },
+          "receipt_bytes": 2305,
+          "receipt_sha256": "8ed87b9ea92936d1a857d1c7e58d4e91d61826eb7289698018b5c7b7418e3e4b",
+          "verify_ingest_ns": 1226361,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 48559341,
+          "cpu_ns": 42077000,
+          "http_body_bytes": 8391356,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 117438736,
+          "cpu_ns": 112499913,
+          "http_body_bytes": 8391356,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "ad964e167c07d8644eab3819c45c16126ec6a61c42612212f1e49697821600f8040a78a6b0aca03476f823b3f75a742a03738e61d0f53c73cf8d472165885a07",
+                "expires": 1797607067,
+                "issued": 1797603467,
+                "nonce": "a3016f0975c58de0551d2a79aaa61a98aab93188cfc248811102b1136bee7d0c",
+                "origin_scope": "94fab988301e803c2624a201dda45e44d5c82bb103c16b96901017f24e62c7ca",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 8391356,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 8388608,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 19324240,
+                  "planning": 1570290,
+                  "execution": 55214559,
+                  "verification": 35841064,
+                  "installation": 1312171,
+                  "advisory": 125579
+                },
+                "total_ns": 113387903,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "b7dd5454d3899184491b2a10d70e7bf98ba301180161d2fdb79b6e0958a4bd6c8a19149eb1cbb4a8f50c4d089f94a0f0a63d9696b596c9dc4109ed908ee29808"
+          },
+          "receipt_bytes": 2014,
+          "receipt_sha256": "97aa062272f6be96abc7329d6a7542a0ee73b80f18adb427252f923058a42535",
+          "verify_ingest_ns": 3958674,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 145879307,
+          "cpu_ns": 136814096,
+          "http_body_bytes": 68700,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "8a3152b47a744d6e4032fdafccce136f2e284235d3aef79fe10ca0e027f33e4e72897d8bf5d16ff0b94ce4241d1f6950aff93fa14ebb7860d1a66ba8b06ed501",
+                "expires": 1797607067,
+                "issued": 1797603467,
+                "nonce": "5aa917c432303419cbe0ffe6aaf7bfea7025d55c5c8a9665f63a5cfcaf373877",
+                "origin_scope": "94fab988301e803c2624a201dda45e44d5c82bb103c16b96901017f24e62c7ca",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 68700,
+              "requests": 2,
+              "reused_bytes": 4194304,
+              "downloaded_bytes": 4194304,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 65952,
+                    "requests": 1,
+                    "raw_network": 4194304,
+                    "compressed": 4194304,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 45923008,
+                  "planning": 1479202,
+                  "execution": 77737231,
+                  "verification": 18746158,
+                  "installation": 335686,
+                  "advisory": 220924
+                },
+                "total_ns": 144442209,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "96197b00d4b84e0e2904e34c8bea7e3131a8f10e0c13d82963eeff35fad92c24a8afc07923096797db144e65ca1907366e414c0a7bb0a08180399dd666c12e0e"
+          },
+          "receipt_bytes": 2183,
+          "receipt_sha256": "6de942be662250d5a3e0c11cf8ab5bc1a8b7f524c4cf7c2c0e76e7bee92c7f38",
+          "verify_ingest_ns": 956804,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 77583384,
+          "cpu_ns": 71949363,
+          "http_body_bytes": 8391356,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "cdc",
+          "wall_ns": 54937828,
+          "cpu_ns": 49933600,
+          "http_body_bytes": 678040,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "4fc2debe8248aacd87d528a05d590de049415774ac10d73941ce61b51bf2598e497532aa04b1bf9ad4933377bf36d6b83f18e9d7825349924bb64bfdb6b49201",
+                "expires": 1797607068,
+                "issued": 1797603468,
+                "nonce": "7c162f2b07ef6700ff85e5ebe59b07d3a2bb044b15e1464f6f3a999199ff9570",
+                "origin_scope": "94fab988301e803c2624a201dda45e44d5c82bb103c16b96901017f24e62c7ca",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "cdc",
+              "http_body_bytes": 678040,
+              "requests": 2,
+              "reused_bytes": 7713316,
+              "downloaded_bytes": 675292,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "cdc",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 65952,
+                    "requests": 1,
+                    "raw_network": 4194304,
+                    "compressed": 4194304,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 1048576,
+                    "requests": 1,
+                    "raw_network": 1048576,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 675292,
+                    "requests": 1,
+                    "raw_network": 675292,
+                    "compressed": 0,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 15797440,
+                  "planning": 478202,
+                  "execution": 26596037,
+                  "verification": 10099210,
+                  "installation": 267484,
+                  "advisory": 122505
+                },
+                "total_ns": 53360878,
+                "observed": "cdc",
+                "learning_eligible": true
+              }
+            },
+            "signature": "f4c59146fb7b3ac8ace32b468703ca0b1b4c6f28a3a75a7d5ac674186f0bea2bc8865fbdaa76fec6ec4531bbe2b9c29bad6c62df1729f1c5e5d5d29921116303"
+          },
+          "receipt_bytes": 2306,
+          "receipt_sha256": "66a739d4699e34bae97b4ffabc1cf20b3812d2c14b8c9d123d8176d0fa4870e6",
+          "verify_ingest_ns": 910985,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 66109917,
+          "cpu_ns": 64210488,
+          "http_body_bytes": 68700,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "cdc",
+          "wall_ns": 93162002,
+          "cpu_ns": 88305549,
+          "http_body_bytes": 678040,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 65008035,
+          "cpu_ns": 56871545,
+          "http_body_bytes": 8391356,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "89dbfea56497eeb3f1c458bfc639119b07b161958064f29691bbe776ab35a366eb738cfd2628c1d77214051ee706505f1d98f092a6754d6606fa43292d109807",
+                "expires": 1797607070,
+                "issued": 1797603470,
+                "nonce": "a2e926d3be68811e2ebceff312da23c9ccfc51890478d66eda4a0fc9cefbe8b5",
+                "origin_scope": "94fab988301e803c2624a201dda45e44d5c82bb103c16b96901017f24e62c7ca",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 8391356,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 8388608,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 25208322,
+                  "planning": 617743,
+                  "execution": 25312039,
+                  "verification": 11997426,
+                  "installation": 504852,
+                  "advisory": 266261
+                },
+                "total_ns": 63906643,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "9cce6e1d8856ea51e1cbb5a5fd921d65ac869444bcacda2ea9130277bea96ea5780faa207080f4005fc7ddbfdd833c116ea9b8c3e9a9b97a7b68e0a76d090607"
+          },
+          "receipt_bytes": 2011,
+          "receipt_sha256": "d1467ae141c6e49cc2ef3e4517bb378ed061b961b8cb40e49284b55f30e1351d",
+          "verify_ingest_ns": 784944,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 158144426,
+          "cpu_ns": 64377981,
+          "http_body_bytes": 68700,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 162612829,
+          "cpu_ns": 72549424,
+          "http_body_bytes": 68700,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 139904618,
+          "cpu_ns": 49525664,
+          "http_body_bytes": 68700,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "1e19de6fe2fbbe8d48a1db9f8e52cc89b75f363ea0b56e2e998903ec91cdea244ba3e3ae791cb06bac8216c2f05e620614492a16915c24256b8c619ac8dfa30d",
+                "expires": 1797607073,
+                "issued": 1797603473,
+                "nonce": "186fd3a79b551cccd5aadf280d49f8e02295a768743d1eecaa5ea4de445631fa",
+                "origin_scope": "f8f1492e043d2d275d1a870648434ec0f94620b07a41ccab55a6959537985c18",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 68700,
+              "requests": 2,
+              "reused_bytes": 4194304,
+              "downloaded_bytes": 4194304,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 65952,
+                    "requests": 1,
+                    "raw_network": 4194304,
+                    "compressed": 4194304,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 55863409,
+                  "planning": 523920,
+                  "execution": 72868188,
+                  "verification": 9089307,
+                  "installation": 362547,
+                  "advisory": 113251
+                },
+                "total_ns": 138820622,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "19ad1ed64067a4c4930173eeb4b957a7fcd7d32ecb8839ade305eea184b70f01bd533ea2333fca1ab3041d1b5963197679cf22b8e47d80a6b7ed4d9cb9588909"
+          },
+          "receipt_bytes": 2180,
+          "receipt_sha256": "af5e62be6c94c9f36b1dd6cd443cc4a7fcfd4081c75bf64d3746f2037e6a0638",
+          "verify_ingest_ns": 749181,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 136576894,
+          "cpu_ns": 46717214,
+          "http_body_bytes": 68700,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "2d19bcdfb97b90888e5559f60efecb53237d660300aefbd66aa339572dd4beccfd062780b5578b8beeff8afa5862449d401ec396e292c96db66a28ec62f7fd04",
+                "expires": 1797607073,
+                "issued": 1797603473,
+                "nonce": "5f9c7bff254889d6e418d4420ef312b4a92f8c0d00e9fccfab6faeacd79dddbf",
+                "origin_scope": "f8f1492e043d2d275d1a870648434ec0f94620b07a41ccab55a6959537985c18",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "window-reference",
+              "http_body_bytes": 68700,
+              "requests": 2,
+              "reused_bytes": 4194304,
+              "downloaded_bytes": 4194304,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 65952,
+                    "requests": 1,
+                    "raw_network": 4194304,
+                    "compressed": 4194304,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 1048576,
+                    "requests": 1,
+                    "raw_network": 1048576,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 675292,
+                    "requests": 1,
+                    "raw_network": 675292,
+                    "compressed": 0,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 54278908,
+                  "planning": 460275,
+                  "execution": 72367489,
+                  "verification": 8191082,
+                  "installation": 238459,
+                  "advisory": 100071
+                },
+                "total_ns": 135636284,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "6df96c00cb94e3804082fb3cf335de596ee68895b3ffdeaa52900999522ef50900f70daa68a8063e1640d17ef4749a858ed790cf1692f154bd5ad7f0dd607004"
+          },
+          "receipt_bytes": 2344,
+          "receipt_sha256": "5cb3eaed96fb7851be9a6635c3781bb57ed64c78bdff599eb03bc23114b9e53b",
+          "verify_ingest_ns": 2810652,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 986375013,
+          "cpu_ns": 73245777,
+          "http_body_bytes": 8391356,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 1001492947,
+          "cpu_ns": 62805811,
+          "http_body_bytes": 8391356,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "bbf7420d1aa00c968e293ed218a98c9300bf17d0c5cf8643ac1bda9c48e95482cae86e4e0f3b6e7a3f3bea9636729495df4505edd49bfc55d05f956e83482e0f",
+                "expires": 1797607075,
+                "issued": 1797603475,
+                "nonce": "a4fda4cabdac527ee556c012af98939cbddc9a6b3dab9f59d555730e467cc426",
+                "origin_scope": "f8f1492e043d2d275d1a870648434ec0f94620b07a41ccab55a6959537985c18",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 8391356,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 8388608,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 58562813,
+                  "planning": 1585653,
+                  "execution": 921757236,
+                  "verification": 14275414,
+                  "installation": 1245254,
+                  "advisory": 317459
+                },
+                "total_ns": 997743829,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "30a9e553500c4c62ffa2e02ea8b1fbfe5475110f3523c994950c1e6d722d83a963b9dcdb280938fa3f9e0cea237eb6abf8f0c03db8c0a358d7ed3fd4435e2d08"
+          },
+          "receipt_bytes": 2014,
+          "receipt_sha256": "de8ba8e3bca0cd6ca8fc4e8f09f5bdd521c3592088e0c695dfeaf1ac14f5b51c",
+          "verify_ingest_ns": 1088203,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 144221054,
+          "cpu_ns": 54121830,
+          "http_body_bytes": 68700,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "34a632ec2202209055ed7354db7f5e6c919d10ad43f4e5cac73270804b662e20a238c53cc81d9ee6e7b6ab59b2123dcb535626c3f381a3d3ca086a80cb248401",
+                "expires": 1797607076,
+                "issued": 1797603476,
+                "nonce": "de8cf57199e9503dc8592aa36ea86f3626e185a63c96a753360737d8675177eb",
+                "origin_scope": "f8f1492e043d2d275d1a870648434ec0f94620b07a41ccab55a6959537985c18",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 68700,
+              "requests": 2,
+              "reused_bytes": 4194304,
+              "downloaded_bytes": 4194304,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 65952,
+                    "requests": 1,
+                    "raw_network": 4194304,
+                    "compressed": 4194304,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 59560528,
+                  "planning": 1500364,
+                  "execution": 73282185,
+                  "verification": 8282129,
+                  "installation": 245781,
+                  "advisory": 150888
+                },
+                "total_ns": 143021875,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "e333e175bbd6ccd96cbdebbde722e34c6e135f9c803e8f7378273434dcbbd32021007bfb21ac9ab329ebf12a55388eb248e17f66fb27737ba65f3dcbcdce370c"
+          },
+          "receipt_bytes": 2181,
+          "receipt_sha256": "9a5248c27a928ca09a5d5d9935afa78a9dad612e0a12f47e918cfb98c221b34e",
+          "verify_ingest_ns": 1098878,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 990429039,
+          "cpu_ns": 57126501,
+          "http_body_bytes": 8391356,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 194388426,
+          "cpu_ns": 101744433,
+          "http_body_bytes": 68700,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "750615e34c480319c270afcdbe7ed8927226e0917c9bb5ea008da2411eb95ba5e9befb1fdbc770878e6ce003bc167723eabb0113ba93ca676792630cddd80e08",
+                "expires": 1797607078,
+                "issued": 1797603478,
+                "nonce": "dee47654219e4097d32aaef8756a096c1efea80990714e7b7be5cff3cc519c7a",
+                "origin_scope": "f8f1492e043d2d275d1a870648434ec0f94620b07a41ccab55a6959537985c18",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "window-reference",
+              "http_body_bytes": 68700,
+              "requests": 2,
+              "reused_bytes": 4194304,
+              "downloaded_bytes": 4194304,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 65952,
+                    "requests": 1,
+                    "raw_network": 4194304,
+                    "compressed": 4194304,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 1048576,
+                    "requests": 1,
+                    "raw_network": 1048576,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 675292,
+                    "requests": 1,
+                    "raw_network": 675292,
+                    "compressed": 0,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 65167959,
+                  "planning": 488517,
+                  "execution": 115633473,
+                  "verification": 10599866,
+                  "installation": 399653,
+                  "advisory": 145169
+                },
+                "total_ns": 192434637,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "5a4f5b0f1b3376fd4cc2bff28c2621b61e8c3cb13cd0237c736182d5fdfcdbd4a7d78ad32ae873267dd02744d31a2b9532161af2d033f9cff3ca38f5eaae070e"
+          },
+          "receipt_bytes": 2346,
+          "receipt_sha256": "8ea8a6780a3bec19c1314a0b276f80c2be0c0c78414ad428aa633ca653f71b54",
+          "verify_ingest_ns": 1197147,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 145924528,
+          "cpu_ns": 54597294,
+          "http_body_bytes": 68700,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 197633342,
+          "cpu_ns": 105444420,
+          "http_body_bytes": 68700,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 987358323,
+          "cpu_ns": 61513782,
+          "http_body_bytes": 8391356,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 8388608,
+                "artifact_sha256": "dbe12dab6b308acf233acbdee62bf8759fc5bba96b24c11cde96b22559b5e251",
+                "audience": "d24e70a44fb7c2d33e4324f2e53af66d676a74cf7ee6a7915310ea968971e267",
+                "challenge_signature": "5f8d46b29f4afa5cb4ee7e3720e0a61cdd4bc9091a3543a18355db2ccb2808ffcb20802fd4c775a49580e1b892505eb04ebf44da2805020c168a5ea221235a08",
+                "expires": 1797607079,
+                "issued": 1797603479,
+                "nonce": "03f9b6512f354b30dd97a2b8da9d7977d07bc3241944be48a9b3c2cb11b26dc6",
+                "origin_scope": "f8f1492e043d2d275d1a870648434ec0f94620b07a41ccab55a6959537985c18",
+                "policy_fingerprint": "5792d65b25cb8cc9a1830044e9e0a8077c377661f5bf5b8951a596d64550d38d",
+                "policy_generation": 1,
+                "project": "synthetic-sparse",
+                "receiver": "a152f2f6cdffe3e1fb176e982bc88079673dfbb9e6fdccf6703685e0a8da8e0f",
+                "release_id": "8fdf508be204abe02443a5e3dc7d9eabc814719cfad5932bafe15e2698655be4",
+                "release_signer": "a4c764c98e196bbde0802d4078e484e27ff258ef6be5b44a7a12b2f1459a7f17",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "b4c5fdfb5d4d02ea00caec78fbc80d54ffa4deb8826a008bb2f8d26b95796210",
+                "verifier": "1b10c48f12afe92b9bee45645edba050069be64f2d300c3786b2477a5e356611",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 8391356,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 8388608,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 8388608,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 8388608,
+                    "requests": 1,
+                    "raw_network": 8388608,
+                    "compressed": 0,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 57442323,
+                  "planning": 382978,
+                  "execution": 911024476,
+                  "verification": 16155896,
+                  "installation": 605243,
+                  "advisory": 430600
+                },
+                "total_ns": 986041516,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "5531ac6feaba56151be681464dad28fea230636ff8df341a13df44f3ecbf0a3629d98f723ff7f333f92fc1f8be0885935b68e885bc15071edcf5f3dff661350b"
+          },
+          "receipt_bytes": 2012,
+          "receipt_sha256": "c22b66f9c5b48415e8e73209e82b5ff09c2dbed7723a3a4cde3555f7c1d76bf3",
+          "verify_ingest_ns": 1032298,
+          "learned": true
+        }
+      ]
+    },
+    {
+      "case": "real-arf-zip",
+      "old_sha256": "53f634a1beb0aeea7621507941c2885da046a9867abadeb7256e247cf67570d7",
+      "new_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+      "size": 776283,
+      "receiver_public": "64af108bbd69535527e13a70ea6bfab5905b9f47183d37610bb6d40b051592a0",
+      "verifier_public": "1b1f1589e24fc1a401e0941302d4c765b1a5c9442d2b4735af592c5843eeda0c",
+      "exact": 24,
+      "warm": [
+        {
+          "profile": "fast",
+          "oracle": "PASS",
+          "wall_ns": 23706533
+        },
+        {
+          "profile": "paced",
+          "oracle": "PASS",
+          "wall_ns": 180954085
+        }
+      ],
+      "replay_denials": 12,
+      "learning_observations": 12,
+      "model_entries": 6,
+      "rows": [
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 24126878,
+          "cpu_ns": 21628279,
+          "http_body_bytes": 34563,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 25122360,
+          "cpu_ns": 21701538,
+          "http_body_bytes": 34563,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 21496974,
+          "cpu_ns": 18935054,
+          "http_body_bytes": 34563,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "0b5aeda7460d3e144b31cd689024c03aeadec47a693250bec5e4bded4984147b98ff5f8a61a9414619e1163f5fdc84c92a6efc11b5d542fc0b4e63c1c08ced0d",
+                "expires": 1797607082,
+                "issued": 1797603482,
+                "nonce": "3c65d56a29eb0e658346844eb03c52b34f434a8a746cb4eb53281e9dc72db78e",
+                "origin_scope": "015aa0fad5d41ceeb31fd0188c6c001cce892d3a8332df5c4e8834e82ef7752b",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 34563,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 32985,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 13809875,
+                  "planning": 444972,
+                  "execution": 4686321,
+                  "verification": 1316457,
+                  "installation": 233682,
+                  "advisory": 336909
+                },
+                "total_ns": 20828216,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "822d287bdbe5eb18e9ddee84c4e1a07b84068cecfc10a8f118f87b7d847594d1d1dd6f4b62e44a1aec934dbcccfa25f17b069d9d0ebe8a868ffe009ef3a4b500"
+          },
+          "receipt_bytes": 2266,
+          "receipt_sha256": "87807fafac866d038977e3638abe35081ef500a23b4edf203c84e9c4cf662e71",
+          "verify_ingest_ns": 1079959,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 22075853,
+          "cpu_ns": 19792546,
+          "http_body_bytes": 34563,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "31ff4d902de2f77de6ce12e82f4024d31dc47c0b393bc2a2d56f4732ff4d57b566be9962b8055ca7c1ef697ad9f5cbc57b6634f9ad4a21b6d02455ca59cc4c08",
+                "expires": 1797607082,
+                "issued": 1797603482,
+                "nonce": "cac218243c082ce3265a95af6dfb303b8b1c3f65e5227d8ab66ff78775a8cbfc",
+                "origin_scope": "015aa0fad5d41ceeb31fd0188c6c001cce892d3a8332df5c4e8834e82ef7752b",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "window-reference",
+              "http_body_bytes": 34563,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 32985,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed-zstd",
+                    "wire": 756374,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc-zstd",
+                    "wire": 759687,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 14040067,
+                  "planning": 407775,
+                  "execution": 4281320,
+                  "verification": 1638863,
+                  "installation": 248475,
+                  "advisory": 97347
+                },
+                "total_ns": 20713847,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "f03498f04799d4cc19f7536a4f90b0b33ce18230ceb2c19243eea5cb2b79881e846f736f3a1cad5a303b6fd8c6973d4973b08ae4d42d5cd49f321d1de644f70e"
+          },
+          "receipt_bytes": 2633,
+          "receipt_sha256": "360c519d373a501283280a3dc6c09fd4c4ebc101b9fcf9819a609d78c04e7966",
+          "verify_ingest_ns": 1520364,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 22475866,
+          "cpu_ns": 19813133,
+          "http_body_bytes": 777861,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 29280259,
+          "cpu_ns": 27179035,
+          "http_body_bytes": 777861,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "30e259d42727d08cb26eb9396105f4cc0067345c1f0b21efe6a1eaf69924b94a19b150f361c4909eb1c2e45bf4b4ef5d4bf37a3510cf79e8fd69439dc704f90c",
+                "expires": 1797607083,
+                "issued": 1797603483,
+                "nonce": "b0a9944e46e376af224929f4ca412f732ee63b60053c7bc81ace96e24bb46465",
+                "origin_scope": "015aa0fad5d41ceeb31fd0188c6c001cce892d3a8332df5c4e8834e82ef7752b",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 777861,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 17611811,
+                  "planning": 522689,
+                  "execution": 7756725,
+                  "verification": 2294102,
+                  "installation": 246502,
+                  "advisory": 120622
+                },
+                "total_ns": 28552451,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "570626637440e52b72d6b06d4f23c651e22e5ae40fd5e02d0affd5e5c803b33ffd848b91b16405c702721e7711986ca17e264b74823302d756af14c9c0443809"
+          },
+          "receipt_bytes": 2103,
+          "receipt_sha256": "92fed33ba4016d3b56a66cb1b23a7bed40d943ce44b9ef8e38705336f769ca0d",
+          "verify_ingest_ns": 761339,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 27325074,
+          "cpu_ns": 23345988,
+          "http_body_bytes": 34563,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "9021406fce09298da25ea2c0cd8183626f5520230c20c7b3dc342c5b4293a786bae7d23dd4dd50c4979bf195b07af48c105b5a571c0d5c601472b35febd1e508",
+                "expires": 1797607083,
+                "issued": 1797603483,
+                "nonce": "cf52b4bf15ded56bee6fb699d430eed28a84ea45a3c066a0b8925fa285e120ce",
+                "origin_scope": "015aa0fad5d41ceeb31fd0188c6c001cce892d3a8332df5c4e8834e82ef7752b",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 34563,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 32985,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 17452046,
+                  "planning": 450660,
+                  "execution": 5920734,
+                  "verification": 1945055,
+                  "installation": 337960,
+                  "advisory": 108454
+                },
+                "total_ns": 26214909,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "a1cdf8ebf33b387c61b2ce9f85f564ab7e70415de5247a59c557567440700fd57808d80bc16855bc6428894261759309d5bde4f186b801c59d1fc06653df7a07"
+          },
+          "receipt_bytes": 2266,
+          "receipt_sha256": "e196d8925fea93847f7ee599eb623ee85783f21f6912925bd3e55c48dc2d5b4d",
+          "verify_ingest_ns": 1080620,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 26119270,
+          "cpu_ns": 23188189,
+          "http_body_bytes": 777861,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 25115055,
+          "cpu_ns": 23052243,
+          "http_body_bytes": 34563,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "2af610bad8917d06b5e14bb8717b2245fcfb6cc7d8eee3736cb75fb60c6450e75ebeca27480fb452b0a90a355e192e62663ee0b42baedfb7a22b68169feb0f03",
+                "expires": 1797607083,
+                "issued": 1797603483,
+                "nonce": "cb652b6aa034d556a40352552bcf4c23213620f71c35d807bf81e32cdbd7d548",
+                "origin_scope": "015aa0fad5d41ceeb31fd0188c6c001cce892d3a8332df5c4e8834e82ef7752b",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "window-reference",
+              "http_body_bytes": 34563,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 32985,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed-zstd",
+                    "wire": 756374,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc-zstd",
+                    "wire": 759687,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 17985605,
+                  "planning": 381997,
+                  "execution": 4076241,
+                  "verification": 1628007,
+                  "installation": 225911,
+                  "advisory": 91047
+                },
+                "total_ns": 24388808,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "fcf4ae6f9b59d3859e06d461ab70d229f986ee5fced0a182aede23075026d1abd848e1959421fc40bd2cdf5def12ac16317d7abd116362fc9427b5999d6f0609"
+          },
+          "receipt_bytes": 2633,
+          "receipt_sha256": "bc23c8dc3b9207dca4c2b4a29c6e175a76e156f822bef83cd751bdba2be28bad",
+          "verify_ingest_ns": 1648027,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 27625567,
+          "cpu_ns": 24964212,
+          "http_body_bytes": 34563,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 25736186,
+          "cpu_ns": 23392478,
+          "http_body_bytes": 34563,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 22295044,
+          "cpu_ns": 20272660,
+          "http_body_bytes": 777861,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "030663691a2d7017efe7b63e5ea743b1c4c85f63b2eb23445e27722b2cefedc161094e1ef65d127aee4c8e91c9364524da5a2543da3e72f3b2206a5aef06bd03",
+                "expires": 1797607084,
+                "issued": 1797603484,
+                "nonce": "e805bd026caeb784b62429b9335289afb1a20c1e3fbef88fd7f819bd94fd09a0",
+                "origin_scope": "015aa0fad5d41ceeb31fd0188c6c001cce892d3a8332df5c4e8834e82ef7752b",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 777861,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 16392928,
+                  "planning": 316498,
+                  "execution": 2883802,
+                  "verification": 1200741,
+                  "installation": 213473,
+                  "advisory": 86210
+                },
+                "total_ns": 21093652,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "7c3e45965d30a15dffae1b44f6f8f3eac81c3d603e8c20f7bba66f480519675a46c11d5b7917855d8863d9a02ae0f0f00b5bfa1aa1b5a0c4a29c2a21b43fca06"
+          },
+          "receipt_bytes": 2102,
+          "receipt_sha256": "2b1285a45b039b554632ee72aaf2e91abf66bf69edcafd8f985b16195c80bc2b",
+          "verify_ingest_ns": 1002393,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 117428759,
+          "cpu_ns": 29026854,
+          "http_body_bytes": 34563,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 154707491,
+          "cpu_ns": 62361096,
+          "http_body_bytes": 34563,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 109195358,
+          "cpu_ns": 22123173,
+          "http_body_bytes": 34563,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "2950e05db1d7d4f27576db45e515d6e446a6e2324495275a766ea962a9aab607c6eb5fc6dc57856042dce17285cb60f9a27d4df950a17b3a967f1f0c4f21460f",
+                "expires": 1797607087,
+                "issued": 1797603487,
+                "nonce": "6abdf48ae1fa19c158223a626b8e03762b02624ded2036bd469bea59b036d570",
+                "origin_scope": "2d1da6abfb4a63dc0616b39bf151fae1c1be6a829181cb799d014b6e4c1f91cf",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 34563,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 32985,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 56749948,
+                  "planning": 468667,
+                  "execution": 48986010,
+                  "verification": 1882291,
+                  "installation": 244068,
+                  "advisory": 145379
+                },
+                "total_ns": 108476363,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "c4e1d6431244a254880b0767aeb2d62e4a0928311ebff8bd60baba82830e31e0e8ba11c4655b6e281136ff5cacbcfbd227c0af5318e89835a6d092951f865d06"
+          },
+          "receipt_bytes": 2267,
+          "receipt_sha256": "d5f0b69524fe11b94a1d79c252622376a3017f909bd7fa8cc503c29dab7ae31e",
+          "verify_ingest_ns": 852687,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 111482646,
+          "cpu_ns": 24197954,
+          "http_body_bytes": 34563,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "33d07dd49dcef42fb971412ea06b49eeea5129ac791da2b2a617b91f1d15a8f487a599dc3cb239bb55699dcb8ffd30cb4909741a10d729f4e32a09d353f77903",
+                "expires": 1797607087,
+                "issued": 1797603487,
+                "nonce": "2630795e562c12b5301366b03666eec58b1c222f2dc4601b1961d17a1377580b",
+                "origin_scope": "2d1da6abfb4a63dc0616b39bf151fae1c1be6a829181cb799d014b6e4c1f91cf",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "window-reference",
+              "http_body_bytes": 34563,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 32985,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed-zstd",
+                    "wire": 756374,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc-zstd",
+                    "wire": 759687,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 57504252,
+                  "planning": 730823,
+                  "execution": 48903396,
+                  "verification": 2397027,
+                  "installation": 369027,
+                  "advisory": 322927
+                },
+                "total_ns": 110227452,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "22aabeb37f287193ab42c763aaffa31b582c73154d10851567cb6e71a34cf01d79384d40db5c665ea11c7425cc8a158572d04d95394ad2bf867a4c61b5991a0d"
+          },
+          "receipt_bytes": 2635,
+          "receipt_sha256": "1a93f1c4f547658e9c9f0c540e7c3a7a601cd673882d2f996a0be874d905f089",
+          "verify_ingest_ns": 4443526,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 193637474,
+          "cpu_ns": 26030870,
+          "http_body_bytes": 777861,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 204158794,
+          "cpu_ns": 38524483,
+          "http_body_bytes": 777861,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "3b83d8289a853724fcc58943ff0e683c5b5640429f469e8b4bd1802169101d08b101b4f9f62b06a1b85cb230933d6829adbb8ce5a716e34fe06f0cc624a85903",
+                "expires": 1797607088,
+                "issued": 1797603488,
+                "nonce": "a24e48f7993d6ac612f1724d4aaa86845204311de7851db412e4a7702cb85d89",
+                "origin_scope": "2d1da6abfb4a63dc0616b39bf151fae1c1be6a829181cb799d014b6e4c1f91cf",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 777861,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 71765867,
+                  "planning": 361987,
+                  "execution": 127743902,
+                  "verification": 2786605,
+                  "installation": 331320,
+                  "advisory": 108924
+                },
+                "total_ns": 203098605,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "6efa7f072c9bf9cb3e948ec5d0236d8d48355d2060aaf295153035244c0a28506eaaeacc1f2b07db11721868d90cde09750314e6ab091695db8e8d7bef7b9f09"
+          },
+          "receipt_bytes": 2105,
+          "receipt_sha256": "ebcbbc4013d2f15702faaf3cd32b0e07ec88df58b294ab586e1e296335e64a83",
+          "verify_ingest_ns": 2620689,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 117862994,
+          "cpu_ns": 28250589,
+          "http_body_bytes": 34563,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "70c72d9a6d9f9f0c9745cdadaa13eaf3afec5e38564e9d7dda382b67a1941be0f689102756af1d4aad7c59afdf96c0bf47e4874f1d44a30634546be72f50ad0f",
+                "expires": 1797607088,
+                "issued": 1797603488,
+                "nonce": "65918027a39f92b05c4cf7eeca24e287504a0c18f1479e4600deadf4f901b829",
+                "origin_scope": "2d1da6abfb4a63dc0616b39bf151fae1c1be6a829181cb799d014b6e4c1f91cf",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 34563,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 32985,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 60060963,
+                  "planning": 529739,
+                  "execution": 50590288,
+                  "verification": 2973797,
+                  "installation": 262126,
+                  "advisory": 612394
+                },
+                "total_ns": 115029307,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "3c0d30dbe41b02b1a5d63dbffcc5230fa7b91e86a8dfce3a4f50cbc1001ee5c4697ea54125cfbea693a2e2cfc139e66f10d78ecdf4502631cfaf9fa01485ed09"
+          },
+          "receipt_bytes": 2267,
+          "receipt_sha256": "80501118d32aeb8de144c7d2ff37a232fe398fb461ed8382e72f2fdce4e93d51",
+          "verify_ingest_ns": 912557,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 196363247,
+          "cpu_ns": 32512568,
+          "http_body_bytes": 777861,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 146817867,
+          "cpu_ns": 27513640,
+          "http_body_bytes": 34563,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "d91b7663a62eb81805fa397ca088310bc3deea5fa52d1ba0bc93dbd90ae541e489be309738d15cd2da8e7cd214c3481ca3f267366bbfdcf9d338bd72d01be707",
+                "expires": 1797607089,
+                "issued": 1797603489,
+                "nonce": "681a683b88e000f01f6c2e24ba32bd735b46557e41bd95f90fb757de03e2ec1d",
+                "origin_scope": "2d1da6abfb4a63dc0616b39bf151fae1c1be6a829181cb799d014b6e4c1f91cf",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "window-reference",
+              "http_body_bytes": 34563,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 32985,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed-zstd",
+                    "wire": 756374,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc-zstd",
+                    "wire": 759687,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 91794623,
+                  "planning": 494095,
+                  "execution": 49683967,
+                  "verification": 2824843,
+                  "installation": 603992,
+                  "advisory": 130657
+                },
+                "total_ns": 145532177,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "a18abe68bef8eabb36215fc5ebea558f2f5331d71ce32e709b487d38d3a22fb978278ae11551ed716ca5a7a6413debe5ed8109fb21414f9d16e80623b915bf07"
+          },
+          "receipt_bytes": 2635,
+          "receipt_sha256": "22dc1f5618b411b0964b1e3e4de9739c70f9c50fddf0bff7a70fc0b80c1c1431",
+          "verify_ingest_ns": 1660066,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 107922754,
+          "cpu_ns": 21186563,
+          "http_body_bytes": 34563,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 121591025,
+          "cpu_ns": 28911024,
+          "http_body_bytes": 34563,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 220271956,
+          "cpu_ns": 50871059,
+          "http_body_bytes": 777861,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 776283,
+                "artifact_sha256": "1ba9eb15aa4068e4a23d5fb6c9cfdedfdc7bc1215306c3e98ab3ee2f8b139f59",
+                "audience": "8b05d6bd847e931a6618367f54d634b6d867100ecff71ac252fda7685ad4143d",
+                "challenge_signature": "ad07d34914edf758f018d1b8f62039e7092ca98d7a3b44da2b775e16f0341a6a02d95cda0c9ac27df31f83289518e418584698b0b91b5f1402b73dced4b98400",
+                "expires": 1797607090,
+                "issued": 1797603490,
+                "nonce": "a2efdaaf12e7e0fe8eb78c02d11882a3a25356a1801f54abd81a6901e3d43308",
+                "origin_scope": "2d1da6abfb4a63dc0616b39bf151fae1c1be6a829181cb799d014b6e4c1f91cf",
+                "policy_fingerprint": "f6e6c40ee36e510023561d9e52dec01b2792ce6045e144af9f1497e02b2f37f3",
+                "policy_generation": 1,
+                "project": "real-arf-zip",
+                "receiver": "5362a2d8227ca3540b3d14282c3a7a8abfbcb3d8ee7e75059e8d916d25810af4",
+                "release_id": "6e3aa408357f27494b1128a8243298d9b5d997d8e94471776ba434311a71ad1c",
+                "release_signer": "aea4b0b0024ae97eac41f5a47824b4309e513231c64f20981dcadb8fd51a9063",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "0a2b59f47552dbfab9a7ffef8d7df664d78e422bc6641c0cfd165f00b3137b55",
+                "verifier": "fb33cd5269e4bed533812f78c9dc923e1321839b0d38bf443cde4b2a4f0ba3fc",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 777861,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 776283,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 776283,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 776283,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 756182,
+                    "requests": 1,
+                    "raw_network": 776283,
+                    "compressed": 776283,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 82307580,
+                  "planning": 4663136,
+                  "execution": 127509030,
+                  "verification": 3736248,
+                  "installation": 237489,
+                  "advisory": 88493
+                },
+                "total_ns": 218541976,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "738514cc82233ecb24964af90e0bf4be3ca1ad0c034a632f4e24265b39f4aa83a3f2014007678cf80d21d56a6d43540e01a9dd70f6a41c748a4dead6a7317f0f"
+          },
+          "receipt_bytes": 2105,
+          "receipt_sha256": "7e2b4dbd8930aa7eaf128b0944da1e3f34a833693255e38646761dd4cf7296e2",
+          "verify_ingest_ns": 1318830,
+          "learned": true
+        }
+      ]
+    },
+    {
+      "case": "real-arf-tar",
+      "old_sha256": "8c5c62c5a213fc7a1aa54288e01c1dc8e8702901568c9578f0553339e02ca418",
+      "new_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+      "size": 6041600,
+      "receiver_public": "0f850eb738af8599b5ac41d6f8acaeb88ffc40eeed8371425484939c1d63ea69",
+      "verifier_public": "ecb14b76f045fdc382631823934b931e448686f276c501c7f66d94d0412c198b",
+      "exact": 24,
+      "warm": [
+        {
+          "profile": "fast",
+          "oracle": "PASS",
+          "wall_ns": 77518077
+        },
+        {
+          "profile": "paced",
+          "oracle": "PASS",
+          "wall_ns": 745712820
+        }
+      ],
+      "replay_denials": 12,
+      "learning_observations": 12,
+      "model_entries": 6,
+      "rows": [
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 73100057,
+          "cpu_ns": 68775932,
+          "http_body_bytes": 34001,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole-zstd",
+          "wall_ns": 52272909,
+          "cpu_ns": 48229158,
+          "http_body_bytes": 710352,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 110447009,
+          "cpu_ns": 107069103,
+          "http_body_bytes": 34001,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "bc6d25470f53a77b41ba42bf38674f70f2c9ade6fbd9d4cd5b036574d0e5ea2fcd77baa8d4c9d60246831bede2b3f17b42b8f24a0e708d548865030df0fe0e0a",
+                "expires": 1797607093,
+                "issued": 1797603493,
+                "nonce": "ed7e14a4e341962122ef61f6e85aaa6507f44cd565aee178f06352b69a53d8c1",
+                "origin_scope": "3dcecafd7e4f0e88fe5cf224b3a236ceb1ed27d55b7c6c0d95b33e00dbf22a0b",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 34001,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 31656,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 25904243,
+                  "planning": 633867,
+                  "execution": 76384234,
+                  "verification": 5938792,
+                  "installation": 277739,
+                  "advisory": 95945
+                },
+                "total_ns": 109234820,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "c184a131bb673403aa5344fd4639ef08f7bfadb85a4c64c8dcb7b19b453dc6699615d4b4d329ff3a20a22e6ca1a11c5913a2d9565b471714caa769c06bb9ad0c"
+          },
+          "receipt_bytes": 2276,
+          "receipt_sha256": "24d3dc2184b7acfc308bdbc54b75ab26fa526a712d7ce9799569d78a01253c60",
+          "verify_ingest_ns": 817524,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole-zstd",
+          "wall_ns": 131818670,
+          "cpu_ns": 120288123,
+          "http_body_bytes": 710352,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "6c1b9e83a89deb2f4e62ba899f0a2e5c9d8c0a6e0722cb00c7da4e59d7baa85c31133b33207868a9ad90dc5e0207caac187a65f820f84fc528391248d811620d",
+                "expires": 1797607094,
+                "issued": 1797603494,
+                "nonce": "6745e69185fb4347b94b0d86048d29451de25cb014faed34e5fb4baea9856ff8",
+                "origin_scope": "3dcecafd7e4f0e88fe5cf224b3a236ceb1ed27d55b7c6c0d95b33e00dbf22a0b",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "whole-zstd",
+              "http_body_bytes": 710352,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "whole-zstd",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 31656,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed-zstd",
+                    "wire": 697939,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc-zstd",
+                    "wire": 710785,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 18156047,
+                  "planning": 536409,
+                  "execution": 18610163,
+                  "verification": 90175892,
+                  "installation": 1473533,
+                  "advisory": 148594
+                },
+                "total_ns": 129100638,
+                "observed": "whole-zstd",
+                "learning_eligible": true
+              }
+            },
+            "signature": "15c546a1c98099c90eef058a581a63da657c5aefef82deeb486767134a7c0af3b8941cc471b57311c3bdc2b2a35513905b5f8f2418c595607bc3d1b676a7040f"
+          },
+          "receipt_bytes": 2638,
+          "receipt_sha256": "ecb9cf3039bb8938d90bd1a7c41b55be8e6d2b5edfbe031610b1fe16aaeb61ef",
+          "verify_ingest_ns": 1659414,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 37025221,
+          "cpu_ns": 34052088,
+          "http_body_bytes": 6043945,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 86095799,
+          "cpu_ns": 79110981,
+          "http_body_bytes": 6043945,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "44ec90af7df1f79548108abe659684dc6d31b33aa5e05d5bf903a3722fded35867bfbde79954eba301c30f1d1144ebf38f578ab893518fc24f51dc353360470f",
+                "expires": 1797607094,
+                "issued": 1797603494,
+                "nonce": "4da570a55543a1545140c9fc6008eda55e06d2c0720d4c9d208bb3453d6c84d5",
+                "origin_scope": "3dcecafd7e4f0e88fe5cf224b3a236ceb1ed27d55b7c6c0d95b33e00dbf22a0b",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 6043945,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 33031595,
+                  "planning": 1142043,
+                  "execution": 40240283,
+                  "verification": 9735421,
+                  "installation": 293112,
+                  "advisory": 105710
+                },
+                "total_ns": 84548164,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "bfd8d342a45630c01c6e946e90e811436fd8809f90301ec0ab22a76f4c947d4380c7926b1eedb8c89f910b76322e47cc63b8c6b0ec781601ce6692e64bb42503"
+          },
+          "receipt_bytes": 2113,
+          "receipt_sha256": "40f8893aba169480a2544ba0db4294e2c040e5df8ec6bf074d233b92f20d5fdc",
+          "verify_ingest_ns": 871495,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 54531168,
+          "cpu_ns": 49591593,
+          "http_body_bytes": 34001,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "190684b4e7ccb0d6f636958c45e515c983202a97f6dafd14f9438a45430642b5d3e0acfb2f605e75b88027fd1bd526a07e8611e79a3485eee078bf05c2bdf807",
+                "expires": 1797607095,
+                "issued": 1797603495,
+                "nonce": "4db621eda0cde82ea28d8450464e23700dc136b84f1d3e03a4858d9c7e1d1165",
+                "origin_scope": "3dcecafd7e4f0e88fe5cf224b3a236ceb1ed27d55b7c6c0d95b33e00dbf22a0b",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 34001,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 31656,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 22847046,
+                  "planning": 337709,
+                  "execution": 23245248,
+                  "verification": 6555622,
+                  "installation": 258921,
+                  "advisory": 98248
+                },
+                "total_ns": 53342794,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "8b2f5eb41469901834dc88b3f9505f8e8802d10f4dd9e285f4359c8933e1efd2f31cbc1e043e9d9492cf87e8a2e484ad57d68feaca2b892be5724f5b59299707"
+          },
+          "receipt_bytes": 2275,
+          "receipt_sha256": "9f4b79352bcccbc505fdbe72fff0dcca5369cb6094fa17415c7e49354f7d9562",
+          "verify_ingest_ns": 1019419,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 50552429,
+          "cpu_ns": 45538122,
+          "http_body_bytes": 6043945,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole-zstd",
+          "wall_ns": 60140962,
+          "cpu_ns": 53639564,
+          "http_body_bytes": 710352,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "cb801e598d5f5350cf9406ecdf612cf888a8113f3dd58d2783ab9d61b788708d803cebab17fbe86efae07d7dd44d047ef23ad47c95e30158117b96442d90930f",
+                "expires": 1797607096,
+                "issued": 1797603496,
+                "nonce": "bbd737ec24d40f8b1d01a849b50a6f1dbc48c3320f90ad9901b63fffd5af0124",
+                "origin_scope": "3dcecafd7e4f0e88fe5cf224b3a236ceb1ed27d55b7c6c0d95b33e00dbf22a0b",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "whole-zstd",
+              "http_body_bytes": 710352,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "whole-zstd",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 31656,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed-zstd",
+                    "wire": 697939,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc-zstd",
+                    "wire": 710785,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 20096405,
+                  "planning": 430540,
+                  "execution": 20746235,
+                  "verification": 14918653,
+                  "installation": 1740186,
+                  "advisory": 246702
+                },
+                "total_ns": 58178721,
+                "observed": "whole-zstd",
+                "learning_eligible": true
+              }
+            },
+            "signature": "7e138c7ceb9d0fa48f22ed86dce81ac84bef4e31d5e9b0a8d9f7e16d17294360605bc92faf0bc00ba20357a0794b87e174498b83eaa8ac64582626fd43ed4d04"
+          },
+          "receipt_bytes": 2637,
+          "receipt_sha256": "ed8a5d4cf705ed880e7f41bd7ee9c964769753b7d8190e78eaafb876e0203cde",
+          "verify_ingest_ns": 2707135,
+          "learned": true
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 82106839,
+          "cpu_ns": 78245745,
+          "http_body_bytes": 34001,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole-zstd",
+          "wall_ns": 73075531,
+          "cpu_ns": 68879429,
+          "http_body_bytes": 710352,
+          "requests": 2
+        },
+        {
+          "profile": "fast",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 41328810,
+          "cpu_ns": 33843074,
+          "http_body_bytes": 6043945,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "3d73ef93fe3590d2ebf336e2dbffea35a09f4bcaf13586274ec2811cc76da775502156ed60c018a1de1b8ccb69adefbce01275a270c525190931e0e4deb72001",
+                "expires": 1797607097,
+                "issued": 1797603497,
+                "nonce": "deffc692bdfa35dc86a9ebb22ea997199821838d7147479e3e732dc7ac0c035f",
+                "origin_scope": "3dcecafd7e4f0e88fe5cf224b3a236ceb1ed27d55b7c6c0d95b33e00dbf22a0b",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 6043945,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  1000,
+                  0,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 18208281,
+                  "planning": 658705,
+                  "execution": 12152838,
+                  "verification": 7682423,
+                  "installation": 949182,
+                  "advisory": 130036
+                },
+                "total_ns": 39781465,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "3cd908dde3bf166cb81240dbd5bcf9c2aceb5102bda3bed207eeb96733a4067f9e3d0b15862fa2f5fb454a3840efbda9cd9a143748e7272432b90d4ea0b97c0c"
+          },
+          "receipt_bytes": 2112,
+          "receipt_sha256": "72d67fd16a6f57c930229ef92cd8a9008029376da08083308b793692753ab022",
+          "verify_ingest_ns": 1336427,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 147926101,
+          "cpu_ns": 59132102,
+          "http_body_bytes": 34001,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 168333305,
+          "cpu_ns": 67058943,
+          "http_body_bytes": 34001,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 232487665,
+          "cpu_ns": 145312408,
+          "http_body_bytes": 34001,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "23268d6c432d19302611acb882da1a9a42aa746edffcf96c4d2e485326d805be1b26c2c8e6ec1d1cad068c323d81b403ed5dca5f711f59cf3b6d20b82331d40a",
+                "expires": 1797607100,
+                "issued": 1797603500,
+                "nonce": "6032718e15b8de40ebe86a01e9b06e23aad655daf030c8bd2bb98e519262255b",
+                "origin_scope": "45e3b095e84a33032c2a93baab24ef7dcf2adf59c97430cd8b2a534605719203",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 34001,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 31656,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 64341051,
+                  "planning": 1196926,
+                  "execution": 157161468,
+                  "verification": 8057188,
+                  "installation": 373293,
+                  "advisory": 171159
+                },
+                "total_ns": 231301085,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "6e386d8835ccd4dec266a1cf863e784603efd33b3ab7c6000e4dca17a533dde34085ec6e2099aa379f2b9934a488378ae4ce0f240b00191bee9a73c00ce3af06"
+          },
+          "receipt_bytes": 2278,
+          "receipt_sha256": "2c21cbde96b31ab049d60ec20e077994d0de813e9c09a969a3e0934d11b2299b",
+          "verify_ingest_ns": 1363076,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 161835365,
+          "cpu_ns": 72797345,
+          "http_body_bytes": 34001,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "915c081fd39ec03412463092cb3d78e670a9506b1f37ce25d9de155be7f0c5c8cbed90f16e6c4c41493452dbf6aabeb158392e15f5aa7131daff0f4ae21db708",
+                "expires": 1797607101,
+                "issued": 1797603501,
+                "nonce": "852d31261e61c9c625b52286b4c5af42416a70b07b7fe6d5667dd7ce9d3e95f7",
+                "origin_scope": "45e3b095e84a33032c2a93baab24ef7dcf2adf59c97430cd8b2a534605719203",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "window-reference",
+              "http_body_bytes": 34001,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 31656,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed-zstd",
+                    "wire": 697939,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc-zstd",
+                    "wire": 710785,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 81503899,
+                  "planning": 1899496,
+                  "execution": 70309223,
+                  "verification": 5535022,
+                  "installation": 253202,
+                  "advisory": 91288
+                },
+                "total_ns": 159592130,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "9a9560e5b84807ab5b160582ca06daad21e5dd7f9bd7e28a80be0179c2d28053365c807276c19b0c8f1120249a0f0f20d965ec124de3192364143b57d1249003"
+          },
+          "receipt_bytes": 2652,
+          "receipt_sha256": "09e7b66a97af06f0a41cbbf5348b85ec5a3dfa317ee91437f635358fdf54d06c",
+          "verify_ingest_ns": 808480,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 785556335,
+          "cpu_ns": 102208114,
+          "http_body_bytes": 6043945,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 0,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 758634894,
+          "cpu_ns": 64366628,
+          "http_body_bytes": 6043945,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "d6a347e63550b7a23e3c331c05a6cb85a0763efa4f8cffec38406bdd25a44847a6a4d758b6ac75193c9e69a752fc82879377cc393e7f30d97b0e477290162a0a",
+                "expires": 1797607102,
+                "issued": 1797603502,
+                "nonce": "55f52d44c8b80f59f155bd7a85a75e24905194e4d171b971614a7bb3ddd90c57",
+                "origin_scope": "45e3b095e84a33032c2a93baab24ef7dcf2adf59c97430cd8b2a534605719203",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 6043945,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 64898417,
+                  "planning": 439834,
+                  "execution": 674415122,
+                  "verification": 16466598,
+                  "installation": 483319,
+                  "advisory": 127042
+                },
+                "total_ns": 756830332,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "a4437ccd89b9de628641b2bbb007d0c58133b396accd3a72b158e4a9641a337b4945048f0793f953e9968d9360bba3807a165830bf55d4c97694fb6e6ad35d04"
+          },
+          "receipt_bytes": 2114,
+          "receipt_sha256": "f16408c044bcf6ec962208d37a49284e016d560f694d1874aead91a60395a1b6",
+          "verify_ingest_ns": 1446442,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 190011175,
+          "cpu_ns": 94946966,
+          "http_body_bytes": 34001,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "65e1a51f30402a5170de30e39c148c9853875f44bbfe80ac03d77c9713d3775cfce42a2ed97217de110454bb748cacb1edf2eedeaaf7626f6fc9f027e109bb09",
+                "expires": 1797607103,
+                "issued": 1797603503,
+                "nonce": "e3f22baa73f972fab2547f048a43b4f3d6f27db265136233e0fd368e795fc3f3",
+                "origin_scope": "45e3b095e84a33032c2a93baab24ef7dcf2adf59c97430cd8b2a534605719203",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "window-reference",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "window-reference",
+              "observed": "window-reference",
+              "http_body_bytes": 34001,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 31656,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 71780652,
+                  "planning": 541117,
+                  "execution": 102733308,
+                  "verification": 11344879,
+                  "installation": 1329456,
+                  "advisory": 573025
+                },
+                "total_ns": 188302437,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "9b6ddeca5278265147fba01c95be047f5ca85f802f10e18aa2fa8bb0012881057ab2e0f3080a5d67761093651c8188eb8b4d2f2f4ed1ed1ac93bed523b9e120b"
+          },
+          "receipt_bytes": 2279,
+          "receipt_sha256": "0da091d4d30d9083931f9905e4e65e1bc83cafd33bb77b29218f0912587be090",
+          "verify_ingest_ns": 3074730,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 772490688,
+          "cpu_ns": 98174449,
+          "http_body_bytes": 6043945,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 218571754,
+          "cpu_ns": 131086554,
+          "http_body_bytes": 34001,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "35dd6787af696c75821eacb7fc74d8c82ac636cef5ebedf7e8912ff4dd55e9f613112d93847aaad71286cff7a3cc05988dc1518434f02f54ffdc4122e99a1102",
+                "expires": 1797607105,
+                "issued": 1797603505,
+                "nonce": "812f49426f3c2ec548f205edd22e6d8776428e8a36e0c373aae368ddf1e061e3",
+                "origin_scope": "45e3b095e84a33032c2a93baab24ef7dcf2adf59c97430cd8b2a534605719203",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "auto",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "auto",
+              "observed": "window-reference",
+              "http_body_bytes": 34001,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "window-reference",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "window-reference",
+                    "wire": 31656,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "fixed-zstd",
+                    "wire": 697939,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "cdc-zstd",
+                    "wire": 710785,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 62657668,
+                  "planning": 635890,
+                  "execution": 112998999,
+                  "verification": 36819449,
+                  "installation": 1474164,
+                  "advisory": 115184
+                },
+                "total_ns": 214701354,
+                "observed": "window-reference",
+                "learning_eligible": true
+              }
+            },
+            "signature": "bf694a024a85311e1f3ce13bb6f30e44ec053bda7a2d1ef99559d21b013499fbb616ebb8518f528d91230522e7fc27a73c887ddd6a58318d31c84b4f92b6a304"
+          },
+          "receipt_bytes": 2655,
+          "receipt_sha256": "b2896148800b0b78503d7e76e70e4ea17fec2e8e04fbc82bc36358b8bdd9a51d",
+          "verify_ingest_ns": 1661707,
+          "learned": true
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "window-reference",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 299215633,
+          "cpu_ns": 206679724,
+          "http_body_bytes": 34001,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "auto",
+          "enabled": false,
+          "oracle": "PASS",
+          "layout": "window-reference",
+          "wall_ns": 201442485,
+          "cpu_ns": 109370143,
+          "http_body_bytes": 34001,
+          "requests": 2
+        },
+        {
+          "profile": "paced",
+          "trial": 1,
+          "requested": "whole",
+          "enabled": true,
+          "oracle": "PASS",
+          "layout": "whole",
+          "wall_ns": 836602687,
+          "cpu_ns": 129714412,
+          "http_body_bytes": 6043945,
+          "requests": 2,
+          "receipt": {
+            "signed": {
+              "schema": "arf-receiver-receipt/1",
+              "challenge": {
+                "artifact_bytes": 6041600,
+                "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+                "audience": "e8605e69f84efa3520a3fc1e7c9d8cc68beabc4a7699177652d1cdad2b8d84d4",
+                "challenge_signature": "948cab78d1ce9fa6113a17a3d17213e3614c624d463a214e9ce5ca83b12ea67909d9e07339762366e927e5c8032e283647618bc26ceb80ed855a46dae978960b",
+                "expires": 1797607107,
+                "issued": 1797603507,
+                "nonce": "05946976dc61c7223c40d7f054916c22ad4f9888e1c0ffb955f7836bc43ae027",
+                "origin_scope": "45e3b095e84a33032c2a93baab24ef7dcf2adf59c97430cd8b2a534605719203",
+                "policy_fingerprint": "10941d3bafbb316b61a293ff74d561af194946ed084e2363879c169c4e78a0fd",
+                "policy_generation": 1,
+                "project": "real-arf-tar",
+                "receiver": "cdcfbc8112b3a99d5df77253ef4f34c0f30eb5284b9d5ecc980dca1ae5d59300",
+                "release_id": "ea743aa53ee8783d9c5060e75d06b0cf6b5ef96c63188bf5d073fdf4b19aa64c",
+                "release_signer": "8c489952347f012b6de06701d93718add67a1b570dce42a61fa7b506459f5960",
+                "requested_strategy": "whole",
+                "schema": "arf-receipt-challenge/1",
+                "tls_spki_sha256": "f93f9312c06c27798a1fab1d0a99a17c3d9183249fafcc10cb9392e048339617",
+                "verifier": "44e063cd069ab8767ac5e766115fad69aacf2af5855bfa0a6c39baac6f31ed37",
+                "version": 2
+              },
+              "status": "installed",
+              "requested": "whole",
+              "observed": "whole",
+              "http_body_bytes": 6043945,
+              "requests": 2,
+              "reused_bytes": 0,
+              "downloaded_bytes": 6041600,
+              "retry_failures": 0,
+              "features": {
+                "schema": "arf-route-features/1",
+                "params": [
+                  80,
+                  40,
+                  367001600,
+                  629145600
+                ],
+                "artifact_bytes": 6041600,
+                "authorized": "whole",
+                "candidates": [
+                  {
+                    "name": "whole",
+                    "wire": 6041600,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 0,
+                    "base_scan": 0
+                  },
+                  {
+                    "name": "whole-zstd",
+                    "wire": 708007,
+                    "requests": 1,
+                    "raw_network": 6041600,
+                    "compressed": 6041600,
+                    "base_scan": 0
+                  }
+                ]
+              },
+              "timing": {
+                "schema": "arf-route-timing/1",
+                "stages_ns": {
+                  "init_manifest": 74759888,
+                  "planning": 548768,
+                  "execution": 692376610,
+                  "verification": 60359067,
+                  "installation": 1073631,
+                  "advisory": 851755
+                },
+                "total_ns": 829969719,
+                "observed": "whole",
+                "learning_eligible": true
+              }
+            },
+            "signature": "4dfbf2520306b4fd78755dfb9a0df82e24e61532e971b7507bc3f9d3d98981350fd13e75b0614354b612eb0ae9a2b53693bf91f654ed7a45922cbc8368f1e204"
+          },
+          "receipt_bytes": 2115,
+          "receipt_sha256": "bf0e960d0728c72a73e6248e5de4b929ebd92f1dedeae4c96b645addf5c4aa39",
+          "verify_ingest_ns": 1206761,
+          "learned": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "exact": 72,
+    "warm_seeds": 6,
+    "receipts": 36,
+    "replay_denied": 36,
+    "learning_observations": 36,
+    "receipt_bytes_min": 2011,
+    "receipt_bytes_max": 2655,
+    "receipt_bytes_median": 2266.5,
+    "median_verifier_ingest_ms": 1.1535585,
+    "median_wall_delta_ms": -2.8382055,
+    "median_wall_ratio": 0.9797232955827004,
+    "median_cpu_delta_ms": -1.763608,
+    "paired": [
+      {
+        "case": "synthetic-sparse",
+        "profile": "fast",
+        "trial": 0,
+        "strategy": "window-reference",
+        "wall_delta_ms": -83.742442,
+        "wall_ratio": 0.35430887257212296,
+        "cpu_delta_ms": -84.394101
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "fast",
+        "trial": 0,
+        "strategy": "auto",
+        "wall_delta_ms": -23.37592,
+        "wall_ratio": 0.6006261252503357,
+        "cpu_delta_ms": -22.273699
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "fast",
+        "trial": 0,
+        "strategy": "whole",
+        "wall_delta_ms": 68.879395,
+        "wall_ratio": 2.4184581911850906,
+        "cpu_delta_ms": 70.422913
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "fast",
+        "trial": 1,
+        "strategy": "window-reference",
+        "wall_delta_ms": 79.76939,
+        "wall_ratio": 2.2066176092763814,
+        "cpu_delta_ms": 72.603608
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "fast",
+        "trial": 1,
+        "strategy": "auto",
+        "wall_delta_ms": -38.224174,
+        "wall_ratio": 0.5897020976427707,
+        "cpu_delta_ms": -38.371949
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "fast",
+        "trial": 1,
+        "strategy": "whole",
+        "wall_delta_ms": -12.575349,
+        "wall_ratio": 0.8379118265838984,
+        "cpu_delta_ms": -15.077818
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "paced",
+        "trial": 0,
+        "strategy": "window-reference",
+        "wall_delta_ms": -18.239808,
+        "wall_ratio": 0.8846636048999919,
+        "cpu_delta_ms": -14.852317
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "paced",
+        "trial": 0,
+        "strategy": "auto",
+        "wall_delta_ms": -26.035935,
+        "wall_ratio": 0.8398900310626783,
+        "cpu_delta_ms": -25.83221
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "paced",
+        "trial": 0,
+        "strategy": "whole",
+        "wall_delta_ms": 15.117934,
+        "wall_ratio": 1.0153267609182635,
+        "cpu_delta_ms": -10.439966
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "paced",
+        "trial": 1,
+        "strategy": "window-reference",
+        "wall_delta_ms": -1.703474,
+        "wall_ratio": 0.9883263353779702,
+        "cpu_delta_ms": -0.475464
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "paced",
+        "trial": 1,
+        "strategy": "auto",
+        "wall_delta_ms": -3.244916,
+        "wall_ratio": 0.9835811307587967,
+        "cpu_delta_ms": -3.699987
+      },
+      {
+        "case": "synthetic-sparse",
+        "profile": "paced",
+        "trial": 1,
+        "strategy": "whole",
+        "wall_delta_ms": -3.070716,
+        "wall_ratio": 0.9968996102910105,
+        "cpu_delta_ms": 4.387281
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "fast",
+        "trial": 0,
+        "strategy": "window-reference",
+        "wall_delta_ms": -2.629904,
+        "wall_ratio": 0.8909969205298754,
+        "cpu_delta_ms": -2.693225
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "fast",
+        "trial": 0,
+        "strategy": "auto",
+        "wall_delta_ms": -3.046507,
+        "wall_ratio": 0.8787332479910327,
+        "cpu_delta_ms": -1.908992
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "fast",
+        "trial": 0,
+        "strategy": "whole",
+        "wall_delta_ms": 6.804393,
+        "wall_ratio": 1.3027421946722764,
+        "cpu_delta_ms": 7.365902
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "fast",
+        "trial": 1,
+        "strategy": "window-reference",
+        "wall_delta_ms": -0.300493,
+        "wall_ratio": 0.9891226485957736,
+        "cpu_delta_ms": -1.618224
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "fast",
+        "trial": 1,
+        "strategy": "auto",
+        "wall_delta_ms": -0.621131,
+        "wall_ratio": 0.9758654604066042,
+        "cpu_delta_ms": -0.340235
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "fast",
+        "trial": 1,
+        "strategy": "whole",
+        "wall_delta_ms": -3.824226,
+        "wall_ratio": 0.8535860305437326,
+        "cpu_delta_ms": -2.915529
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "paced",
+        "trial": 0,
+        "strategy": "window-reference",
+        "wall_delta_ms": -8.233401,
+        "wall_ratio": 0.9298859915568043,
+        "cpu_delta_ms": -6.903681
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "paced",
+        "trial": 0,
+        "strategy": "auto",
+        "wall_delta_ms": -43.224845,
+        "wall_ratio": 0.7206027664167859,
+        "cpu_delta_ms": -38.163142
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "paced",
+        "trial": 0,
+        "strategy": "whole",
+        "wall_delta_ms": 10.52132,
+        "wall_ratio": 1.054335143826551,
+        "cpu_delta_ms": 12.493613
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "paced",
+        "trial": 1,
+        "strategy": "window-reference",
+        "wall_delta_ms": 9.94024,
+        "wall_ratio": 1.0921051366053909,
+        "cpu_delta_ms": 7.064026
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "paced",
+        "trial": 1,
+        "strategy": "auto",
+        "wall_delta_ms": 25.226842,
+        "wall_ratio": 1.207472895306212,
+        "cpu_delta_ms": -1.397384
+      },
+      {
+        "case": "real-arf-zip",
+        "profile": "paced",
+        "trial": 1,
+        "strategy": "whole",
+        "wall_delta_ms": 23.908709,
+        "wall_ratio": 1.1217575557813015,
+        "cpu_delta_ms": 18.358491
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "fast",
+        "trial": 0,
+        "strategy": "window-reference",
+        "wall_delta_ms": 37.346952,
+        "wall_ratio": 1.5109018177646565,
+        "cpu_delta_ms": 38.293171
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "fast",
+        "trial": 0,
+        "strategy": "auto",
+        "wall_delta_ms": 79.545761,
+        "wall_ratio": 2.5217397026823205,
+        "cpu_delta_ms": 72.058965
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "fast",
+        "trial": 0,
+        "strategy": "whole",
+        "wall_delta_ms": 49.070578,
+        "wall_ratio": 2.32532842950485,
+        "cpu_delta_ms": 45.058893
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "fast",
+        "trial": 1,
+        "strategy": "window-reference",
+        "wall_delta_ms": -27.575671,
+        "wall_ratio": 0.6641489145624032,
+        "cpu_delta_ms": -28.654152
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "fast",
+        "trial": 1,
+        "strategy": "auto",
+        "wall_delta_ms": -12.934569,
+        "wall_ratio": 0.8229972629278602,
+        "cpu_delta_ms": -15.239865
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "fast",
+        "trial": 1,
+        "strategy": "whole",
+        "wall_delta_ms": -9.223619,
+        "wall_ratio": 0.8175435051795434,
+        "cpu_delta_ms": -11.695048
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "paced",
+        "trial": 0,
+        "strategy": "window-reference",
+        "wall_delta_ms": 84.561564,
+        "wall_ratio": 1.5716473524844679,
+        "cpu_delta_ms": 86.180306
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "paced",
+        "trial": 0,
+        "strategy": "auto",
+        "wall_delta_ms": -6.49794,
+        "wall_ratio": 0.9613983697403197,
+        "cpu_delta_ms": 5.738402
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "paced",
+        "trial": 0,
+        "strategy": "whole",
+        "wall_delta_ms": -26.921441,
+        "wall_ratio": 0.9657294584735289,
+        "cpu_delta_ms": -37.841486
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "paced",
+        "trial": 1,
+        "strategy": "window-reference",
+        "wall_delta_ms": -109.204458,
+        "wall_ratio": 0.6350309076264073,
+        "cpu_delta_ms": -111.732758
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "paced",
+        "trial": 1,
+        "strategy": "auto",
+        "wall_delta_ms": 17.129269,
+        "wall_ratio": 1.0850330505007422,
+        "cpu_delta_ms": 21.716411
+      },
+      {
+        "case": "real-arf-tar",
+        "profile": "paced",
+        "trial": 1,
+        "strategy": "whole",
+        "wall_delta_ms": 64.111999,
+        "wall_ratio": 1.0829938794032428,
+        "cpu_delta_ms": 31.539963
+      }
+    ]
+  }
+}

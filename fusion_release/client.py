@@ -22,11 +22,13 @@ class RangeUnsupported(Exception):pass
 class TransportError(OSError):pass
 
 class HTTPS:
-    def __init__(self,origin,token,ca=None,timeout=15,retries=2,measurements=None):
+    def __init__(self,origin,token,ca=None,timeout=15,retries=2,measurements=None,tls_spki_pin=None):
         u=urlsplit(origin)
         if u.scheme!='https' or not u.hostname or u.username or u.password or u.path not in ('','/') or u.query or u.fragment:
             raise ValueError('HTTPS origin required, without path or credentials')
         if not token or len(token)>512 or not token.isascii() or not token.isprintable():raise ValueError('invalid token')
+        if tls_spki_pin is not None and not hex32(tls_spki_pin):raise ValueError('invalid TLS peer key pin')
+        self.tls_spki_pin=tls_spki_pin
         self.host=u.hostname;self.port=u.port or 443
         self.token=token;self.timeout=timeout;self.retries=retries
         self.context=ssl.create_default_context(cafile=ca)
@@ -38,11 +40,20 @@ class HTTPS:
         if self.conn:self.conn.close();self.conn=None
     def request(self,path,headers=None):
         if self.conn is None:self.conn=http.client.HTTPSConnection(self.host,self.port,context=self.context,timeout=self.timeout)
+        manifest=path.endswith('/manifest')
+        started=time.perf_counter_ns() if self.measurements is not None or manifest else 0
+        # Explicit connection and peer-key check before *any* HTTP request.
+        # A server may close a keepalive socket; recheck each new TLS socket.
+        if self.tls_spki_pin is not None and self.conn.sock is None:
+            from .tls_identity import verify_peer
+            try:
+                self.conn.connect()
+                verify_peer(self.conn.sock,self.tls_spki_pin)
+            except BaseException:
+                self.close();raise
         h={'Authorization':'Bearer '+self.token,'Accept-Encoding':'identity',**(headers or {})}
         self.requests+=1
         self._sample=None;self._response=None
-        manifest=path.endswith('/manifest')
-        started=time.perf_counter_ns() if self.measurements is not None or manifest else 0
         self.conn.request('GET',path,headers=h)
         response=self.conn.getresponse()
         if manifest and response.status==200:self.manifest_header_ns=time.perf_counter_ns()-started
@@ -171,8 +182,11 @@ def _plan(m,partial,resuming,previous,state):
             break
     return min(candidates,key=lambda a:(a[0],a[1],a[2]))
 
-def download(origin,token,ca,public,release_id,pin,project,version,output,state_dir,*,quota=128*1024**2,previous_path=None,whole=False,stop_after_batches=None,on_durable_batch=None,trust_policy=None,root_public=None,policy_generation=None,strategy="auto",link_mbps=100.0,rtt_ms=20.0,learn=False,guard_profile=True,allow_reference=True,window_optimization=True,trace_components=False):
+def download(origin,token,ca,public,release_id,pin,project,version,output,state_dir,*,quota=128*1024**2,previous_path=None,whole=False,stop_after_batches=None,on_durable_batch=None,trust_policy=None,root_public=None,policy_generation=None,strategy="auto",link_mbps=100.0,rtt_ms=20.0,learn=False,guard_profile=True,allow_reference=True,window_optimization=True,trace_components=False,receipt_challenge=None,receipt_key=None,receipt_verifier_public=None,tls_spki_pin=None):
     if type(trace_components) is not bool:raise ValueError('invalid trace option')
+    if not (all(x is None for x in (receipt_challenge,receipt_key,receipt_verifier_public)) or all(x is not None for x in (receipt_challenge,receipt_key,receipt_verifier_public))):raise ValueError('receipt challenge, receiver key and verifier pin must be supplied together')
+    if tls_spki_pin is not None and not hex32(tls_spki_pin):raise ValueError('invalid TLS peer key pin')
+    if receipt_challenge is not None:trace_components=True
     trace_start=time.perf_counter_ns() if trace_components else 0
     trace_last=trace_start;trace_stages={}
     def mark(stage):
@@ -189,6 +203,22 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
     if any(x is not None for x in fields) and not all(x is not None for x in fields):
         raise IntegrityError('root, policy and exact policy generation required together')
     trust=verify_policy(trust_policy,root_public,project,policy_generation) if trust_policy is not None else None
+    challenge=None;requested='whole' if whole else strategy
+    if receipt_challenge is not None:
+        from .receipts import prepare,complete
+        challenge=prepare(receipt_challenge,receipt_key,receipt_verifier_public,origin,trust,public,release_id,pin,project,version,requested)
+        if tls_spki_pin is not None and tls_spki_pin!=challenge['tls_spki_sha256']:raise IntegrityError('conflicting TLS peer key pins')
+        tls_spki_pin=challenge['tls_spki_sha256']
+    def attach_receipt(result):
+        if challenge is not None:
+            try:
+                result['receipt']=complete(challenge,receipt_key,result,requested,net.retry_failures)
+                result['receipt_status']='signed'
+            except (ValueError,TypeError,RuntimeError):
+                # Installation already committed. Do not pretend it failed or
+                # emit a receipt when signing/expiry/schema checks fail.
+                result['receipt_status']='unavailable-after-verification'
+        return result
     output=Path(output);output.parent.mkdir(parents=True,exist_ok=True)
     # Separate lock inode so the final rename cannot invalidate the lock.
     ident=sha(str(output.absolute()).encode())[:24]
@@ -210,10 +240,12 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
             trust.authorize(public)
             authority=trust.authority
         state.check_release(authority,version,pin)
-        net=HTTPS(origin,token,ca,measurements=measured)
+        if challenge is not None:state.claim_receipt_challenge(challenge)
+        net=HTTPS(origin,token,ca,measurements=measured,tls_spki_pin=tls_spki_pin)
         path='/v1/releases/'+release_id
         envelope=net.manifest(path);m=verify(envelope,public,release_id,pin,project,version)
         size=m['size']
+        if challenge is not None and size!=challenge['artifact_bytes']:raise IntegrityError('receipt size pin mismatch')
         mark('init_manifest')
         if learn:
             try:
@@ -228,11 +260,12 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
         existing_scan_skipped=bool(same_size and window_optimization and m['schema']=='arf-release/5' and
             previous_path is None and not resuming and state.older_base_hint(authority,output,size,m['segments']['base_sha256'],version))
         if same_size and not existing_scan_skipped and file_sha(output)==pin:
+            if challenge is not None:verify(envelope,public,release_id,pin,project,version)
             if trust is not None:trust.authorize(public)
             state.accept_release(authority,version,pin,trust)
             try:state.save_inventory(authority,output,size,m['layouts'])
             except (OSError,sqlite3.Error):pass
-            return {'layout':'existing','artifact_bytes':size,'http_body_bytes':net.bytes,'requests':net.requests,'reused_bytes':size,'downloaded_bytes':0}
+            return attach_receipt({'layout':'existing','artifact_bytes':size,'http_body_bytes':net.bytes,'requests':net.requests,'reused_bytes':size,'downloaded_bytes':0})
         part=_safe_open_partial(partpath,size)
         prior=Path(previous_path) if previous_path else output
         if prior.is_file() and 0<prior.stat().st_size<=MAX_ARTIFACT:previous=open(prior,'rb')
@@ -444,7 +477,7 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
             decision['route_timing']={'schema':'arf-route-timing/1','stages_ns':trace_stages,
                 'total_ns':trace_last-trace_start,'observed':method,
                 'learning_eligible':candidate is not None and candidate.name==method and not net.retry_failures}
-        return {'layout':method,'artifact_bytes':size,'http_body_bytes':net.bytes,'requests':net.requests,'reused_bytes':reused,'downloaded_bytes':received,**({'decision':decision} if decision is not None else {})}
+        return attach_receipt({'layout':method,'artifact_bytes':size,'http_body_bytes':net.bytes,'requests':net.requests,'reused_bytes':reused,'downloaded_bytes':received,**({'decision':decision} if decision is not None else {})})
     finally:
         if previous:previous.close()
         if part:part.close()

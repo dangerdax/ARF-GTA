@@ -1,5 +1,7 @@
 # Adaptive Relay Fabric (ARF)
 
+> **a15 research checkpoint:** [receipt-bound authenticated handshake and TLS peer identity](validation/a15/README.md). Both signed roles, one-use challenges, receiver-local and verifier replay protection, evidence-bound shadow learning. No live route override.
+
 > **a14 research checkpoint:** [bounded recursive stage-cost digital twin](validation/a14/README.md). Verified timing, drift quarantine and conservative shadow feedback; held-out twin abstains and does not beat static. No live route override.
 
 > **a13 research checkpoint:** [component-aware adaptive shadow recovery, risk frontier and measured trace qualification](validation/a13/README.md). Synthetic latency gates pass; traffic and measured replay gates fail. No live route override.
