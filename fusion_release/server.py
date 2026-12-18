@@ -89,15 +89,30 @@ class Handler(BaseHTTPRequestHandler):
     def reject(self,status,code,headers=None):
         if not self.server.security_event(code):status=503;headers=None
         self.empty(status,headers)
+    def pilot_status(self):
+        # No bearer, identity, path, or release data in diagnostics. Only a
+        # separately pinned TLS client on local-origin connections can read.
+        pin=self.server.pilot_monitor_pin
+        if pin is None or not ipaddress.ip_address(self.client_address[0]).is_loopback:
+            self.empty(404);return
+        try:peer=live_peer_pin(self.connection)
+        except PeerIdentityError:self.empty(404);return
+        if not hmac.compare_digest(peer,pin):self.empty(404);return
+        snapshot=self.server.pilot_status()
+        data=json.dumps(snapshot,separators=(',',':'),sort_keys=True).encode('ascii')
+        self.send_response(200 if snapshot['ready'] else 503)
+        self.send_header('Content-Type','application/json')
+        self.send_header('Cache-Control','no-store')
+        self.send_header('Content-Length',str(len(data)))
+        self.send_header('Connection','close')
+        self.end_headers();self.close_connection=True;self.wfile.write(data)
     def do_GET(self):
+        if self.path=='/statusz':self.pilot_status();return
         if self.server.audit_failed:self.empty(503);return
         if self.path=='/healthz':
             if not ipaddress.ip_address(self.client_address[0]).is_loopback:self.empty(404);return
-            try:
-                if self.server.access is not None:self.server.access.check()
-                if not Path(self.server.root).is_dir() or not os.access(self.server.root,os.R_OK|os.X_OK):
-                    raise OSError('release root unavailable')
-            except (OSError,ValueError,TypeError,RecursionError,sqlite3.Error):self.reject(503,'HEALTH_UNAVAILABLE');return
+            ready,_=self.server.readiness()
+            if not ready:self.reject(503,'HEALTH_UNAVAILABLE');return
             self.empty(200);return
         auth=self.headers.get('Authorization','')
         if len(self.headers.get_all('Authorization',[]))!=1:
@@ -201,7 +216,7 @@ class Handler(BaseHTTPRequestHandler):
 class Server(ThreadingHTTPServer):
     daemon_threads=True
     request_queue_size=32
-    def __init__(self,addr,root,token,cert,key,max_connections=16,timeout_seconds=15,*,access_file=None,tcp_nodelay=False,client_ca=None,security_state_path=None,audit_capacity=2048,witness_approval=None,witness_public_key=None,witness_origin_id=None,resource_config=None):
+    def __init__(self,addr,root,token,cert,key,max_connections=16,timeout_seconds=15,*,access_file=None,tcp_nodelay=False,client_ca=None,security_state_path=None,audit_capacity=2048,witness_approval=None,witness_public_key=None,witness_origin_id=None,resource_config=None,pilot_monitor_pin=None):
         if access_file is not None and token is not None:raise ValueError('choose ACL or legacy token, never both')
         if access_file is None and (not isinstance(token,str) or len(token)<32 or len(token)>512 or not token.isascii() or not token.isprintable()):
             raise ValueError('operator token must be printable ASCII, length 32–512')
@@ -217,6 +232,23 @@ class Server(ThreadingHTTPServer):
             witness=open_witness(*witness_args)
         if resource_config is not None and (not isinstance(resource_config,GuardConfig) or resource_config.max_pending>max_connections):
             raise ValueError('invalid resource guard configuration')
+        if pilot_monitor_pin is not None and (not hex32(pilot_monitor_pin) or witness is None or resource_config is None):
+            raise ValueError('pilot profile requires pinned monitor, witnessed mTLS and resource guard')
+        if pilot_monitor_pin is not None:
+            # Pilot trust paths are provisioned by the operator. Never start
+            # with a shared key, permissive ACL or unowned state directory.
+            for path in (key,access_file,security_state_path):
+                st=Path(path).lstat()
+                if not stat.S_ISREG(st.st_mode) or st.st_uid!=os.geteuid() or st.st_nlink!=1 or st.st_mode&0o077:
+                    raise ValueError('pilot key, ACL and state must be private operator-owned regular files')
+            directory=Path(security_state_path).parent
+            st=directory.stat()
+            if not stat.S_ISDIR(st.st_mode) or st.st_uid!=os.geteuid() or st.st_mode&0o077:
+                raise ValueError('pilot state directory must be private and operator-owned')
+            if not Path(root).is_dir() or not os.access(root,os.R_OK|os.X_OK):
+                raise ValueError('pilot release root unavailable')
+        self.pilot_monitor_pin=pilot_monitor_pin
+        self.started_at=time.monotonic()
         self.resource_guard=None
         self.witness=witness
         self.audit_observed=0;self.audit_persisted=0;self.audit_suppressed=0;self.audit_last={}
@@ -263,6 +295,21 @@ class Server(ThreadingHTTPServer):
                 return True
             except (sqlite3.Error,ValueError,OSError,TypeError,RecursionError):
                 self.audit_failures+=1;self.audit_failed=True;return False
+    def readiness(self):
+        if self.audit_failed:return False,None
+        try:
+            remaining=self.access.check() if self.access is not None else None
+            if not Path(self.root).is_dir() or not os.access(self.root,os.R_OK|os.X_OK):
+                raise OSError('release root unavailable')
+        except (OSError,ValueError,TypeError,RecursionError,sqlite3.Error):return False,None
+        return not self.audit_failed,remaining if not self.audit_failed else None
+    def pilot_status(self):
+        ready,remaining=self.readiness()
+        if type(remaining) is not int or not 0<=remaining<=65536:ready,remaining=False,None
+        return dict(schema='arf-pilot-status/1',ready=ready,
+                    remaining_witness_events=remaining,
+                    uptime_seconds=max(0,int(time.monotonic()-self.started_at)),
+                    audit=self.audit_stats(),resources=self.resource_stats())
     def audit_stats(self):
         with self.audit_lock:
             return dict(observed=self.audit_observed,persisted=self.audit_persisted,

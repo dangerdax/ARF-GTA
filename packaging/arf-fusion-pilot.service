@@ -1,0 +1,38 @@
+# Controlled witness-backed pilot example. Not a turnkey public service.
+# Provision private ACL, server TLS key and initial state as fusion:0600.
+# Independent witness approval/public pin are separately administered.
+[Unit]
+Description=Adaptive Relay Fabric witnessed controlled pilot
+After=network.target
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=fusion
+Group=fusion
+StateDirectory=arf-fusion-security
+StateDirectoryMode=0700
+# Non-secret, operator-supplied origin identity and dedicated monitor pin.
+EnvironmentFile=/etc/arf-fusion/pilot.env
+ExecStart=/opt/arf-fusion/bin/arf-fusion serve --pilot --monitor-spki-sha256 ${ARF_MONITOR_SPKI_SHA256} --root /srv/arf-fusion/releases --cert /etc/arf-fusion/server.pem --tls-key /etc/arf-fusion/server.key --acl /etc/arf-fusion/acl-v2.json --client-ca /etc/arf-fusion/client-ca.pem --security-state /var/lib/arf-fusion-security/origin.sqlite --witness-approval /etc/arf-fusion/witness-approval.json --witness-public-key /etc/arf-fusion/witness.pub --witness-origin-id ${ARF_ORIGIN_ID} --resource-guard --max-connections 16 --pending-connections 8 --handshake-seconds 5 --header-seconds 5 --response-seconds 120 --bind 127.0.0.1 --port 8443
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateDevices=true
+ReadOnlyPaths=/srv/arf-fusion/releases /etc/arf-fusion
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=true
+SystemCallArchitectures=native
+UMask=0077
+LimitNOFILE=256
+MemoryMax=512M
+TasksMax=64
+KillSignal=SIGINT
+TimeoutStopSec=15s
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

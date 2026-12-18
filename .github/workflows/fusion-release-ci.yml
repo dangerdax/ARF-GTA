@@ -3,7 +3,7 @@ on:
   push:
     branches: ["release/**"]
   pull_request:
-    paths: ["fusion_release/**", "tests/**", "evaluation/download_fusion/**", "setup.py", "pyproject.toml", "requirements-*.lock", "requirements-*.txt", "packaging/**", "validation/a22/**", ".github/workflows/fusion-release-ci.yml"]
+    paths: ["fusion_release/**", "tests/**", "evaluation/download_fusion/**", "setup.py", "pyproject.toml", "requirements-*.lock", "requirements-*.txt", "packaging/**", "validation/**", ".github/workflows/fusion-release-ci.yml"]
   workflow_dispatch:
 permissions:
   contents: read

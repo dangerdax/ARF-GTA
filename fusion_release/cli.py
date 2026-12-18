@@ -38,10 +38,14 @@ def receipt_private(path):
         return private_from_pem(f.read(8192))
 
 def _main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a23');sub=p.add_subparsers(dest='cmd',required=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a24');sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('build-native')
     health=sub.add_parser('health',help='local HTTPS readiness probe');health.add_argument('--origin',required=True);health.add_argument('--ca')
     health.add_argument('--client-cert');health.add_argument('--client-key');health.add_argument('--tls-spki-sha256')
+    status=sub.add_parser('pilot-status',help='certificate-pinned loopback readiness and counter snapshot')
+    for name in ('origin','ca','client-cert','client-key','tls-spki-sha256'):
+        status.add_argument('--'+name,required=True)
+    status.add_argument('--min-witness-events',type=int,default=32,help='exit 5 when verified budget is below threshold')
     k=sub.add_parser('keygen');k.add_argument('--private',required=True);k.add_argument('--public',required=True)
     trust=sub.add_parser('issue-trust',help='sign an explicit project policy with an offline root')
     trust.add_argument('--root-key',required=True);trust.add_argument('--project',required=True);trust.add_argument('--generation',type=int,required=True)
@@ -58,6 +62,8 @@ def _main():
     for name,typ in (('pending-connections',int),('handshake-seconds',float),('header-seconds',float),('response-seconds',float),
                      ('max-head-bytes',int),('max-line-bytes',int),('max-fields',int),('max-requests-per-connection',int)):
         srv.add_argument('--'+name,type=typ)
+    srv.add_argument('--pilot',action='store_true',help='require witnessed mTLS, resource guard and monitor pin')
+    srv.add_argument('--monitor-spki-sha256',help='dedicated loopback monitor client public-key SHA-256')
     srv.add_argument('--witness-approval',help='independent signed ACL approval + journal checkpoint')
     srv.add_argument('--witness-public-key',help='independently provisioned Ed25519 witness public key')
     srv.add_argument('--witness-origin-id',help='independent service identity; all three witness flags required')
@@ -163,6 +169,13 @@ def _main():
                 print(json.dumps({'accepted':True,'receipt_sha256':digest(raw),'status':b['status'],'observed':b['observed']}))
         return
     if a.cmd=='build-native':build();return
+    if a.cmd=='pilot-status':
+        from .pilot import probe
+        result,code=probe(a.origin,a.ca,a.client_cert,a.client_key,a.tls_spki_sha256,
+                          min_witness_events=a.min_witness_events)
+        print(canonical(result).decode('ascii'))
+        if code:raise SystemExit(code)
+        return
     if a.cmd=='health':
         u=urlsplit(a.origin)
         if u.scheme!='https' or u.hostname not in ('localhost','127.0.0.1','::1') or u.username or u.password or u.query or u.fragment or u.path not in ('','/'):
@@ -201,6 +214,10 @@ def _main():
             token=f.read(66).decode('ascii').rstrip('\n')
         token_digest(token)
     if a.cmd=='serve':
+        if a.pilot!=(a.monitor_spki_sha256 is not None):
+            p.error('--pilot and --monitor-spki-sha256 are required together')
+        if a.pilot and not (a.acl and a.client_ca and a.security_state and a.witness_approval and a.witness_public_key and a.witness_origin_id and a.resource_guard):
+            p.error('pilot requires ACL/2, mTLS, witnessed state and resource guard')
         if not a.acl and len(token)<32:p.error('set ARF_RELEASE_TOKEN or configure --acl')
         if a.acl and token:p.error('unset legacy token when using --acl')
         if a.bind!='127.0.0.1' and (not a.controlled_network or not a.acl):p.error('nonloopback binding requires --controlled-network and --acl; not public-ready')
@@ -213,7 +230,7 @@ def _main():
         if a.resource_guard:
             if values['max_pending'] is None:values['max_pending']=max(1,a.max_connections//2)
             config=GuardConfig(**{k:v for k,v in values.items() if v is not None})
-        with Server((a.bind,a.port),a.root,token if not a.acl else None,a.cert,a.tls_key,a.max_connections,access_file=a.acl,tcp_nodelay=a.tcp_nodelay,client_ca=a.client_ca,security_state_path=a.security_state,audit_capacity=a.audit_capacity,witness_approval=a.witness_approval,witness_public_key=a.witness_public_key,witness_origin_id=a.witness_origin_id,resource_config=config) as server:
+        with Server((a.bind,a.port),a.root,token if not a.acl else None,a.cert,a.tls_key,a.max_connections,access_file=a.acl,tcp_nodelay=a.tcp_nodelay,client_ca=a.client_ca,security_state_path=a.security_state,audit_capacity=a.audit_capacity,witness_approval=a.witness_approval,witness_public_key=a.witness_public_key,witness_origin_id=a.witness_origin_id,resource_config=config,pilot_monitor_pin=a.monitor_spki_sha256) as server:
             print(f'HTTPS alpha listening on {server.server_address[0]}:{server.server_address[1]}',flush=True)
             try:server.serve_forever()
             except KeyboardInterrupt:pass

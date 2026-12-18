@@ -1,0 +1,73 @@
+{
+  "artifact_sha256": "b039f678480cb474f1d8e3b9a25bef06de94c4be8e044d06bfe85878b2b7a6d0",
+  "chunk_max_bytes": 65536,
+  "per_direction_bytes_per_second": 2097152,
+  "per_received_chunk_delay_seconds": 0.004,
+  "results": [
+    {
+      "artifact_bytes": 4194304,
+      "body_bytes": 4195719,
+      "exact": true,
+      "mode": "whole",
+      "requests": 2,
+      "seconds": 2.428467355000066,
+      "trial": 0
+    },
+    {
+      "artifact_bytes": 4194304,
+      "body_bytes": 2098824,
+      "exact": true,
+      "mode": "whole-zstd",
+      "requests": 2,
+      "seconds": 1.2934544159999177,
+      "trial": 0
+    },
+    {
+      "artifact_bytes": 4194304,
+      "body_bytes": 2098824,
+      "exact": true,
+      "mode": "whole-zstd",
+      "requests": 2,
+      "seconds": 1.3127418510000552,
+      "trial": 1
+    },
+    {
+      "artifact_bytes": 4194304,
+      "body_bytes": 4195719,
+      "exact": true,
+      "mode": "whole",
+      "requests": 2,
+      "seconds": 2.427358500000082,
+      "trial": 1
+    },
+    {
+      "artifact_bytes": 4194304,
+      "body_bytes": 4195719,
+      "exact": true,
+      "mode": "whole",
+      "requests": 2,
+      "seconds": 2.3893529800000124,
+      "trial": 2
+    },
+    {
+      "artifact_bytes": 4194304,
+      "body_bytes": 2098824,
+      "exact": true,
+      "mode": "whole-zstd",
+      "requests": 2,
+      "seconds": 1.2495240329999433,
+      "trial": 2
+    }
+  ],
+  "scope": "local TLS-transparent byte relay; artificial per-chunk delay/rate, not WAN",
+  "summary": {
+    "whole": {
+      "median_body_bytes": 4195719,
+      "median_seconds": 2.427358500000082
+    },
+    "whole-zstd": {
+      "median_body_bytes": 2098824,
+      "median_seconds": 1.2934544159999177
+    }
+  }
+}
