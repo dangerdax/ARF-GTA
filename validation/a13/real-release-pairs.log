@@ -1,0 +1,7 @@
+real-arf-zip fast-loopback-known-nodelay passed 36
+real-arf-zip fast-loopback-unknown-nodelay passed 36
+real-arf-zip paced-80Mbps-40ms-nodelay passed 36
+real-arf-tar fast-loopback-known-nodelay passed 36
+real-arf-tar fast-loopback-unknown-nodelay passed 36
+real-arf-tar paced-80Mbps-40ms-nodelay passed 36
+Total exact verified trials: 216

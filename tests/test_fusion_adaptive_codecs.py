@@ -88,6 +88,20 @@ class AdaptiveCodecsTest(unittest.TestCase):
         self.assertEqual(stats['layout'],'whole-zstd')
         self.assertEqual({c['strategy'] for c in stats['decision']['candidate_estimates']},{'whole','whole-zstd'})
         self.assertEqual(out.read_bytes(),source.read_bytes())
+    def test_opt_in_route_trace_is_advisory_and_exact(self):
+        plain,stats=self.get('auto',tag='plain',link_mbps=30,rtt_ms=40)
+        out,trace=self.get('auto',tag='trace',link_mbps=30,rtt_ms=40,trace_components=True)
+        self.assertEqual(plain.read_bytes(),out.read_bytes())
+        self.assertEqual(out.read_bytes(),self.new)
+        self.assertEqual(stats['layout'],trace['layout'])
+        self.assertNotIn('route_features',stats['decision'])
+        features=trace['decision']['route_features']
+        self.assertEqual(features['authorized'],trace['layout'])
+        self.assertEqual(features['artifact_bytes'],len(self.new))
+        self.assertEqual(set(features['params'][:2]),{30,40})
+        self.assertIn(features['authorized'],[c['name'] for c in features['candidates']])
+        self.assertTrue(all(set(c)=={'name','wire','requests','raw_network','compressed','base_scan'} for c in features['candidates']))
+        with self.assertRaises(ValueError):self.get(tag='invalid',trace_components='yes')
     def test_invalid_hints_and_mode(self):
         for value in (float('nan'),float('inf'),0,-1):
             with self.assertRaises(ValueError):self.get(link_mbps=value,tag=str(value))

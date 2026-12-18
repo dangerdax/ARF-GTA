@@ -1,0 +1,218 @@
+{
+  "seed_start": 82000,
+  "seeds": 5,
+  "steps": 800,
+  "scenarios": {
+    "stable": {
+      "a12": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.03336827492818206,
+        "total_seconds": 1549.378951099977,
+        "total_wire": 9032138590,
+        "extra_raw_fraction": 0.0009773051196651716,
+        "recommendations": 95,
+        "probes": 19,
+        "harmful_over_10pct": 10
+      },
+      "a13-scalar": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 1544.3060404605449,
+        "total_wire": 7907477900,
+        "extra_raw_fraction": 0.0005275941296404864,
+        "recommendations": 214,
+        "probes": 21,
+        "harmful_over_10pct": 20
+      },
+      "a13-component": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 1544.3013538704708,
+        "total_wire": 7917082854,
+        "extra_raw_fraction": 0.0005024705996576061,
+        "recommendations": 212,
+        "probes": 20,
+        "harmful_over_10pct": 19
+      }
+    },
+    "reference-shift": {
+      "a12": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.3983609819507259,
+        "total_seconds": 4088.7068302420116,
+        "total_wire": 15375184586,
+        "extra_raw_fraction": 0.05843606109785261,
+        "recommendations": 362,
+        "probes": 20,
+        "harmful_over_10pct": 11
+      },
+      "a13-scalar": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 3984.4724079021285,
+        "total_wire": 18864845563,
+        "extra_raw_fraction": 0.09741353425595461,
+        "recommendations": 680,
+        "probes": 10,
+        "harmful_over_10pct": 14
+      },
+      "a13-component": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 3987.3645451666093,
+        "total_wire": 18795303998,
+        "extra_raw_fraction": 0.09668620820121743,
+        "recommendations": 671,
+        "probes": 10,
+        "harmful_over_10pct": 12
+      }
+    },
+    "cpu-shift": {
+      "a12": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.13750116350178554,
+        "total_seconds": 2190.562569853108,
+        "total_wire": 10008488691,
+        "extra_raw_fraction": 0.005213131288439472,
+        "recommendations": 68,
+        "probes": 16,
+        "harmful_over_10pct": 13
+      },
+      "a13-scalar": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.12695804389229903,
+        "total_seconds": 2190.003666409835,
+        "total_wire": 9333499351,
+        "extra_raw_fraction": 0.004338832818406599,
+        "recommendations": 136,
+        "probes": 10,
+        "harmful_over_10pct": 34
+      },
+      "a13-component": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.08720845264950805,
+        "total_seconds": 2183.4345293966576,
+        "total_wire": 10167285033,
+        "extra_raw_fraction": 0.010551042716893087,
+        "recommendations": 137,
+        "probes": 10,
+        "harmful_over_10pct": 10
+      }
+    },
+    "network-shift": {
+      "a12": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 3404.447669304862,
+        "total_wire": 7793812249,
+        "extra_raw_fraction": 0.0005644418697901861,
+        "recommendations": 267,
+        "probes": 19,
+        "harmful_over_10pct": 8
+      },
+      "a13-scalar": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.34853136825556263,
+        "total_seconds": 3440.6565532590503,
+        "total_wire": 8068245576,
+        "extra_raw_fraction": 0.002321413779077034,
+        "recommendations": 241,
+        "probes": 27,
+        "harmful_over_10pct": 33
+      },
+      "a13-component": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 3403.60114775029,
+        "total_wire": 7344937829,
+        "extra_raw_fraction": 0.0011087849794864935,
+        "recommendations": 338,
+        "probes": 53,
+        "harmful_over_10pct": 29
+      }
+    },
+    "mixed-cache": {
+      "a12": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.10758080823684701,
+        "total_seconds": 4023.779884235344,
+        "total_wire": 20512745643,
+        "extra_raw_fraction": 0.00723844104126967,
+        "recommendations": 86,
+        "probes": 30,
+        "harmful_over_10pct": 21
+      },
+      "a13-scalar": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 4002.5269242537543,
+        "total_wire": 21642145884,
+        "extra_raw_fraction": 0.0225907203609302,
+        "recommendations": 224,
+        "probes": 10,
+        "harmful_over_10pct": 10
+      },
+      "a13-component": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 4002.6882430465557,
+        "total_wire": 21590010684,
+        "extra_raw_fraction": 0.022051700544057893,
+        "recommendations": 220,
+        "probes": 10,
+        "harmful_over_10pct": 10
+      }
+    },
+    "transient": {
+      "a12": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.5241462703375053,
+        "total_seconds": 2902.8751081139153,
+        "total_wire": 13662818006,
+        "extra_raw_fraction": 0.041624654757997495,
+        "recommendations": 245,
+        "probes": 19,
+        "harmful_over_10pct": 88
+      },
+      "a13-scalar": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 2816.1095478146995,
+        "total_wire": 13439890759,
+        "extra_raw_fraction": 0.04839879458558169,
+        "recommendations": 435,
+        "probes": 16,
+        "harmful_over_10pct": 20
+      },
+      "a13-component": {
+        "cases": 3000,
+        "median_regret": 0.0,
+        "p95_regret": 0.0,
+        "total_seconds": 2819.1024975291916,
+        "total_wire": 13354117239,
+        "extra_raw_fraction": 0.04741395241590653,
+        "recommendations": 425,
+        "probes": 16,
+        "harmful_over_10pct": 21
+      }
+    }
+  },
+  "authority_invariant": "PASS"
+}

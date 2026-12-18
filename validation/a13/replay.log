@@ -1,0 +1,39 @@
+{
+  "static": {
+    "cases": 45,
+    "p95_regret": 1.0656807771000447,
+    "median_regret": 0.08883143069807109,
+    "total_seconds": 4.308060927,
+    "total_http_body_bytes": 5273430,
+    "recommendations": 0,
+    "harmful_over_10pct": 0
+  },
+  "a12": {
+    "cases": 45,
+    "p95_regret": 1.8035922617104942,
+    "median_regret": 0.21860092146324783,
+    "total_seconds": 4.441583447,
+    "total_http_body_bytes": 6752736,
+    "recommendations": 4,
+    "harmful_over_10pct": 3
+  },
+  "a13-component": {
+    "cases": 45,
+    "p95_regret": 1.8035922617104942,
+    "median_regret": 0.1485475620637653,
+    "total_seconds": 4.444804266,
+    "total_http_body_bytes": 18054013,
+    "recommendations": 17,
+    "harmful_over_10pct": 7
+  },
+  "a13-risk": {
+    "cases": 45,
+    "p95_regret": 1.430455623079185,
+    "median_regret": 0.21860092146324783,
+    "total_seconds": 4.417363215,
+    "total_http_body_bytes": 20665419,
+    "recommendations": 14,
+    "harmful_over_10pct": 6
+  }
+}
+Skipped []

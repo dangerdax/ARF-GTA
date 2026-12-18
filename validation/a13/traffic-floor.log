@@ -1,0 +1,6 @@
+stable oracle floor 0.000%; a12 0.108%; a13 0.044%; feasible True
+reference-shift oracle floor 4.797%; a12 6.133%; a13 10.019%; feasible True
+cpu-shift oracle floor 0.043%; a12 0.604%; a13 1.553%; feasible True
+network-shift oracle floor 0.000%; a12 0.077%; a13 0.097%; feasible True
+mixed-cache oracle floor 0.000%; a12 0.551%; a13 2.185%; feasible True
+transient oracle floor 1.053%; a12 4.527%; a13 5.141%; feasible True

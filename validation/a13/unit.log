@@ -1,0 +1,14 @@
+test_both_shift_directions (test_component_recovery.ComponentTests.test_both_shift_directions) ... ok
+test_bounded_models (test_component_recovery.ComponentTests.test_bounded_models) ... ok
+test_components_exact_nominal (test_component_recovery.ComponentTests.test_components_exact_nominal) ... ok
+test_feedback_identity_and_verified (test_component_recovery.ComponentTests.test_feedback_identity_and_verified) ... ok
+test_input_reject_and_finite_bound (test_component_recovery.ComponentTests.test_input_reject_and_finite_bound) ... ok
+test_learn_resource_components (test_component_recovery.ComponentTests.test_learn_resource_components) ... ok
+test_recovery_global_across_contexts (test_component_recovery.ComponentTests.test_recovery_global_across_contexts) ... ok
+test_risk_slack_stays_within_authority_budget (test_component_recovery.ComponentTests.test_risk_slack_stays_within_authority_budget) ... ok
+test_traffic_and_probe_budget (test_component_recovery.ComponentTests.test_traffic_and_probe_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.019s
+
+OK
