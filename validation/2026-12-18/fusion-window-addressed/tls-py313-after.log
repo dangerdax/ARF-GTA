@@ -1,0 +1,6 @@
+test_strict_certificate_verification (test_fusion_tls_fixture.TLSFixtureTest.test_strict_certificate_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.512s
+
+OK

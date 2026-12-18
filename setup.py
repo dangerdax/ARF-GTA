@@ -5,12 +5,12 @@ from setuptools.command.build_py import build_py
 class ReleaseModules(build_py):
     def find_package_modules(self,package,package_dir):
         return [m for m in super().find_package_modules(package,package_dir)
-                if m[1] not in {'bench','adaptive_bench','capacity','segment_capacity','segment_ablation','load','test_support'}]
+                if m[1] not in {'bench','adaptive_bench','capacity','segment_capacity','segment_ablation','verified_bench','load','test_support'}]
 
 setup(
     name="arf-gta-fusion",
-    version="0.1.0a7",
-    description="ARF-GTA Fusion controlled engineering release layer",
+    version="0.1.0a12",
+    description="Adaptive Relay Fabric controlled engineering release layer",
     packages=["fusion_release"],
     ext_modules=[Extension("fusion_release._gear",["evaluation/download_fusion/gear.c"],
                            extra_compile_args=["-O3","-Wall","-Wextra"])],

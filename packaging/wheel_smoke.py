@@ -34,9 +34,12 @@ def main(exe):
         src3=d/'source3';raw=bytearray(src2.read_bytes());raw[1024:2048]=b'X'*1024;src3.write_bytes(raw+b'B'*(8*1024**2))
         v3=json.loads(cli('publish',src3,'--root',d/'store','--project','smoke','--version',3,'--signing-key',d/'next.key','--segment-base-release',v2['release_id']).stdout)
         assert v3['segment_status']=='retained',v3
+        src4=d/'source4';raw=bytearray(src3.read_bytes());raw[2048:3072]=b'Y'*1024;src4.write_bytes(raw)
+        v4=json.loads(cli('publish',src4,'--root',d/'store','--project','smoke','--version',4,'--signing-key',d/'next.key','--window-base-release',v3['release_id']).stdout)
+        assert v4['segment_status']=='retained',v4
         for gen,name in ((1,'signer'),(2,'next')):
             cli('issue-trust','--root-key',d/'root.key','--project','smoke','--generation',gen,'--allow-key',d/(name+'.pub'),'--output',d/f'trust{gen}.json')
-        acl={'schema':'arf-acl/1','generation':1,'clients':[{'id':'smoke','token_sha256':token,'release_ids':[v1['release_id'],v2['release_id'],v3['release_id']],
+        acl={'schema':'arf-acl/1','generation':1,'clients':[{'id':'smoke','token_sha256':token,'release_ids':[v1['release_id'],v2['release_id'],v3['release_id'],v4['release_id']],
               'expires':int(time.time())+300,'concurrency':2,'requests_per_minute':2000}]}
         (d/'acl.json').write_text(json.dumps(acl));(d/'acl.json').chmod(0o600)
         server=subprocess.Popen([exe,'serve','--root',str(d/'store'),'--acl',str(d/'acl.json'),'--cert',cert,'--tls-key',tlskey,'--port','0','--tcp-nodelay'],
@@ -57,9 +60,13 @@ def main(exe):
             assert (d/'artifact').read_bytes()==src2.read_bytes()
             seg=json.loads(get(v3,2,'next',strategy='segmented-reference').stdout);assert seg['layout']=='segmented-reference';print('segmented:',json.dumps(seg))
             assert (d/'artifact').read_bytes()==src3.read_bytes()
+            # Damage a local dictionary window; signed raw fallback must restore it.
+            with (d/'artifact').open('r+b') as f:f.seek(4096);f.write(b'corrupt')
+            win=json.loads(get(v4,2,'next',strategy='window-reference').stdout);assert win['layout']=='window-reference';print('window:',json.dumps(win))
+            assert (d/'artifact').read_bytes()==src4.read_bytes()
             assert get(v1,1,'signer',check=False).returncode!=0
-            assert (d/'artifact').read_bytes()==src3.read_bytes()
-            print('PASS compiler-free installed CLI, compressed, signed reference and segmented delivery, passive learning, ACL, signed root policy, exact update, old-key rollback denial')
+            assert (d/'artifact').read_bytes()==src4.read_bytes()
+            print('PASS compiler-free installed CLI, compressed, signed reference segmented and window-addressed delivery, passive learning, ACL, signed root policy, exact update, old-key rollback denial')
         finally:
             server.terminate()
             try:server.wait(timeout=5)

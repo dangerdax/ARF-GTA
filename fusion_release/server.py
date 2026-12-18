@@ -100,7 +100,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.headers.get('Range') is not None:self.empty(416,{'Content-Range':f'bytes */{size}'});return
         elif kind=='pack-segments':
             try:
-                if m.get('schema')!='arf-release/4':raise KeyError('version')
+                if m.get('schema') not in ('arf-release/4','arf-release/5'):raise KeyError('version')
                 info=m['segments'];pin=info['sha256'];size=info['size'];base=info['base_release']
                 if not hex32(pin) or not hex32(base) or type(size) is not int or not 0<size<m['size']:raise ValueError('invalid segments')
                 # Target and base checked against the SAME admitted ACL snapshot.
@@ -112,7 +112,7 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError,TypeError):self.empty(503);return
         elif kind.startswith('pack-'):
             try:
-                if m.get('schema') not in ('arf-release/2','arf-release/3','arf-release/4'):raise KeyError('version')
+                if m.get('schema') not in ('arf-release/2','arf-release/3','arf-release/4','arf-release/5'):raise KeyError('version')
                 info=m['encodings'][kind[5:]];pin=info['sha256'];size=info['size']
                 if not hex32(pin) or type(size) is not int or not 0<size<m['size']:raise ValueError('invalid representation')
                 filename=kind

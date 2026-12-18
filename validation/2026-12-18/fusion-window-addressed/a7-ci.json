@@ -1,0 +1,35 @@
+{
+  "repo": "dangerdax/ARF-GTA",
+  "commit": "36f3508dd396d05f57c2112a9f3fc291af245783",
+  "run_id": 50275041582,
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "name": "linux (3.11)",
+      "id": 155066691974,
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "name": "linux (3.12)",
+      "id": 155066692347,
+      "status": "completed",
+      "conclusion": "success",
+      "failed_steps": []
+    },
+    {
+      "name": "linux (3.13)",
+      "id": 155066692603,
+      "status": "completed",
+      "conclusion": "failure",
+      "failed_steps": [
+        "Run python -m unittest discover -s tests -v"
+      ]
+    }
+  ],
+  "root_error": "ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Authority Key Identifier (_ssl.c:1035)",
+  "test_results_313": "144 tests, failures=2, errors=47; fixture TLS rejection cascades to test failure",
+  "source": "GitHub Actions job steps and job log",
+  "note": "a7 only; user requested a8 stay private. No remote mutation."
+}

@@ -54,7 +54,7 @@ def verify(envelope,public,release_id,pin,project,version,now=None):
         if type(e['signature']) is not str or len(e['signature'])!=128:raise IntegrityError('invalid signature encoding')
         public.verify(bytes.fromhex(e['signature']),raw)
         base={'schema','project','version','created','expires','size','sha256','key_id','layouts'}
-        if type(m) is not dict or m.get('schema') not in ('arf-release/1','arf-release/2','arf-release/3','arf-release/4') or set(m)!=(base|{'encodings','segments'} if m.get('schema')=='arf-release/4' else base|{'encodings','reference'} if m.get('schema')=='arf-release/3' else base|{'encodings'} if m.get('schema')=='arf-release/2' else base):
+        if type(m) is not dict or m.get('schema') not in ('arf-release/1','arf-release/2','arf-release/3','arf-release/4','arf-release/5') or set(m)!=(base|{'encodings','segments'} if m.get('schema') in ('arf-release/4','arf-release/5') else base|{'encodings','reference'} if m.get('schema')=='arf-release/3' else base|{'encodings'} if m.get('schema')=='arf-release/2' else base):
             raise IntegrityError('invalid metadata fields')
         if m['project']!=project or not PROJECT.fullmatch(project) or m['version']!=version or type(version) is not int or type(m['version']) is not int or not 1<=version<=2**63-1:
             raise IntegrityError('project/version mismatch')
@@ -80,7 +80,7 @@ def verify(envelope,public,release_id,pin,project,version,now=None):
                 offset+=n
                 if offset>m['size']:raise IntegrityError('chunk coverage overflow')
             if offset!=m['size']:raise IntegrityError('incomplete coverage')
-        if m['schema'] in ('arf-release/2','arf-release/3','arf-release/4'):
+        if m['schema'] in ('arf-release/2','arf-release/3','arf-release/4','arf-release/5'):
             enc=m['encodings']
             if type(enc) is not dict or not set(enc)<= {'fixed','cdc','whole'}:
                 raise IntegrityError('invalid encoding methods')
@@ -103,7 +103,7 @@ def verify(envelope,public,release_id,pin,project,version,now=None):
             # A reference is conditional, never a substitute for independent whole.
             if 'whole' in m['encodings'] and ref['size']>=m['encodings']['whole']['size']:
                 raise IntegrityError('reference is not smaller than independent whole encoding')
-        if m['schema']=='arf-release/4':
+        if m['schema'] in ('arf-release/4','arf-release/5'):
             from .segments import validate_segments
             validate_segments(m['segments'],m['size'],version,pin,m['encodings'])
             if m['segments']['base_release']==release_id:raise IntegrityError('self reference')

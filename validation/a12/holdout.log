@@ -1,0 +1,6 @@
+stable static: p95=11.4%, extra/raw=0.0%, harmful=0, recommendations=0 a11: p95=11.4%, extra/raw=0.0%, harmful=0, recommendations=0 a12: p95=1.6%, extra/raw=0.2%, harmful=53, recommendations=326
+reference-shift static: p95=126.5%, extra/raw=0.0%, harmful=0, recommendations=0 a11: p95=126.5%, extra/raw=0.0%, harmful=0, recommendations=0 a12: p95=35.7%, extra/raw=6.5%, harmful=31, recommendations=1600
+cpu-shift static: p95=15.8%, extra/raw=0.0%, harmful=0, recommendations=0 a11: p95=15.8%, extra/raw=0.0%, harmful=0, recommendations=0 a12: p95=13.8%, extra/raw=0.6%, harmful=54, recommendations=295
+network-shift static: p95=118.1%, extra/raw=0.0%, harmful=0, recommendations=0 a11: p95=118.1%, extra/raw=0.0%, harmful=0, recommendations=0 a12: p95=0.0%, extra/raw=0.1%, harmful=40, recommendations=959
+mixed-cache static: p95=15.3%, extra/raw=0.0%, harmful=0, recommendations=0 a11: p95=15.3%, extra/raw=0.0%, harmful=0, recommendations=0 a12: p95=10.2%, extra/raw=0.6%, harmful=61, recommendations=259
+transient static: p95=84.9%, extra/raw=0.0%, harmful=0, recommendations=0 a11: p95=84.9%, extra/raw=0.0%, harmful=0, recommendations=0 a12: p95=53.3%, extra/raw=4.9%, harmful=452, recommendations=1164

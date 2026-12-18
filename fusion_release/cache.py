@@ -120,6 +120,14 @@ class State:
                 if offset!=size:return None
             return layouts
         except (ValueError,TypeError,RecursionError,sqlite3.Error):return None
+    def older_base_hint(self,authority,target,size,base_pin,version):
+        """Advisory only: skip speculative existing-target scan, never final verification."""
+        try:
+            row=self.db.execute('SELECT version,digest FROM highest WHERE project=?',(authority,)).fetchone()
+            if row is None or not row[0]<version or row[1]!=base_pin:return False
+            hint=self.db.execute('SELECT size FROM prior_inventory WHERE singleton=1 AND authority=? AND target=?',(authority,str(Path(target).absolute()))).fetchone()
+            return hint is not None and hint[0]==size
+        except (ValueError,TypeError,sqlite3.Error):return False
     def check_release(self,project,version,pin):
         row=self.db.execute('SELECT version,digest FROM highest WHERE project=?',(project,)).fetchone()
         if row and (version<row[0] or (version==row[0] and pin!=row[1])):
