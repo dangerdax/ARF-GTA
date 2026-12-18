@@ -1,0 +1,77 @@
+{
+  "locks": {
+    "requirements-build.lock": "313ea64f03974a9e42840052b3ea6fbde26bf18abe6aabc11fdd1427c5f954fc",
+    "requirements-download.txt": "538422b6cf2a7abae2e5a2ed72934f5a066732934815ecdfb4b979db2eb46707",
+    "requirements-release.lock": "920fc62e5cdacdf0b07baafe1a10068220c090ada233d0f9a86e25f6592b8e0d",
+    "requirements-release.txt": "dc3b24514cd3536be5f5a38c3f88a6eb6353a815917261e7fd63a2cabaee5d46"
+  },
+  "manifest_sha256": "3dd13d4701842d49b79164e1dec2a920bd9d8da843dab5000f63955d999e40b1",
+  "schema": "arf-dependency-evidence/1",
+  "selected": [
+    {
+      "filename": "cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "group": "runtime",
+      "name": "cffi",
+      "sha256": "a931079504ecc49efed7744c476a5c343a92fabf66dec2db95edb1b2fdc770e2",
+      "size": 221824,
+      "version": "2.1.1"
+    },
+    {
+      "filename": "cryptography-50.0.0-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "group": "runtime",
+      "name": "cryptography",
+      "sha256": "82148ec5bddac30b51a5b3c1945075f896fa022cb93f8e4a01e9f6ee95292c5f",
+      "size": 4734462,
+      "version": "50.0.0"
+    },
+    {
+      "filename": "packaging-26.4-py3-none-any.whl",
+      "group": "build",
+      "name": "packaging",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+      "size": 140049,
+      "version": "26.4"
+    },
+    {
+      "filename": "pip-26.3-py3-none-any.whl",
+      "group": "build",
+      "name": "pip",
+      "sha256": "f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13",
+      "size": 1950951,
+      "version": "26.3"
+    },
+    {
+      "filename": "pycparser-3.0-py3-none-any.whl",
+      "group": "runtime",
+      "name": "pycparser",
+      "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+      "size": 48172,
+      "version": "3.0"
+    },
+    {
+      "filename": "setuptools-84.2.1-py3-none-any.whl",
+      "group": "build",
+      "name": "setuptools",
+      "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "size": 876263,
+      "version": "84.2.1"
+    },
+    {
+      "filename": "wheel-0.48.0-py3-none-any.whl",
+      "group": "build",
+      "name": "wheel",
+      "sha256": "3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab",
+      "size": 33320,
+      "version": "0.48.0"
+    },
+    {
+      "filename": "zstandard-0.25.0-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "group": "runtime",
+      "name": "zstandard",
+      "sha256": "8e735494da3db08694d26480f1493ad2cf86e99bdd53e8e9771b2752a5c0246a",
+      "size": 5547173,
+      "version": "0.25.0"
+    }
+  ],
+  "version": "0.1.0a22"
+}

@@ -1,3 +1,2 @@
-# Tested alpha dependency; native chunk helper also requires a Linux C compiler.
-cryptography==50.0.0
-zstandard==0.25.0
+# Qualified runtime lock (binary wheels + SHA-256).
+-r requirements-release.lock
