@@ -22,6 +22,8 @@ ZERO='0'*64
 # maximum-width SQLite integers fit comfortably within this record limit.
 MAX_EVENT_BYTES=512
 MAX_STATE_ROW_BYTES=4096
+CHECKPOINT_TABLE_SQL='CREATE TABLE security_checkpoint (id INTEGER PRIMARY KEY CHECK(id=1), mode TEXT NOT NULL, generation INTEGER NOT NULL, fingerprint TEXT, capacity INTEGER NOT NULL, seq INTEGER NOT NULL, head TEXT NOT NULL)'
+EVENT_TABLE_SQL='CREATE TABLE security_events (seq INTEGER PRIMARY KEY, event BLOB NOT NULL, digest TEXT NOT NULL)'
 
 # Exactly the bytes emitted by canonical() for the version-1 five-field
 # event. No escapes, optional whitespace, alternate key order, duplicate
@@ -77,6 +79,12 @@ def _bounded_read(db):
     finally:
         db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH,previous)
 
+def _verify_schema(db):
+    expected=[('table','security_checkpoint','security_checkpoint',CHECKPOINT_TABLE_SQL),
+              ('table','security_events','security_events',EVENT_TABLE_SQL)]
+    rows=db.execute('SELECT type,name,tbl_name,sql FROM sqlite_schema ORDER BY name LIMIT 3').fetchall()
+    if rows!=expected:raise ValueError('unexpected security state schema')
+
 def _checkpoint(db,expected_capacity):
     row=db.execute('SELECT mode,generation,fingerprint,capacity,seq,head FROM security_checkpoint WHERE id=1').fetchone()
     if row is None:raise ValueError('audit checkpoint missing')
@@ -118,6 +126,7 @@ def _verify_witnessed_db(db,expected_capacity,body):
     if not db.in_transaction:raise ValueError('witness verification requires a transaction')
     from .witness import _check_verified_lineage
     with _bounded_read(db):
+        _verify_schema(db)
         mode,generation,fp,capacity,seq,head=_checkpoint(db,expected_capacity)
         retained=min(capacity,seq);expected=seq-retained+1
         anchor_seq=body['checkpoint']['head']['sequence']
@@ -168,15 +177,18 @@ class SecurityState:
         self.witness=witness;self.capacity=capacity
         self.lock=threading.Lock();self.db=sqlite3.connect(Path(path).resolve().as_uri()+'?mode=rw',uri=True,timeout=15,check_same_thread=False)
         try:
+            self.db.execute('PRAGMA trusted_schema=OFF')
             self.db.execute('PRAGMA journal_mode=WAL')
             self.db.execute('PRAGMA synchronous=FULL')
             self.db.execute('BEGIN IMMEDIATE')
-            self.db.execute('CREATE TABLE IF NOT EXISTS security_checkpoint (id INTEGER PRIMARY KEY CHECK(id=1), mode TEXT NOT NULL, generation INTEGER NOT NULL, fingerprint TEXT, capacity INTEGER NOT NULL, seq INTEGER NOT NULL, head TEXT NOT NULL)')
-            self.db.execute('CREATE TABLE IF NOT EXISTS security_events (seq INTEGER PRIMARY KEY, event BLOB NOT NULL, digest TEXT NOT NULL)')
-            self.db.execute('INSERT OR IGNORE INTO security_checkpoint VALUES (1,?,?,?,?,?,?)',('mtls',0,None,capacity,0,ZERO))
             if self.witness is not None:
+                # Never initialize or repair a witnessed schema implicitly.
                 _verify_witnessed_db(self.db,self.capacity,self.witness)
-            else:_read(self.db,capacity)
+            else:
+                self.db.execute(CHECKPOINT_TABLE_SQL.replace('CREATE TABLE ', 'CREATE TABLE IF NOT EXISTS ',1))
+                self.db.execute(EVENT_TABLE_SQL.replace('CREATE TABLE ', 'CREATE TABLE IF NOT EXISTS ',1))
+                self.db.execute('INSERT OR IGNORE INTO security_checkpoint VALUES (1,?,?,?,?,?,?)',('mtls',0,None,capacity,0,ZERO))
+                _read(self.db,capacity)
             self.db.commit()
         except BaseException:
             self.db.close();raise

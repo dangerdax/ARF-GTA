@@ -24,6 +24,7 @@ def main(exe):
         env['PATH']=str(d/'no-compiler')
         def cli(*args,check=True):
             return subprocess.run([exe,*map(str,args)],cwd=d,env=env,capture_output=True,text=True,timeout=40,check=check)
+        assert cli('--version').stdout.strip()=='Adaptive Relay Fabric 0.1.0a23'
         cli('build-native')
         for name in ('root','signer','next'):
             cli('keygen','--private',d/(name+'.key'),'--public',d/(name+'.pub'))
@@ -174,10 +175,41 @@ def main(exe):
             try:server.wait(timeout=5)
             except subprocess.TimeoutExpired:server.kill();server.wait()
         # The pinned witness floor must not silently bootstrap an empty database.
-        wstate.unlink()
+        # The installed recovery CLI validates the complete logical state and
+        # creates a new private database without overwriting its source.
+        backup=d/'witness-backup.sqlite';restored=d/'witness-restored.sqlite'
+        recovery_args=['--acl',path,'--approval',approval,'--witness-public-key',d/'witness.pub','--origin-id','smoke-origin']
+        assert cli('security-backup','--security-state',wstate,'--output',backup,*recovery_args,check=False).returncode!=0
+        b=json.loads(cli('security-backup','--security-state',wstate,'--output',backup,*recovery_args,'--offline').stdout)
+        assert b['operation']=='backup' and not b['promoted']
+        assert b['file_sha256']==hashlib.sha256(backup.read_bytes()).hexdigest()
+        assert cli('security-backup','--security-state',wstate,'--output',backup,*recovery_args,'--offline',check=False).returncode!=0
+        r=json.loads(cli('security-restore','--backup',backup,'--output',restored,*recovery_args,'--offline').stdout)
+        assert r['operation']=='restore' and r['journal_head']==b['journal_head'] and not r['promoted']
+        assert cli('security-export','--security-state',wstate).stdout==cli('security-export','--security-state',restored).stdout
+        # Quarantine the entire source database set, never silently delete WAL.
+        for suffix in ('','-wal','-shm','-journal'):
+            old=Path(str(wstate)+suffix)
+            if old.exists():old.rename(d/('witness-quarantine.sqlite'+suffix))
+        print('PASS installed verified offline backup and restore, no-overwrite and exact logical equality')
         missing=subprocess.run([exe,'serve','--root',str(d/'store'),'--acl',str(path),'--cert',cert,'--tls-key',tlskey,'--port','0',
             '--client-ca',client_ca,'--security-state',str(wstate),*wargs],cwd=d,env=env,capture_output=True,text=True,timeout=15)
         assert missing.returncode!=0 and not wstate.exists()
+        cli('security-restore','--backup',backup,'--output',wstate,*recovery_args,'--offline')
+        server=subprocess.Popen([exe,'serve','--root',str(d/'store'),'--acl',str(path),'--cert',cert,'--tls-key',tlskey,'--port','0',
+            '--client-ca',client_ca,'--security-state',str(wstate),*wargs],cwd=d,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            ready=server.stdout.readline().strip();assert ready.startswith('HTTPS alpha listening on '),ready
+            origin='https://localhost:'+ready.rsplit(':',1)[1]
+            (d/'secure-artifact').unlink()
+            assert json.loads(secure('rotated').stdout)['layout']=='whole'
+            assert (d/'secure-artifact').read_bytes()==src4.read_bytes()
+            assert secure('enrolled',check=False).returncode==3
+        finally:
+            server.terminate()
+            try:server.wait(timeout=5)
+            except subprocess.TimeoutExpired:server.kill();server.wait()
+        print('PASS installed restored origin: exact authorized transfer, revoked peer denied')
         print('PASS installed offline witness enrollment, exact ACL enforcement, persisted floor and missing-state refusal')
         print('PASS installed resource guard handshake deadline, strict empty HTTP denial, readiness and exact transfer')
 if __name__=='__main__':main(sys.argv[1])

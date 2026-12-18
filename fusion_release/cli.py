@@ -38,7 +38,7 @@ def receipt_private(path):
         return private_from_pem(f.read(8192))
 
 def _main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a18');sub=p.add_subparsers(dest='cmd',required=True)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--version',action='version',version='Adaptive Relay Fabric 0.1.0a23');sub=p.add_subparsers(dest='cmd',required=True)
     sub.add_parser('build-native')
     health=sub.add_parser('health',help='local HTTPS readiness probe');health.add_argument('--origin',required=True);health.add_argument('--ca')
     health.add_argument('--client-cert');health.add_argument('--client-key');health.add_argument('--tls-spki-sha256')
@@ -74,6 +74,14 @@ def _main():
     wc=sub.add_parser('witness-check',help='verify stored journal lineage and report remaining continuation budget')
     for arg in ('security-state','approval','witness-public-key','origin-id'):
         wc.add_argument('--'+arg,required=True)
+    backup=sub.add_parser('security-backup',help='offline verified logical backup to a new private SQLite file')
+    restore=sub.add_parser('security-restore',help='offline verify and stage a backup to a new private SQLite file')
+    backup.add_argument('--security-state',required=True)
+    restore.add_argument('--backup',required=True)
+    for cmd in (backup,restore):
+        for arg in ('output','acl','approval','witness-public-key','origin-id'):
+            cmd.add_argument('--'+arg,required=True)
+        cmd.add_argument('--offline',action='store_true',required=True,help='confirm service and competing writers are stopped; no automatic promotion')
     audit=sub.add_parser('security-events',help='export and verify redacted local security journal');audit.add_argument('--security-state',required=True)
     get=sub.add_parser('get');get.add_argument('output');get.add_argument('--origin',required=True);get.add_argument('--ca');get.add_argument('--public-key',required=True);get.add_argument('--release-id',required=True);get.add_argument('--sha256',required=True);get.add_argument('--project',required=True);get.add_argument('--version',required=True,type=int);get.add_argument('--state',required=True);get.add_argument('--cache-mib',type=int,default=128);get.add_argument('--previous');get.add_argument('--whole',action='store_true');get.add_argument('--strategy',choices=STRATEGIES,default='auto');get.add_argument('--no-reference',action='store_true',help='exclude conditional reference patches from auto selection');get.add_argument('--link-mbps',type=float,default=100.0);get.add_argument('--rtt-ms',type=float,default=20.0);get.add_argument('--learn',action='store_true',help='use and update local verified-transfer measurements; no network probes');get.add_argument('--root-public-key');get.add_argument('--trust-policy');get.add_argument('--policy-generation',type=int);get.add_argument('--token-file',help='private 256-bit bearer credential file')
     get.add_argument('--client-cert');get.add_argument('--client-key')
@@ -94,6 +102,13 @@ def _main():
     accept.add_argument('receipt',help='receipt JSON or get result containing receipt')
     accept.add_argument('--ledger',required=True);accept.add_argument('--receiver-public-key',required=True);accept.add_argument('--verifier-public-key',required=True)
     a=p.parse_args()
+    if a.cmd in ('security-backup','security-restore'):
+        from .state_recovery import verified_state_copy
+        restore=a.cmd=='security-restore'
+        result=verified_state_copy(a.backup if restore else a.security_state,a.output,
+                                   a.acl,a.approval,a.witness_public_key,a.origin_id,
+                                   restore=restore,offline=a.offline)
+        print(canonical(result).decode('ascii'));return
     if a.cmd=='security-state-init':
         from .security_state import SecurityState
         from .access import AccessPolicy
