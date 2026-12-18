@@ -205,7 +205,7 @@ class SecurityState:
     def _verify_transaction(self):
         # Validate within the same SQLite transaction as the protected operation.
         if self.witness is not None:
-            _verify_witnessed_db(self.db,self.capacity,self.witness)
+            return _verify_witnessed_db(self.db,self.capacity,self.witness)
     def _room(self):
         if self.witness is None:return True
         seq,capacity=self.db.execute('SELECT seq,capacity FROM security_checkpoint WHERE id=1').fetchone()
@@ -216,13 +216,15 @@ class SecurityState:
             raise ValueError('ACL not approved by independent witness')
         with self.lock,self.db:
             self.db.execute('BEGIN IMMEDIATE')
-            self._verify_transaction()
+            budget=self._verify_transaction()
             mode,old,fp=self.db.execute('SELECT mode,generation,fingerprint FROM security_checkpoint WHERE id=1').fetchone()
             if mode!='mtls' or generation<old or (generation==old and fp!=fingerprint):raise ValueError('persisted ACL rollback or conflict')
             if generation>old:
                 if not self._room():raise ValueError('witness continuation budget exhausted')
                 self.db.execute('UPDATE security_checkpoint SET generation=?,fingerprint=? WHERE id=1',(generation,fingerprint))
                 self._append('ACL_ADVANCED',generation)
+                if budget is not None:budget-=1
+            return budget
     def record(self,code):
         if code not in CODES:raise ValueError('unknown security event')
         with self.lock,self.db:

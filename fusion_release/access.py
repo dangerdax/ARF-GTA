@@ -80,7 +80,7 @@ class AccessPolicy:
         self.require_mtls=require_mtls;self.security_state=security_state
         self.path=Path(path);self.lock=threading.Lock();self.generation=0;self.fingerprint=None;self.counters={}
         with self.lock:self._load()
-    def _load(self):
+    def _load(self,*,with_budget=False):
         # The config directory is trusted. Read a single inode, never a symlink.
         fd=os.open(self.path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)|getattr(os,'O_NONBLOCK',0))
         with os.fdopen(fd,'rb') as f:
@@ -91,13 +91,13 @@ class AccessPolicy:
         generation,fp,grants=parse_acl(raw,self.require_mtls)
         if generation<self.generation or (generation==self.generation and fp!=self.fingerprint):
             raise ValueError('access configuration rollback or conflict')
-        if self.security_state is not None:self.security_state.accept_policy(generation,fp)
+        remaining=self.security_state.accept_policy(generation,fp) if self.security_state is not None else None
         self.generation=generation;self.fingerprint=fp
         active={g.identity for g in grants.values()}
         self.counters={k:v for k,v in self.counters.items() if k in active or v[0]>0}
-        return grants
+        return (grants,remaining) if with_budget else grants
     def check(self):
-        with self.lock:self._load()
+        with self.lock:return self._load(with_budget=True)[1]
     @contextmanager
     def admit(self,auth,release_id,peer_pin=None):
         if not isinstance(auth,str) or not auth.startswith('Bearer '):raise AccessDenied(401)

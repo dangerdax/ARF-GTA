@@ -24,7 +24,7 @@ def main(exe):
         env['PATH']=str(d/'no-compiler')
         def cli(*args,check=True):
             return subprocess.run([exe,*map(str,args)],cwd=d,env=env,capture_output=True,text=True,timeout=40,check=check)
-        assert cli('--version').stdout.strip()=='Adaptive Relay Fabric 0.1.0a23'
+        assert cli('--version').stdout.strip()=='Adaptive Relay Fabric 0.1.0a24'
         cli('build-native')
         for name in ('root','signer','next'):
             cli('keygen','--private',d/(name+'.key'),'--public',d/(name+'.pub'))
@@ -98,7 +98,7 @@ def main(exe):
             except subprocess.TimeoutExpired:server.kill();server.wait()
         # Separate installed hardened-origin mode, with trusted client CA and
         # actual certificate-bound grant rather than bearer alone.
-        client_ca,clients=client_tls_fixture(d/'client-ca',['enrolled','rotated'])
+        client_ca,clients=client_tls_fixture(d/'client-ca',['enrolled','rotated','monitor'])
         old_pin=cli('tls-spki',clients['enrolled'][0]).stdout.strip()
         new_pin=cli('tls-spki',clients['rotated'][0]).stdout.strip()
         acl2={'schema':'arf-acl/2','generation':1,'clients':[dict(acl['clients'][0],client_spki_sha256=[old_pin])]}
@@ -139,7 +139,8 @@ def main(exe):
         wexport.write_text(cli('security-export','--security-state',wstate).stdout)
         cli('witness-sign','--export',wexport,'--acl',path,'--witness-key',d/'witness.key',
             '--origin-id','smoke-origin','--output',approval,'--enroll')
-        wargs=['--witness-approval',str(approval),'--witness-public-key',str(d/'witness.pub'),'--witness-origin-id','smoke-origin','--resource-guard','--pending-connections','2','--handshake-seconds','1','--header-seconds','2','--response-seconds','30','--max-requests-per-connection','2']
+        monitor_pin=cli('tls-spki',clients['monitor'][0]).stdout.strip()
+        wargs=['--pilot','--monitor-spki-sha256',monitor_pin,'--witness-approval',str(approval),'--witness-public-key',str(d/'witness.pub'),'--witness-origin-id','smoke-origin','--resource-guard','--pending-connections','2','--handshake-seconds','1','--header-seconds','2','--response-seconds','30','--max-requests-per-connection','2']
         inspect=lambda:json.loads(cli('witness-check','--security-state',wstate,'--approval',approval,
             '--witness-public-key',d/'witness.pub','--origin-id','smoke-origin').stdout)
         assert inspect()['installed'] is True and inspect()['remaining_events']==2048
@@ -148,6 +149,15 @@ def main(exe):
         try:
             ready=server.stdout.readline().strip();assert ready.startswith('HTTPS alpha listening on '),ready
             origin='https://localhost:'+ready.rsplit(':',1)[1]
+            status_args=['pilot-status','--origin',origin,'--ca',ca]
+            observed=json.loads(cli(*status_args,*credential('monitor')).stdout)
+            assert observed['ready'] and observed['remaining_witness_events']==2048
+            assert cli(*status_args,*credential('rotated'),check=False).returncode==4
+            # Healthy service with insufficient budget for the caller's
+            # requested margin is separately actionable, not an outage.
+            assert cli(*status_args,*credential('monitor'),'--min-witness-events','2049',check=False).returncode==5
+            assert secure('monitor',check=False).returncode==3
+            print('PASS installed strict pilot, dedicated monitor, verified budget and data-plane separation')
             # Exercise the installed guarded server with a bounded incomplete TLS
             # connection and ambiguous framing. No external traffic.
             context=ssl.create_default_context(cafile=ca);context.load_cert_chain(*clients['rotated'])
@@ -205,6 +215,7 @@ def main(exe):
             assert json.loads(secure('rotated').stdout)['layout']=='whole'
             assert (d/'secure-artifact').read_bytes()==src4.read_bytes()
             assert secure('enrolled',check=False).returncode==3
+            assert json.loads(cli('pilot-status','--origin',origin,'--ca',ca,*credential('monitor')).stdout)['ready']
         finally:
             server.terminate()
             try:server.wait(timeout=5)
