@@ -1,0 +1,118 @@
+{
+  "boundary": "ALG_INPROCESS: representative missing-chunk cache operations + mandatory chunk hash only; no socket, decode, file write or final SHA; not full transfer",
+  "seed": 73991,
+  "mib": 64,
+  "rounds": 7,
+  "fixture_inventory_sha256": "de84fff84ec9e389aa6e72ea2228632c3d22b01b66970734705e24ca9332b318",
+  "summary": {
+    "v4-disabled-cache-work": {
+      "cpu_ns": 142540820,
+      "wall_ns": 143497194
+    },
+    "v5-skip-disabled-cache-work": {
+      "cpu_ns": 61671292,
+      "wall_ns": 63490281
+    }
+  },
+  "cpu_ratio": 0.43265705921994835,
+  "trials": [
+    {
+      "trial": 0,
+      "mode": "v4-disabled-cache-work",
+      "cpu_ns": 178574204,
+      "wall_ns": 186484383,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 0,
+      "mode": "v5-skip-disabled-cache-work",
+      "cpu_ns": 54397320,
+      "wall_ns": 54397230,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 1,
+      "mode": "v4-disabled-cache-work",
+      "cpu_ns": 108830593,
+      "wall_ns": 108941913,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 1,
+      "mode": "v5-skip-disabled-cache-work",
+      "cpu_ns": 56588924,
+      "wall_ns": 56612763,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 2,
+      "mode": "v5-skip-disabled-cache-work",
+      "cpu_ns": 66334717,
+      "wall_ns": 66328363,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 2,
+      "mode": "v4-disabled-cache-work",
+      "cpu_ns": 106649085,
+      "wall_ns": 106799831,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 3,
+      "mode": "v5-skip-disabled-cache-work",
+      "cpu_ns": 69904598,
+      "wall_ns": 69920363,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 3,
+      "mode": "v4-disabled-cache-work",
+      "cpu_ns": 160673810,
+      "wall_ns": 161543234,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 4,
+      "mode": "v4-disabled-cache-work",
+      "cpu_ns": 142540820,
+      "wall_ns": 143497194,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 4,
+      "mode": "v5-skip-disabled-cache-work",
+      "cpu_ns": 52281724,
+      "wall_ns": 52295655,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 5,
+      "mode": "v4-disabled-cache-work",
+      "cpu_ns": 115641041,
+      "wall_ns": 115680856,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 5,
+      "mode": "v5-skip-disabled-cache-work",
+      "cpu_ns": 61671292,
+      "wall_ns": 63490281,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 6,
+      "mode": "v5-skip-disabled-cache-work",
+      "cpu_ns": 67412197,
+      "wall_ns": 67408533,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 6,
+      "mode": "v4-disabled-cache-work",
+      "cpu_ns": 173208856,
+      "wall_ns": 173223769,
+      "oracle": "PASS"
+    }
+  ]
+}

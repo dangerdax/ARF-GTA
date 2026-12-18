@@ -1,0 +1,217 @@
+{
+  "boundary": "RESEARCH_OFFLINE: bounded <=8 MiB in-memory exact-base signed reference-patch prototype, not served over HTTPS or integrated with release authorization/freshness. CPU fields are descriptive only.",
+  "seed": 62831,
+  "size_mib": 4,
+  "trials": [
+    {
+      "case": "sparse-random-update",
+      "base_sha256": "272bef7a55f393ef1ac5be6d4b65b0ab6d353d233b5c253738798927b5e950ca",
+      "target_sha256": "aa3d7eab82f532c465769b44553dc3541123212b660bd91d1ba5add4b9015e68",
+      "target_bytes": 4194304,
+      "patch_bytes": 49582,
+      "signed_patch_bundle_bytes": 50003,
+      "guarded_payload_bytes": 3145728,
+      "publisher_cpu_ns": 155630427,
+      "decoder_cpu_ns": 24391221,
+      "oracle": "PASS"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "base_sha256": "d062add9d1a1ed8e453ace209e092bad7ed1583fd146b902da9b0587659eafaf",
+      "target_sha256": "a38fcf5c8c4e67eeb9c554170e1864570fb3082260294eb5ca09bfb29b0e017a",
+      "target_bytes": 4202496,
+      "patch_bytes": 8479,
+      "signed_patch_bundle_bytes": 8899,
+      "guarded_payload_bytes": 626384,
+      "publisher_cpu_ns": 150224369,
+      "decoder_cpu_ns": 12162091,
+      "oracle": "PASS"
+    },
+    {
+      "case": "unrelated-compressible",
+      "base_sha256": "272bef7a55f393ef1ac5be6d4b65b0ab6d353d233b5c253738798927b5e950ca",
+      "target_sha256": "229fac0ee92c0dbe00b99317fa577da91674fb763e4faffec738811e17414bb4",
+      "target_bytes": 4194304,
+      "patch_bytes": 5380,
+      "signed_patch_bundle_bytes": 5800,
+      "guarded_payload_bytes": 453,
+      "publisher_cpu_ns": 112222050,
+      "decoder_cpu_ns": 11168435,
+      "oracle": "PASS"
+    },
+    {
+      "case": "real-arf-tar",
+      "base_sha256": "8c5c62c5a213fc7a1aa54288e01c1dc8e8702901568c9578f0553339e02ca418",
+      "target_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+      "target_bytes": 6041600,
+      "patch_bytes": 23493,
+      "signed_patch_bundle_bytes": 23914,
+      "guarded_payload_bytes": 708007,
+      "publisher_cpu_ns": 126116663,
+      "decoder_cpu_ns": 15387981,
+      "oracle": "PASS"
+    }
+  ],
+  "negative_tests": [
+    {
+      "case": "sparse-random-update",
+      "scenario": "wrong-base",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "sparse-random-update",
+      "scenario": "tampered-patch",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "sparse-random-update",
+      "scenario": "wrong-signer",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "sparse-random-update",
+      "scenario": "tampered-metadata",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "sparse-random-update",
+      "scenario": "signed-trailing-data",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "sparse-random-update",
+      "scenario": "signed-oversize",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "sparse-random-update",
+      "scenario": "wrong-target-pin",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "sparse-random-update",
+      "scenario": "signed-false-target",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "scenario": "wrong-base",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "scenario": "tampered-patch",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "scenario": "wrong-signer",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "scenario": "tampered-metadata",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "scenario": "signed-trailing-data",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "scenario": "signed-oversize",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "scenario": "wrong-target-pin",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "scenario": "signed-false-target",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "unrelated-compressible",
+      "scenario": "wrong-base",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "unrelated-compressible",
+      "scenario": "tampered-patch",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "unrelated-compressible",
+      "scenario": "wrong-signer",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "unrelated-compressible",
+      "scenario": "tampered-metadata",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "unrelated-compressible",
+      "scenario": "signed-trailing-data",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "unrelated-compressible",
+      "scenario": "signed-oversize",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "unrelated-compressible",
+      "scenario": "wrong-target-pin",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "unrelated-compressible",
+      "scenario": "signed-false-target",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "real-arf-tar",
+      "scenario": "wrong-base",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "real-arf-tar",
+      "scenario": "tampered-patch",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "real-arf-tar",
+      "scenario": "wrong-signer",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "real-arf-tar",
+      "scenario": "tampered-metadata",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "real-arf-tar",
+      "scenario": "signed-trailing-data",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "real-arf-tar",
+      "scenario": "signed-oversize",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "real-arf-tar",
+      "scenario": "wrong-target-pin",
+      "oracle": "DENIED"
+    },
+    {
+      "case": "real-arf-tar",
+      "scenario": "signed-false-target",
+      "oracle": "DENIED"
+    }
+  ]
+}

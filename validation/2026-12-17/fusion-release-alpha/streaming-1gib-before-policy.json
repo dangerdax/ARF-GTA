@@ -1,0 +1,68 @@
+{
+  "boundary": "separate Linux processes, actual HTTPS loopback, no WAN shaping",
+  "size_mib": 1024,
+  "seed": 71933,
+  "notes": "Pseudo-random file, four 16 KiB in-place edits. Direct control is signed raw HTTPS, not equal optimized delta/Zstd. Counts are application HTTP response-body bytes (including manifest), not TLS/TCP wire. Peak RSS Linux ru_maxrss for each process; CPU and wall include client verification and previous-artifact scanning. Server CPU aggregate across requests. Full independent byte comparison via cmp; cache quota disabled for capacity run.",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "result": {
+    "first_publication": {
+      "release_id": "eb4325578463b5bb9e20b8099843dec2952b221ecae907be5fd70fc17d05f144",
+      "sha256": "35a098af4372cfeb29f40f03e6d41cf0d29765177082579272c9cbe04ff29694",
+      "size": 1073741824,
+      "project": "capacity-test",
+      "version": 1,
+      "cpu_ns": 5175556093,
+      "wall_ns": 5414123204,
+      "peak_rss_kib": 58336
+    },
+    "cold": {
+      "layout": "cdc",
+      "artifact_bytes": 1073741824,
+      "http_body_bytes": 1073900656,
+      "requests": 149,
+      "reused_bytes": 0,
+      "downloaded_bytes": 1073741824,
+      "cpu_ns": 6192218307,
+      "wall_ns": 11621100120,
+      "peak_rss_kib": 61336
+    },
+    "second_publication": {
+      "release_id": "40c40506021a0484bed9f3015e9d384d0e167a592ebf17a8ab1024aa99c9780c",
+      "sha256": "bb3a3855ab25621b1bf862e4acd4139d5a79b8fc192360598705ad3364439401",
+      "size": 1073741824,
+      "project": "capacity-test",
+      "version": 2,
+      "cpu_ns": 4991427212,
+      "wall_ns": 5183071893,
+      "peak_rss_kib": 58344
+    },
+    "delta": {
+      "layout": "fixed",
+      "artifact_bytes": 1073741824,
+      "http_body_bytes": 4353136,
+      "requests": 5,
+      "reused_bytes": 1069547520,
+      "downloaded_bytes": 4194304,
+      "cpu_ns": 11191463712,
+      "wall_ns": 14754061624,
+      "peak_rss_kib": 68896
+    },
+    "whole_control": {
+      "layout": "whole",
+      "artifact_bytes": 1073741824,
+      "http_body_bytes": 1073900656,
+      "requests": 2,
+      "reused_bytes": 0,
+      "downloaded_bytes": 1073741824,
+      "cpu_ns": 1784637223,
+      "wall_ns": 1944269015,
+      "peak_rss_kib": 33148
+    },
+    "response_body_reduction_pct": 99.59464257930391,
+    "server": {
+      "peak_rss_kib": 31800,
+      "cpu_ns": 2361547546
+    }
+  }
+}

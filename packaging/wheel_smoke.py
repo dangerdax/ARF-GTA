@@ -1,0 +1,67 @@
+"""Exercise the installed CLI outside the repo; generate ephemeral test credentials."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import random
+import subprocess
+import sys
+import tempfile
+import time
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from fusion_release.test_support import tls_fixture
+
+def main(exe):
+    exe=str(Path(exe).resolve())
+    with tempfile.TemporaryDirectory(prefix='fusion-wheel-smoke-') as tmp:
+        d=Path(tmp)
+        ca,cert,tlskey=tls_fixture(d/'tls')
+        # CLI process sees no checkout, compiler, or inherited PYTHONPATH.
+        env={k:v for k,v in os.environ.items() if k not in ('PYTHONPATH','ARF_RELEASE_TOKEN','PYTHONHOME')}
+        env['PATH']=str(d/'no-compiler')
+        def cli(*args,check=True):
+            return subprocess.run([exe,*map(str,args)],cwd=d,env=env,capture_output=True,text=True,timeout=40,check=check)
+        cli('build-native')
+        for name in ('root','signer','next'):
+            cli('keygen','--private',d/(name+'.key'),'--public',d/(name+'.pub'))
+        token=cli('token-new','--output',d/'credential').stdout.strip()
+        assert len(token)==64 and (d/'credential').stat().st_mode&0o077==0
+        src1=d/'source1';src1.write_bytes(random.Random(12).randbytes(2*1024**2)+b'A'*(2*1024**2))
+        src2=d/'source2';src2.write_bytes(src1.read_bytes()+b'update')
+        v1=json.loads(cli('publish',src1,'--root',d/'store','--project','smoke','--version',1,'--signing-key',d/'signer.key','--compress').stdout)
+        v2=json.loads(cli('publish',src2,'--root',d/'store','--project','smoke','--version',2,'--signing-key',d/'next.key','--reference-base',src1).stdout)
+        assert v2['reference_status']=='retained',v2
+        src3=d/'source3';raw=bytearray(src2.read_bytes());raw[1024:2048]=b'X'*1024;src3.write_bytes(raw+b'B'*(8*1024**2))
+        v3=json.loads(cli('publish',src3,'--root',d/'store','--project','smoke','--version',3,'--signing-key',d/'next.key','--segment-base-release',v2['release_id']).stdout)
+        assert v3['segment_status']=='retained',v3
+        for gen,name in ((1,'signer'),(2,'next')):
+            cli('issue-trust','--root-key',d/'root.key','--project','smoke','--generation',gen,'--allow-key',d/(name+'.pub'),'--output',d/f'trust{gen}.json')
+        acl={'schema':'arf-acl/1','generation':1,'clients':[{'id':'smoke','token_sha256':token,'release_ids':[v1['release_id'],v2['release_id'],v3['release_id']],
+              'expires':int(time.time())+300,'concurrency':2,'requests_per_minute':2000}]}
+        (d/'acl.json').write_text(json.dumps(acl));(d/'acl.json').chmod(0o600)
+        server=subprocess.Popen([exe,'serve','--root',str(d/'store'),'--acl',str(d/'acl.json'),'--cert',cert,'--tls-key',tlskey,'--port','0','--tcp-nodelay'],
+                                cwd=d,env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+        try:
+            ready=server.stdout.readline().strip()
+            assert ready.startswith('HTTPS alpha listening on '),ready
+            origin='https://localhost:'+ready.rsplit(':',1)[1]
+            assert cli('health','--origin',origin,'--ca',ca).stdout.strip()=='ready'
+            def get(info,gen,name,check=True,strategy="auto"):
+                return cli('get',d/'artifact','--origin',origin,'--ca',ca,'--token-file',d/'credential',
+                    '--public-key',d/(name+'.pub'),'--root-public-key',d/'root.pub','--trust-policy',d/f'trust{gen}.json','--policy-generation',gen,
+                    '--release-id',info['release_id'],'--sha256',info['sha256'],'--project','smoke','--version',info['version'],
+                    '--state',d/'state','--cache-mib',0,'--learn','--strategy',strategy,check=check)
+            cold=json.loads(get(v1,1,'signer').stdout);assert cold['layout']=='whole-zstd',cold;assert cold['decision']['learning_profile']['persisted'];print('cold:',json.dumps(cold))
+            assert (d/'artifact').read_bytes()==src1.read_bytes()
+            updated=json.loads(get(v2,2,'next',strategy='reference-zstd').stdout);assert updated['layout']=='reference-zstd';assert updated['decision']['learning_profile']['source']=='verified-prior-transfer';print('updated:',json.dumps(updated))
+            assert (d/'artifact').read_bytes()==src2.read_bytes()
+            seg=json.loads(get(v3,2,'next',strategy='segmented-reference').stdout);assert seg['layout']=='segmented-reference';print('segmented:',json.dumps(seg))
+            assert (d/'artifact').read_bytes()==src3.read_bytes()
+            assert get(v1,1,'signer',check=False).returncode!=0
+            assert (d/'artifact').read_bytes()==src3.read_bytes()
+            print('PASS compiler-free installed CLI, compressed, signed reference and segmented delivery, passive learning, ACL, signed root policy, exact update, old-key rollback denial')
+        finally:
+            server.terminate()
+            try:server.wait(timeout=5)
+            except subprocess.TimeoutExpired:server.kill();server.wait()
+if __name__=='__main__':main(sys.argv[1])

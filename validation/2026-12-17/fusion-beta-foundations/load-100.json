@@ -1,0 +1,622 @@
+{
+  "boundary": "separate HTTPS service process; loopback; concurrent threads, distinct credentials and client state, exact cmp oracle; short smoke",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "result": {
+    "clients": 100,
+    "artifact_bytes": 1048576,
+    "pass_count": 100,
+    "fail_count": 0,
+    "wall_seconds": 1.885884313,
+    "p50_s": 1.401370491,
+    "p95_s": 1.813897494,
+    "p99_s": 1.82527827,
+    "http_response_body_bytes": 104935200,
+    "server": {
+      "peak_rss_kib": 114972,
+      "cpu_ns": 1715009146
+    },
+    "results": [
+      {
+        "i": 0,
+        "wall_ns": 1170686633,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 1,
+        "wall_ns": 1414075976,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 2,
+        "wall_ns": 1328784572,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 3,
+        "wall_ns": 1802518651,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 4,
+        "wall_ns": 1373068102,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 5,
+        "wall_ns": 1574814114,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 6,
+        "wall_ns": 1071778840,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 7,
+        "wall_ns": 642249893,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 8,
+        "wall_ns": 1779076527,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 9,
+        "wall_ns": 1822735270,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 10,
+        "wall_ns": 1825278270,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 11,
+        "wall_ns": 1606211512,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 12,
+        "wall_ns": 650937385,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 13,
+        "wall_ns": 1748265689,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 14,
+        "wall_ns": 1235853182,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 15,
+        "wall_ns": 1790547259,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 16,
+        "wall_ns": 1135401418,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 17,
+        "wall_ns": 1841104850,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 18,
+        "wall_ns": 1573459611,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 19,
+        "wall_ns": 691697445,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 20,
+        "wall_ns": 686507259,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 21,
+        "wall_ns": 787344217,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 22,
+        "wall_ns": 810143607,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 23,
+        "wall_ns": 1815917983,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 24,
+        "wall_ns": 1013399852,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 25,
+        "wall_ns": 1819085617,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 26,
+        "wall_ns": 1196244373,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 27,
+        "wall_ns": 1313152285,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 28,
+        "wall_ns": 1118339860,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 29,
+        "wall_ns": 781299553,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 30,
+        "wall_ns": 1578293422,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 31,
+        "wall_ns": 1383234807,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 32,
+        "wall_ns": 1773220596,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 33,
+        "wall_ns": 961819070,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 34,
+        "wall_ns": 1813897494,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 35,
+        "wall_ns": 1796047852,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 36,
+        "wall_ns": 1813508908,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 37,
+        "wall_ns": 1553748649,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 38,
+        "wall_ns": 1766088556,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 39,
+        "wall_ns": 1757797982,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 40,
+        "wall_ns": 1642420899,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 41,
+        "wall_ns": 1328609478,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 42,
+        "wall_ns": 977290609,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 43,
+        "wall_ns": 1595777613,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 44,
+        "wall_ns": 1746354185,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 45,
+        "wall_ns": 734935021,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 46,
+        "wall_ns": 1280945611,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 47,
+        "wall_ns": 760501501,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 48,
+        "wall_ns": 1710091306,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 49,
+        "wall_ns": 1313980441,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 50,
+        "wall_ns": 1798049543,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 51,
+        "wall_ns": 1185608087,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 52,
+        "wall_ns": 1328551601,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 53,
+        "wall_ns": 1372345081,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 54,
+        "wall_ns": 1602218737,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 55,
+        "wall_ns": 1036139015,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 56,
+        "wall_ns": 1544956485,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 57,
+        "wall_ns": 1322967670,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 58,
+        "wall_ns": 1607006351,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 59,
+        "wall_ns": 1765896421,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 60,
+        "wall_ns": 824942230,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 61,
+        "wall_ns": 1194533198,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 62,
+        "wall_ns": 1528685395,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 63,
+        "wall_ns": 1245511940,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 64,
+        "wall_ns": 1355390079,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 65,
+        "wall_ns": 1523079977,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 66,
+        "wall_ns": 1734933614,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 67,
+        "wall_ns": 1753978293,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 68,
+        "wall_ns": 1653561888,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 69,
+        "wall_ns": 1656296690,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 70,
+        "wall_ns": 986478829,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 71,
+        "wall_ns": 1401370491,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 72,
+        "wall_ns": 1232506076,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 73,
+        "wall_ns": 835548238,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 74,
+        "wall_ns": 880148436,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 75,
+        "wall_ns": 1218525783,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 76,
+        "wall_ns": 1549855767,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 77,
+        "wall_ns": 1773015873,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 78,
+        "wall_ns": 611878753,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 79,
+        "wall_ns": 817325092,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 80,
+        "wall_ns": 1755580126,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 81,
+        "wall_ns": 1719673618,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 82,
+        "wall_ns": 1791543260,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 83,
+        "wall_ns": 1488643053,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 84,
+        "wall_ns": 1590965683,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 85,
+        "wall_ns": 1797414996,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 86,
+        "wall_ns": 841318969,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 87,
+        "wall_ns": 1675244489,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 88,
+        "wall_ns": 1318666140,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 89,
+        "wall_ns": 1622644350,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 90,
+        "wall_ns": 1228593869,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 91,
+        "wall_ns": 1472619026,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 92,
+        "wall_ns": 1100207552,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 93,
+        "wall_ns": 1616931642,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 94,
+        "wall_ns": 1294314383,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 95,
+        "wall_ns": 1020711869,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 96,
+        "wall_ns": 1195077013,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 97,
+        "wall_ns": 1604985466,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 98,
+        "wall_ns": 628818293,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      },
+      {
+        "i": 99,
+        "wall_ns": 1738700322,
+        "http_body_bytes": 1049352,
+        "oracle": "PASS"
+      }
+    ]
+  }
+}

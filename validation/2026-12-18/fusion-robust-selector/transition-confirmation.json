@@ -1,0 +1,2621 @@
+{
+  "boundary": "separate Linux publisher/client and HTTPS service processes, actual TLS; per-response app write pacing not WAN; exact cmp independent outside timing",
+  "security": "same root policy, scoped ACL, release manifest and exact output hash per case; all forced baselines share publication metadata",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "seed": 62831,
+  "rounds": 3,
+  "size_mib": 4,
+  "warm_prior": true,
+  "learn_trials": true,
+  "guard_trials": true,
+  "selector_only": true,
+  "min_pack_savings_pct": 8,
+  "profiles": [
+    {
+      "name": "changed-fast-to-paced-25Mbps-60ms",
+      "pace_bytes_per_second": 3125000,
+      "delay_per_request_s": 0.06,
+      "training_pace_bytes_per_second": 0,
+      "training_delay_s": 0,
+      "link_mbps_prior": 100,
+      "rtt_ms_prior": 20
+    },
+    {
+      "name": "changed-bandwidth-only-25Mbps",
+      "pace_bytes_per_second": 3125000,
+      "delay_per_request_s": 0,
+      "training_pace_bytes_per_second": 0,
+      "training_delay_s": 0,
+      "link_mbps_prior": 100,
+      "rtt_ms_prior": 20
+    },
+    {
+      "name": "changed-paced-to-fast",
+      "pace_bytes_per_second": 0,
+      "delay_per_request_s": 0,
+      "training_pace_bytes_per_second": 3125000,
+      "training_delay_s": 0.06,
+      "link_mbps_prior": 100,
+      "rtt_ms_prior": 20
+    }
+  ],
+  "cases": [
+    {
+      "case": "shifted-mixed-update",
+      "previous_sha256": "d062add9d1a1ed8e453ace209e092bad7ed1583fd146b902da9b0587659eafaf",
+      "artifact_sha256": "a38fcf5c8c4e67eeb9c554170e1864570fb3082260294eb5ca09bfb29b0e017a",
+      "publication": {
+        "release_id": "accddcb94ad1270d843966195b615ded956ca4e9d45f39292bbd7a139cd43459",
+        "sha256": "a38fcf5c8c4e67eeb9c554170e1864570fb3082260294eb5ca09bfb29b0e017a",
+        "size": 4202496,
+        "project": "shifted-mixed-update",
+        "version": 2,
+        "encoded_sizes": {
+          "fixed": 2105848,
+          "cdc": 2105982,
+          "whole": 2105517
+        },
+        "min_pack_savings_pct": 8,
+        "cpu_ns": 83854374,
+        "wall_ns": 83858672,
+        "peak_rss_kib": 52988,
+        "stored_logical_bytes": 10521363,
+        "stored_allocated_bytes": 10534912,
+        "metadata_bytes": 1520
+      },
+      "verified": 27,
+      "summary": {
+        "changed-fast-to-paced-25Mbps-60ms": {
+          "auto": {
+            "median_wall_ns": 376158428,
+            "median_cpu_ns": 43742963,
+            "median_server_cpu_ns": 10607822,
+            "median_http_body_bytes": 627904,
+            "median_requests": 2,
+            "median_peak_rss_kib": 52988,
+            "selected": [
+              "cdc-zstd",
+              "cdc-zstd",
+              "cdc-zstd"
+            ]
+          },
+          "auto-learn": {
+            "median_wall_ns": 402877324,
+            "median_cpu_ns": 71616024,
+            "median_server_cpu_ns": 13537687,
+            "median_http_body_bytes": 627904,
+            "median_requests": 2,
+            "median_peak_rss_kib": 52988,
+            "selected": [
+              "cdc-zstd",
+              "cdc-zstd",
+              "cdc-zstd"
+            ]
+          },
+          "auto-v4": {
+            "median_wall_ns": 1571684504,
+            "median_cpu_ns": 53219537,
+            "median_server_cpu_ns": 84125095,
+            "median_http_body_bytes": 4204016,
+            "median_requests": 2,
+            "median_peak_rss_kib": 52988,
+            "selected": [
+              "whole",
+              "whole",
+              "whole"
+            ]
+          }
+        },
+        "changed-bandwidth-only-25Mbps": {
+          "auto": {
+            "median_wall_ns": 302102611,
+            "median_cpu_ns": 49258618,
+            "median_server_cpu_ns": 7530459,
+            "median_http_body_bytes": 627904,
+            "median_requests": 2,
+            "median_peak_rss_kib": 52988,
+            "selected": [
+              "cdc-zstd",
+              "cdc-zstd",
+              "cdc-zstd"
+            ]
+          },
+          "auto-learn": {
+            "median_wall_ns": 327729584,
+            "median_cpu_ns": 71098701,
+            "median_server_cpu_ns": 9332775,
+            "median_http_body_bytes": 627904,
+            "median_requests": 2,
+            "median_peak_rss_kib": 52988,
+            "selected": [
+              "cdc-zstd",
+              "cdc-zstd",
+              "cdc-zstd"
+            ]
+          },
+          "auto-v4": {
+            "median_wall_ns": 766929898,
+            "median_cpu_ns": 48500419,
+            "median_server_cpu_ns": 22931998,
+            "median_http_body_bytes": 2107037,
+            "median_requests": 2,
+            "median_peak_rss_kib": 52988,
+            "selected": [
+              "whole-zstd",
+              "whole-zstd",
+              "whole-zstd"
+            ]
+          }
+        },
+        "changed-paced-to-fast": {
+          "auto": {
+            "median_wall_ns": 139578716,
+            "median_cpu_ns": 61035183,
+            "median_server_cpu_ns": 12908576,
+            "median_http_body_bytes": 627904,
+            "median_requests": 2,
+            "median_peak_rss_kib": 52988,
+            "selected": [
+              "cdc-zstd",
+              "cdc-zstd",
+              "cdc-zstd"
+            ]
+          },
+          "auto-learn": {
+            "median_wall_ns": 93417548,
+            "median_cpu_ns": 48969770,
+            "median_server_cpu_ns": 5611646,
+            "median_http_body_bytes": 627904,
+            "median_requests": 2,
+            "median_peak_rss_kib": 52988,
+            "selected": [
+              "cdc-zstd",
+              "cdc-zstd",
+              "cdc-zstd"
+            ]
+          },
+          "auto-v4": {
+            "median_wall_ns": 79820411,
+            "median_cpu_ns": 35337712,
+            "median_server_cpu_ns": 7553468,
+            "median_http_body_bytes": 627904,
+            "median_requests": 2,
+            "median_peak_rss_kib": 52988,
+            "selected": [
+              "cdc-zstd",
+              "cdc-zstd",
+              "cdc-zstd"
+            ]
+          }
+        }
+      },
+      "trials": [
+        {
+          "profile": "changed-fast-to-paced-25Mbps-60ms",
+          "trial": 0,
+          "forced_strategy": "auto",
+          "server_cpu_ns": 31947404,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 52940,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.3562
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.195121
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.284764
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.163986
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.12448
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.08439
+              }
+            ]
+          },
+          "cpu_ns": 43742963,
+          "wall_ns": 386771557,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-fast-to-paced-25Mbps-60ms",
+          "trial": 0,
+          "forced_strategy": "auto-v4",
+          "server_cpu_ns": 21002221,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "whole",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 4204016,
+          "requests": 2,
+          "reused_bytes": 0,
+          "downloaded_bytes": 4202496,
+          "decision": {
+            "selected": "whole",
+            "link_mbps_prior": 4408.125644545747,
+            "rtt_ms_prior": 1.482877,
+            "planning_ns": 47201,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.00911
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.011984
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.019658
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.021817
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.016021
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.016899
+              }
+            ],
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 4408.125644545747,
+              "request_header_ms": 1.482877,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 4202496,
+                "body_ns": 1356320466,
+                "responses": 1,
+                "header_ns": 62142372,
+                "rebuild_bytes": 0,
+                "rebuild_ns": 0,
+                "decode_bytes": 0,
+                "decode_ns": 0,
+                "manifest_header_ns": 70409394
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 41225475,
+          "wall_ns": 1513219856,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-fast-to-paced-25Mbps-60ms",
+          "trial": 0,
+          "forced_strategy": "auto-learn",
+          "server_cpu_ns": 13537687,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 4408.125644545747,
+            "rtt_ms_prior": 1.482877,
+            "planning_ns": 57206,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.00911
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.011984
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.019658
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.021817
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.016021
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.016899
+              }
+            ],
+            "profile_guard": {
+              "manifest_change": false,
+              "indexed": true,
+              "reason": "indexed-multiscenario",
+              "prior_manifest_ms": 54.112175,
+              "current_manifest_ms": 70.619174,
+              "static_candidate": "cdc-zstd",
+              "unguarded_candidate": "whole",
+              "selected": "cdc-zstd",
+              "predicted_static_bytes": 626384,
+              "predicted_selected_bytes": 626384,
+              "eligible": [
+                "cdc-zstd"
+              ],
+              "adverse_cost_ratios": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 4408.125644545747,
+              "request_header_ms": 1.482877,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 202804030,
+                "responses": 1,
+                "header_ns": 69708481,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 16381868,
+                "decode_bytes": 1150366,
+                "decode_ns": 519442,
+                "manifest_header_ns": 70619174
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 77525605,
+          "wall_ns": 410065059,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-fast-to-paced-25Mbps-60ms",
+          "trial": 1,
+          "forced_strategy": "auto-learn",
+          "server_cpu_ns": 8582916,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 4408.125644545747,
+            "rtt_ms_prior": 1.482877,
+            "planning_ns": 75254,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.00911
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.011984
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.019658
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.021817
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.016021
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.016899
+              }
+            ],
+            "profile_guard": {
+              "manifest_change": false,
+              "indexed": true,
+              "reason": "indexed-multiscenario",
+              "prior_manifest_ms": 54.112175,
+              "current_manifest_ms": 67.754478,
+              "static_candidate": "cdc-zstd",
+              "unguarded_candidate": "whole",
+              "selected": "cdc-zstd",
+              "predicted_static_bytes": 626384,
+              "predicted_selected_bytes": 626384,
+              "eligible": [
+                "cdc-zstd"
+              ],
+              "adverse_cost_ratios": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 4408.125644545747,
+              "request_header_ms": 1.482877,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 202613621,
+                "responses": 1,
+                "header_ns": 63127120,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 10571030,
+                "decode_bytes": 1150366,
+                "decode_ns": 804465,
+                "manifest_header_ns": 67754478
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 49788980,
+          "wall_ns": 376323116,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-fast-to-paced-25Mbps-60ms",
+          "trial": 1,
+          "forced_strategy": "auto-v4",
+          "server_cpu_ns": 84125095,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "whole",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 4204016,
+          "requests": 2,
+          "reused_bytes": 0,
+          "downloaded_bytes": 4202496,
+          "decision": {
+            "selected": "whole",
+            "link_mbps_prior": 4408.125644545747,
+            "rtt_ms_prior": 1.482877,
+            "planning_ns": 43275,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.00911
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.011984
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.019658
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.021817
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.016021
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.016899
+              }
+            ],
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 4408.125644545747,
+              "request_header_ms": 1.482877,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 4202496,
+                "body_ns": 1424090023,
+                "responses": 1,
+                "header_ns": 63020109,
+                "rebuild_bytes": 0,
+                "rebuild_ns": 0,
+                "decode_bytes": 0,
+                "decode_ns": 0,
+                "manifest_header_ns": 65750103
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 53219537,
+          "wall_ns": 1571684504,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-fast-to-paced-25Mbps-60ms",
+          "trial": 1,
+          "forced_strategy": "auto",
+          "server_cpu_ns": 10607822,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 48814,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.3562
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.195121
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.284764
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.163986
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.12448
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.08439
+              }
+            ]
+          },
+          "cpu_ns": 46492291,
+          "wall_ns": 376158428,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-fast-to-paced-25Mbps-60ms",
+          "trial": 2,
+          "forced_strategy": "auto",
+          "server_cpu_ns": 6427605,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 42404,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.3562
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.195121
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.284764
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.163986
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.12448
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.08439
+              }
+            ]
+          },
+          "cpu_ns": 43309645,
+          "wall_ns": 368762546,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-fast-to-paced-25Mbps-60ms",
+          "trial": 2,
+          "forced_strategy": "auto-learn",
+          "server_cpu_ns": 14337781,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 4408.125644545747,
+            "rtt_ms_prior": 1.482877,
+            "planning_ns": 45098,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.00911
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.011984
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.019658
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.021817
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.016021
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.016899
+              }
+            ],
+            "profile_guard": {
+              "manifest_change": false,
+              "indexed": true,
+              "reason": "indexed-multiscenario",
+              "prior_manifest_ms": 54.112175,
+              "current_manifest_ms": 75.094634,
+              "static_candidate": "cdc-zstd",
+              "unguarded_candidate": "whole",
+              "selected": "cdc-zstd",
+              "predicted_static_bytes": 626384,
+              "predicted_selected_bytes": 626384,
+              "eligible": [
+                "cdc-zstd"
+              ],
+              "adverse_cost_ratios": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 4408.125644545747,
+              "request_header_ms": 1.482877,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 204052891,
+                "responses": 1,
+                "header_ns": 64393642,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 12011194,
+                "decode_bytes": 1150366,
+                "decode_ns": 1137950,
+                "manifest_header_ns": 75094634
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 71616024,
+          "wall_ns": 402877324,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-fast-to-paced-25Mbps-60ms",
+          "trial": 2,
+          "forced_strategy": "auto-v4",
+          "server_cpu_ns": 88189263,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "whole",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 4204016,
+          "requests": 2,
+          "reused_bytes": 0,
+          "downloaded_bytes": 4202496,
+          "decision": {
+            "selected": "whole",
+            "link_mbps_prior": 4408.125644545747,
+            "rtt_ms_prior": 1.482877,
+            "planning_ns": 46640,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.00911
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.011984
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.019658
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.021817
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.016021
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.016899
+              }
+            ],
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 4408.125644545747,
+              "request_header_ms": 1.482877,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 4202496,
+                "body_ns": 1418009022,
+                "responses": 1,
+                "header_ns": 63791754,
+                "rebuild_bytes": 0,
+                "rebuild_ns": 0,
+                "decode_bytes": 0,
+                "decode_ns": 0,
+                "manifest_header_ns": 70292678
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 108088712,
+          "wall_ns": 1594823978,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-bandwidth-only-25Mbps",
+          "trial": 0,
+          "forced_strategy": "auto",
+          "server_cpu_ns": 7530459,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 45349,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.3562
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.195121
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.284764
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.163986
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.12448
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.08439
+              }
+            ]
+          },
+          "cpu_ns": 49258618,
+          "wall_ns": 302102611,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-bandwidth-only-25Mbps",
+          "trial": 0,
+          "forced_strategy": "auto-v4",
+          "server_cpu_ns": 30540722,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "whole-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 2107037,
+          "requests": 2,
+          "reused_bytes": 0,
+          "downloaded_bytes": 4202496,
+          "decision": {
+            "selected": "whole-zstd",
+            "link_mbps_prior": 1294.0942754478567,
+            "rtt_ms_prior": 4.236843,
+            "planning_ns": 54542,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.030216
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.023933
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.036185
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.031478
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.023799
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.022388
+              }
+            ],
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 1294.0942754478567,
+              "request_header_ms": 4.236843,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 2105517,
+                "body_ns": 695301296,
+                "responses": 1,
+                "header_ns": 2915139,
+                "rebuild_bytes": 0,
+                "rebuild_ns": 0,
+                "decode_bytes": 4202496,
+                "decode_ns": 30286447,
+                "manifest_header_ns": 48454052
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 68324473,
+          "wall_ns": 787606469,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-bandwidth-only-25Mbps",
+          "trial": 0,
+          "forced_strategy": "auto-learn",
+          "server_cpu_ns": 9332775,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 1294.0942754478567,
+            "rtt_ms_prior": 4.236843,
+            "planning_ns": 50086,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.030216
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.023933
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.036185
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.031478
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.023799
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.022388
+              }
+            ],
+            "profile_guard": {
+              "manifest_change": false,
+              "indexed": true,
+              "reason": "indexed-multiscenario",
+              "prior_manifest_ms": 67.011363,
+              "current_manifest_ms": 55.105485,
+              "static_candidate": "cdc-zstd",
+              "unguarded_candidate": "whole-zstd",
+              "selected": "cdc-zstd",
+              "predicted_static_bytes": 626384,
+              "predicted_selected_bytes": 626384,
+              "eligible": [
+                "cdc-zstd"
+              ],
+              "adverse_cost_ratios": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 1294.0942754478567,
+              "request_header_ms": 4.236843,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 201772962,
+                "responses": 1,
+                "header_ns": 2237827,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 11947017,
+                "decode_bytes": 1150366,
+                "decode_ns": 770745,
+                "manifest_header_ns": 55105485
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 61328443,
+          "wall_ns": 307492310,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-bandwidth-only-25Mbps",
+          "trial": 1,
+          "forced_strategy": "auto-learn",
+          "server_cpu_ns": 18903081,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 1294.0942754478567,
+            "rtt_ms_prior": 4.236843,
+            "planning_ns": 50967,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.030216
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.023933
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.036185
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.031478
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.023799
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.022388
+              }
+            ],
+            "profile_guard": {
+              "manifest_change": false,
+              "indexed": true,
+              "reason": "indexed-multiscenario",
+              "prior_manifest_ms": 67.011363,
+              "current_manifest_ms": 69.094408,
+              "static_candidate": "cdc-zstd",
+              "unguarded_candidate": "whole-zstd",
+              "selected": "cdc-zstd",
+              "predicted_static_bytes": 626384,
+              "predicted_selected_bytes": 626384,
+              "eligible": [
+                "cdc-zstd"
+              ],
+              "adverse_cost_ratios": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 1294.0942754478567,
+              "request_header_ms": 4.236843,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 203027308,
+                "responses": 1,
+                "header_ns": 4636010,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 14806677,
+                "decode_bytes": 1150366,
+                "decode_ns": 542166,
+                "manifest_header_ns": 69094408
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 71098701,
+          "wall_ns": 327729584,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-bandwidth-only-25Mbps",
+          "trial": 1,
+          "forced_strategy": "auto-v4",
+          "server_cpu_ns": 13884891,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "whole-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 2107037,
+          "requests": 2,
+          "reused_bytes": 0,
+          "downloaded_bytes": 4202496,
+          "decision": {
+            "selected": "whole-zstd",
+            "link_mbps_prior": 1294.0942754478567,
+            "rtt_ms_prior": 4.236843,
+            "planning_ns": 48203,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.030216
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.023933
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.036185
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.031478
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.023799
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.022388
+              }
+            ],
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 1294.0942754478567,
+              "request_header_ms": 4.236843,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 2105517,
+                "body_ns": 686926039,
+                "responses": 1,
+                "header_ns": 2313191,
+                "rebuild_bytes": 0,
+                "rebuild_ns": 0,
+                "decode_bytes": 4202496,
+                "decode_ns": 20843983,
+                "manifest_header_ns": 49606763
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 48500419,
+          "wall_ns": 763255099,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-bandwidth-only-25Mbps",
+          "trial": 1,
+          "forced_strategy": "auto",
+          "server_cpu_ns": 13492105,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 116135,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.3562
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.195121
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.284764
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.163986
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.12448
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.08439
+              }
+            ]
+          },
+          "cpu_ns": 34916641,
+          "wall_ns": 287819094,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-bandwidth-only-25Mbps",
+          "trial": 2,
+          "forced_strategy": "auto",
+          "server_cpu_ns": 5348022,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 49595,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.3562
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.195121
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.284764
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.163986
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.12448
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.08439
+              }
+            ]
+          },
+          "cpu_ns": 75588273,
+          "wall_ns": 322701076,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-bandwidth-only-25Mbps",
+          "trial": 2,
+          "forced_strategy": "auto-learn",
+          "server_cpu_ns": 8649646,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 1294.0942754478567,
+            "rtt_ms_prior": 4.236843,
+            "planning_ns": 49535,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.030216
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.023933
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.036185
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.031478
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.023799
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.022388
+              }
+            ],
+            "profile_guard": {
+              "manifest_change": false,
+              "indexed": true,
+              "reason": "indexed-multiscenario",
+              "prior_manifest_ms": 67.011363,
+              "current_manifest_ms": 49.354304,
+              "static_candidate": "cdc-zstd",
+              "unguarded_candidate": "whole-zstd",
+              "selected": "cdc-zstd",
+              "predicted_static_bytes": 626384,
+              "predicted_selected_bytes": 626384,
+              "eligible": [
+                "cdc-zstd"
+              ],
+              "adverse_cost_ratios": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 1294.0942754478567,
+              "request_header_ms": 4.236843,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 207583574,
+                "responses": 1,
+                "header_ns": 2144045,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 41880529,
+                "decode_bytes": 1150366,
+                "decode_ns": 12399198,
+                "manifest_header_ns": 49354304
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 104762681,
+          "wall_ns": 353697600,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-bandwidth-only-25Mbps",
+          "trial": 2,
+          "forced_strategy": "auto-v4",
+          "server_cpu_ns": 22931998,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "whole-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 2107037,
+          "requests": 2,
+          "reused_bytes": 0,
+          "downloaded_bytes": 4202496,
+          "decision": {
+            "selected": "whole-zstd",
+            "link_mbps_prior": 1294.0942754478567,
+            "rtt_ms_prior": 4.236843,
+            "planning_ns": 44287,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.030216
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.023933
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.036185
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.031478
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.023799
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.022388
+              }
+            ],
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 1294.0942754478567,
+              "request_header_ms": 4.236843,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 2105517,
+                "body_ns": 692780624,
+                "responses": 1,
+                "header_ns": 1822840,
+                "rebuild_bytes": 0,
+                "rebuild_ns": 0,
+                "decode_bytes": 4202496,
+                "decode_ns": 18977542,
+                "manifest_header_ns": 49219563
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 43417260,
+          "wall_ns": 766929898,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-paced-to-fast",
+          "trial": 0,
+          "forced_strategy": "auto",
+          "server_cpu_ns": 12955482,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 61473,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.3562
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.195121
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.284764
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.163986
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.12448
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.08439
+              }
+            ]
+          },
+          "cpu_ns": 61035183,
+          "wall_ns": 154032435,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-paced-to-fast",
+          "trial": 0,
+          "forced_strategy": "auto-v4",
+          "server_cpu_ns": 7589688,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 24.757484419186536,
+            "rtt_ms_prior": 62.472863,
+            "planning_ns": 45859,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 1.420445
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.749518
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 1.094064
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.590982
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.446647
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.279159
+              }
+            ],
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 24.757484419186536,
+              "request_header_ms": 62.472863,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 2349405,
+                "responses": 1,
+                "header_ns": 1507625,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 8395066,
+                "decode_bytes": 1150366,
+                "decode_ns": 515005,
+                "manifest_header_ns": 47443638
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 33039372,
+          "wall_ns": 77203443,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-paced-to-fast",
+          "trial": 0,
+          "forced_strategy": "auto-learn",
+          "server_cpu_ns": 5034764,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 24.757484419186536,
+            "rtt_ms_prior": 62.472863,
+            "planning_ns": 53821,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 1.420445
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.749518
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 1.094064
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.590982
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.446647
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.279159
+              }
+            ],
+            "profile_guard": {
+              "manifest_change": false,
+              "indexed": true,
+              "reason": "indexed-multiscenario",
+              "prior_manifest_ms": 70.731993,
+              "current_manifest_ms": 45.428137,
+              "static_candidate": "cdc-zstd",
+              "unguarded_candidate": "cdc-zstd",
+              "selected": "cdc-zstd",
+              "predicted_static_bytes": 626384,
+              "predicted_selected_bytes": 626384,
+              "eligible": [
+                "cdc-zstd"
+              ],
+              "adverse_cost_ratios": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 24.757484419186536,
+              "request_header_ms": 62.472863,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 1294384,
+                "responses": 1,
+                "header_ns": 1722969,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 11487638,
+                "decode_bytes": 1150366,
+                "decode_ns": 579520,
+                "manifest_header_ns": 45428137
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 59579142,
+          "wall_ns": 101865140,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-paced-to-fast",
+          "trial": 1,
+          "forced_strategy": "auto-learn",
+          "server_cpu_ns": 5611646,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 24.757484419186536,
+            "rtt_ms_prior": 62.472863,
+            "planning_ns": 228275,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 1.420445
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.749518
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 1.094064
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.590982
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.446647
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.279159
+              }
+            ],
+            "profile_guard": {
+              "manifest_change": false,
+              "indexed": true,
+              "reason": "indexed-multiscenario",
+              "prior_manifest_ms": 70.731993,
+              "current_manifest_ms": 46.907139,
+              "static_candidate": "cdc-zstd",
+              "unguarded_candidate": "cdc-zstd",
+              "selected": "cdc-zstd",
+              "predicted_static_bytes": 626384,
+              "predicted_selected_bytes": 626384,
+              "eligible": [
+                "cdc-zstd"
+              ],
+              "adverse_cost_ratios": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 24.757484419186536,
+              "request_header_ms": 62.472863,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 979608,
+                "responses": 1,
+                "header_ns": 1664652,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 9871835,
+                "decode_bytes": 1150366,
+                "decode_ns": 466152,
+                "manifest_header_ns": 46907139
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 48469321,
+          "wall_ns": 90707989,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-paced-to-fast",
+          "trial": 1,
+          "forced_strategy": "auto-v4",
+          "server_cpu_ns": 4205475,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 24.757484419186536,
+            "rtt_ms_prior": 62.472863,
+            "planning_ns": 52429,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 1.420445
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.749518
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 1.094064
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.590982
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.446647
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.279159
+              }
+            ],
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 24.757484419186536,
+              "request_header_ms": 62.472863,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 767538,
+                "responses": 1,
+                "header_ns": 1069294,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 7673218,
+                "decode_bytes": 1150366,
+                "decode_ns": 429938,
+                "manifest_header_ns": 47179070
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 36289538,
+          "wall_ns": 79820411,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-paced-to-fast",
+          "trial": 1,
+          "forced_strategy": "auto",
+          "server_cpu_ns": 11372879,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 44958,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.3562
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.195121
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.284764
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.163986
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.12448
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.08439
+              }
+            ]
+          },
+          "cpu_ns": 78329901,
+          "wall_ns": 139578716,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-paced-to-fast",
+          "trial": 2,
+          "forced_strategy": "auto",
+          "server_cpu_ns": 12908576,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 49745,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 0.3562
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.195121
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 0.284764
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.163986
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.12448
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.08439
+              }
+            ]
+          },
+          "cpu_ns": 45603203,
+          "wall_ns": 95676576,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-paced-to-fast",
+          "trial": 2,
+          "forced_strategy": "auto-learn",
+          "server_cpu_ns": 8274257,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 24.757484419186536,
+            "rtt_ms_prior": 62.472863,
+            "planning_ns": 163767,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 1.420445
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.749518
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 1.094064
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.590982
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.446647
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.279159
+              }
+            ],
+            "profile_guard": {
+              "manifest_change": false,
+              "indexed": true,
+              "reason": "indexed-multiscenario",
+              "prior_manifest_ms": 70.731993,
+              "current_manifest_ms": 51.701433,
+              "static_candidate": "cdc-zstd",
+              "unguarded_candidate": "cdc-zstd",
+              "selected": "cdc-zstd",
+              "predicted_static_bytes": 626384,
+              "predicted_selected_bytes": 626384,
+              "eligible": [
+                "cdc-zstd"
+              ],
+              "adverse_cost_ratios": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 24.757484419186536,
+              "request_header_ms": 62.472863,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 926247,
+                "responses": 1,
+                "header_ns": 1857934,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 15896305,
+                "decode_bytes": 1150366,
+                "decode_ns": 543717,
+                "manifest_header_ns": 51701433
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 48969770,
+          "wall_ns": 93417548,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-paced-to-fast",
+          "trial": 2,
+          "forced_strategy": "auto-v4",
+          "server_cpu_ns": 7553468,
+          "server_peak_rss_kib": 52988,
+          "oracle": "PASS",
+          "layout": "cdc-zstd",
+          "artifact_bytes": 4202496,
+          "http_body_bytes": 627904,
+          "requests": 2,
+          "reused_bytes": 3052130,
+          "downloaded_bytes": 1150366,
+          "decision": {
+            "selected": "cdc-zstd",
+            "link_mbps_prior": 24.757484419186536,
+            "rtt_ms_prior": 62.472863,
+            "planning_ns": 52319,
+            "prior_inventory_hint": true,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4202496,
+                "requests": 1,
+                "score_seconds": 1.420445
+              },
+              {
+                "strategy": "whole-zstd",
+                "body_bytes": 2105517,
+                "requests": 1,
+                "score_seconds": 0.749518
+              },
+              {
+                "strategy": "fixed",
+                "body_bytes": 3153920,
+                "requests": 1,
+                "score_seconds": 1.094064
+              },
+              {
+                "strategy": "fixed-zstd",
+                "body_bytes": 1581523,
+                "requests": 1,
+                "score_seconds": 0.590982
+              },
+              {
+                "strategy": "cdc",
+                "body_bytes": 1150366,
+                "requests": 1,
+                "score_seconds": 0.446647
+              },
+              {
+                "strategy": "cdc-zstd",
+                "body_bytes": 626384,
+                "requests": 1,
+                "score_seconds": 0.279159
+              }
+            ],
+            "learning_profile": {
+              "source": "verified-prior-transfer",
+              "used_measured_metrics": [
+                "body_rate",
+                "header_delay"
+              ],
+              "link_mbps": 24.757484419186536,
+              "request_header_ms": 62.472863,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 626384,
+                "body_ns": 912196,
+                "responses": 1,
+                "header_ns": 3592171,
+                "rebuild_bytes": 4202496,
+                "rebuild_ns": 9332603,
+                "decode_bytes": 1150366,
+                "decode_ns": 478360,
+                "manifest_header_ns": 49517116
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 35337712,
+          "wall_ns": 83628473,
+          "peak_rss_kib": 52988
+        }
+      ],
+      "warm_seed_publication": {
+        "release_id": "ff661607ed1eef65d6f7d0570f1614994d0b5df6e062681d82083350fd8d4c74",
+        "sha256": "d062add9d1a1ed8e453ace209e092bad7ed1583fd146b902da9b0587659eafaf",
+        "size": 4194304,
+        "project": "shifted-mixed-update",
+        "version": 1,
+        "cpu_ns": 26148741,
+        "wall_ns": 26149065,
+        "peak_rss_kib": 52988
+      },
+      "warm_seed_downloads": [
+        {
+          "profile": "changed-fast-to-paced-25Mbps-60ms",
+          "oracle": "PASS",
+          "layout": "whole",
+          "artifact_bytes": 4194304,
+          "http_body_bytes": 4195351,
+          "requests": 2,
+          "reused_bytes": 0,
+          "downloaded_bytes": 4194304,
+          "decision": {
+            "selected": "whole",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 23396,
+            "prior_inventory_hint": false,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4194304,
+                "requests": 1,
+                "score_seconds": 0.355544
+              }
+            ],
+            "learning_profile": {
+              "source": "configured-priors",
+              "used_measured_metrics": [],
+              "link_mbps": 100,
+              "request_header_ms": 20,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 4194304,
+                "body_ns": 7611950,
+                "responses": 1,
+                "header_ns": 1482877,
+                "rebuild_bytes": 0,
+                "rebuild_ns": 0,
+                "decode_bytes": 0,
+                "decode_ns": 0,
+                "manifest_header_ns": 54112175
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 29085982,
+          "wall_ns": 78247856,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-bandwidth-only-25Mbps",
+          "oracle": "PASS",
+          "layout": "whole",
+          "artifact_bytes": 4194304,
+          "http_body_bytes": 4195351,
+          "requests": 2,
+          "reused_bytes": 0,
+          "downloaded_bytes": 4194304,
+          "decision": {
+            "selected": "whole",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 30596,
+            "prior_inventory_hint": false,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4194304,
+                "requests": 1,
+                "score_seconds": 0.355544
+              }
+            ],
+            "learning_profile": {
+              "source": "configured-priors",
+              "used_measured_metrics": [],
+              "link_mbps": 100,
+              "request_header_ms": 20,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 4194304,
+                "body_ns": 25928893,
+                "responses": 1,
+                "header_ns": 4236843,
+                "rebuild_bytes": 0,
+                "rebuild_ns": 0,
+                "decode_bytes": 0,
+                "decode_ns": 0,
+                "manifest_header_ns": 67011363
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 65631602,
+          "wall_ns": 133285902,
+          "peak_rss_kib": 52988
+        },
+        {
+          "profile": "changed-paced-to-fast",
+          "oracle": "PASS",
+          "layout": "whole",
+          "artifact_bytes": 4194304,
+          "http_body_bytes": 4195351,
+          "requests": 2,
+          "reused_bytes": 0,
+          "downloaded_bytes": 4194304,
+          "decision": {
+            "selected": "whole",
+            "link_mbps_prior": 100,
+            "rtt_ms_prior": 20,
+            "planning_ns": 22084,
+            "prior_inventory_hint": false,
+            "candidate_estimates": [
+              {
+                "strategy": "whole",
+                "body_bytes": 4194304,
+                "requests": 1,
+                "score_seconds": 0.355544
+              }
+            ],
+            "learning_profile": {
+              "source": "configured-priors",
+              "used_measured_metrics": [],
+              "link_mbps": 100,
+              "request_header_ms": 20,
+              "rebuild_mib_s": 350.0,
+              "decode_mib_s": 600.0,
+              "observed": {
+                "qualified_body_bytes": 4194304,
+                "body_ns": 1355324775,
+                "responses": 1,
+                "header_ns": 62472863,
+                "rebuild_bytes": 0,
+                "rebuild_ns": 0,
+                "decode_bytes": 0,
+                "decode_ns": 0,
+                "manifest_header_ns": 70731993
+              },
+              "persisted": true
+            }
+          },
+          "cpu_ns": 39255983,
+          "wall_ns": 1506581510,
+          "peak_rss_kib": 52988
+        }
+      ]
+    }
+  ]
+}

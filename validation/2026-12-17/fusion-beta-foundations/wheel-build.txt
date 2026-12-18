@@ -1,0 +1,19 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: arf-gta-fusion
+  Building wheel for arf-gta-fusion (pyproject.toml): started
+  Building wheel for arf-gta-fusion (pyproject.toml): finished with status 'done'
+  Created wheel for arf-gta-fusion: filename=arf_gta_fusion-0.1.0a2-cp312-cp312-linux_x86_64.whl size=26512 sha256=a5ddfd2c2a6f02d0d3d43eb59d6f5cea4c22a0efd1c0f59355b4ecbff8d4e362
+  Stored in directory: /tmp/pip-ephem-wheel-cache-9ineaf59/wheels/6c/f0/76/69dfb555309c73809666797354fbc9774809b56789d6cfe7d7
+Successfully built arf-gta-fusion
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+Processing ./dist/arf_gta_fusion-0.1.0a2-cp312-cp312-linux_x86_64.whl
+Installing collected packages: arf-gta-fusion
+  Attempting uninstall: arf-gta-fusion
+    Found existing installation: arf-gta-fusion 0.1.0a2
+    Uninstalling arf-gta-fusion-0.1.0a2:
+      Successfully uninstalled arf-gta-fusion-0.1.0a2
+Successfully installed arf-gta-fusion-0.1.0a2

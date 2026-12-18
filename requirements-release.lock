@@ -1,0 +1,5 @@
+# Exact tested CPython/Linux runtime dependency versions, not a hash lock.
+cryptography==50.0.0
+cffi==2.1.1
+pycparser==3.0
+zstandard==0.25.0

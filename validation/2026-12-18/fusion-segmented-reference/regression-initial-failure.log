@@ -1,0 +1,22 @@
+======================================================================
+ERROR: test_all_modes_exact_same_release (test_fusion_adaptive_codecs.AdaptiveCodecsTest.test_all_modes_exact_same_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d2ed45b6071b/arf/tests/test_fusion_adaptive_codecs.py", line 54, in test_all_modes_exact_same_release
+    out,row=self.get(mode,tag=mode)
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d2ed45b6071b/arf/tests/test_fusion_adaptive_codecs.py", line 47, in get
+    stats=download(self.origin,self.token,self.ca,self.key.public_key(),info['release_id'],info['sha256'],'codec-test',2,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d2ed45b6071b/arf/fusion_release/client.py", line 261, in download
+    candidate,options,elapsed=choose(m,part,resuming,previous,state,'whole' if whole else strategy,actual[0],actual[1],prior_inventory,rebuild_bps=actual[2],decode_bps=actual[3],reference_ready=base is not None,segment_candidate=segment_candidate)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d2ed45b6071b/arf/fusion_release/policy.py", line 133, in choose
+    if segment_candidate is None:raise ValueError('no segmented reference base available')
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: no segmented reference base available
+
+----------------------------------------------------------------------
+Ran 144 tests in 69.044s
+
+FAILED (errors=1)

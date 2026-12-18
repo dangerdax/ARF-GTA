@@ -1,0 +1,104 @@
+{
+  "boundary": "EXTERNAL_PATCH_OFFLINE: standalone zstd reference patch creation+decode+cmp; encoded bytes only, no wire or manifest/authorization; no CPU comparison. Does not establish deployment superiority.",
+  "version": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+  "seed": 62831,
+  "size_mib": 4,
+  "trials": [
+    {
+      "case": "sparse-random-update",
+      "level": 3,
+      "base_sha256": "272bef7a55f393ef1ac5be6d4b65b0ab6d353d233b5c253738798927b5e950ca",
+      "artifact_sha256": "aa3d7eab82f532c465769b44553dc3541123212b660bd91d1ba5add4b9015e68",
+      "artifact_bytes": 4194304,
+      "patch_bytes": 53848,
+      "arf_guarded_payload_min": 3145728,
+      "arf_guarded_payload_max": 3145728,
+      "patch_over_min_arf_payload": 0.017117818196614582,
+      "oracle": "PASS"
+    },
+    {
+      "case": "sparse-random-update",
+      "level": 9,
+      "base_sha256": "272bef7a55f393ef1ac5be6d4b65b0ab6d353d233b5c253738798927b5e950ca",
+      "artifact_sha256": "aa3d7eab82f532c465769b44553dc3541123212b660bd91d1ba5add4b9015e68",
+      "artifact_bytes": 4194304,
+      "patch_bytes": 49593,
+      "arf_guarded_payload_min": 3145728,
+      "arf_guarded_payload_max": 3145728,
+      "patch_over_min_arf_payload": 0.01576519012451172,
+      "oracle": "PASS"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "level": 3,
+      "base_sha256": "d062add9d1a1ed8e453ace209e092bad7ed1583fd146b902da9b0587659eafaf",
+      "artifact_sha256": "a38fcf5c8c4e67eeb9c554170e1864570fb3082260294eb5ca09bfb29b0e017a",
+      "artifact_bytes": 4202496,
+      "patch_bytes": 10498,
+      "arf_guarded_payload_min": 626384,
+      "arf_guarded_payload_max": 626384,
+      "patch_over_min_arf_payload": 0.016759687348335845,
+      "oracle": "PASS"
+    },
+    {
+      "case": "shifted-mixed-update",
+      "level": 9,
+      "base_sha256": "d062add9d1a1ed8e453ace209e092bad7ed1583fd146b902da9b0587659eafaf",
+      "artifact_sha256": "a38fcf5c8c4e67eeb9c554170e1864570fb3082260294eb5ca09bfb29b0e017a",
+      "artifact_bytes": 4202496,
+      "patch_bytes": 8539,
+      "arf_guarded_payload_min": 626384,
+      "arf_guarded_payload_max": 626384,
+      "patch_over_min_arf_payload": 0.013632212827913867,
+      "oracle": "PASS"
+    },
+    {
+      "case": "unrelated-compressible",
+      "level": 3,
+      "base_sha256": "272bef7a55f393ef1ac5be6d4b65b0ab6d353d233b5c253738798927b5e950ca",
+      "artifact_sha256": "229fac0ee92c0dbe00b99317fa577da91674fb763e4faffec738811e17414bb4",
+      "artifact_bytes": 4194304,
+      "patch_bytes": 470,
+      "arf_guarded_payload_min": 453,
+      "arf_guarded_payload_max": 453,
+      "patch_over_min_arf_payload": 1.0375275938189845,
+      "oracle": "PASS"
+    },
+    {
+      "case": "unrelated-compressible",
+      "level": 9,
+      "base_sha256": "272bef7a55f393ef1ac5be6d4b65b0ab6d353d233b5c253738798927b5e950ca",
+      "artifact_sha256": "229fac0ee92c0dbe00b99317fa577da91674fb763e4faffec738811e17414bb4",
+      "artifact_bytes": 4194304,
+      "patch_bytes": 4905,
+      "arf_guarded_payload_min": 453,
+      "arf_guarded_payload_max": 453,
+      "patch_over_min_arf_payload": 10.827814569536423,
+      "oracle": "PASS"
+    },
+    {
+      "case": "real-arf-tar",
+      "level": 3,
+      "base_sha256": "8c5c62c5a213fc7a1aa54288e01c1dc8e8702901568c9578f0553339e02ca418",
+      "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+      "artifact_bytes": 6041600,
+      "patch_bytes": 27243,
+      "arf_guarded_payload_min": 708007,
+      "arf_guarded_payload_max": 708007,
+      "patch_over_min_arf_payload": 0.03847843312283636,
+      "oracle": "PASS"
+    },
+    {
+      "case": "real-arf-tar",
+      "level": 9,
+      "base_sha256": "8c5c62c5a213fc7a1aa54288e01c1dc8e8702901568c9578f0553339e02ca418",
+      "artifact_sha256": "f1463116e2c80c63410b32c8ca9c476af4efc40cb391a8be85ad2a26708e0d25",
+      "artifact_bytes": 6041600,
+      "patch_bytes": 24467,
+      "arf_guarded_payload_min": 708007,
+      "arf_guarded_payload_max": 708007,
+      "patch_over_min_arf_payload": 0.03455756793365038,
+      "oracle": "PASS"
+    }
+  ]
+}

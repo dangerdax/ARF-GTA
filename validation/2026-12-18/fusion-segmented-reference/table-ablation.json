@@ -1,0 +1,74 @@
+[
+  {
+    "hash_log": 21,
+    "seed": 538911,
+    "encoded_bytes": 393583,
+    "encode_cpu_ns": 76557817,
+    "peak_rss_kib": 64472,
+    "oracle": "PASS"
+  },
+  {
+    "hash_log": 22,
+    "seed": 538911,
+    "encoded_bytes": 16782,
+    "encode_cpu_ns": 165617993,
+    "peak_rss_kib": 84440,
+    "oracle": "PASS"
+  },
+  {
+    "hash_log": 23,
+    "seed": 538911,
+    "encoded_bytes": 16782,
+    "encode_cpu_ns": 236384827,
+    "peak_rss_kib": 125400,
+    "oracle": "PASS"
+  },
+  {
+    "hash_log": 21,
+    "seed": 93715,
+    "encoded_bytes": 16782,
+    "encode_cpu_ns": 66285224,
+    "peak_rss_kib": 63956,
+    "oracle": "PASS"
+  },
+  {
+    "hash_log": 22,
+    "seed": 93715,
+    "encoded_bytes": 16782,
+    "encode_cpu_ns": 94174941,
+    "peak_rss_kib": 84436,
+    "oracle": "PASS"
+  },
+  {
+    "hash_log": 23,
+    "seed": 93715,
+    "encoded_bytes": 16782,
+    "encode_cpu_ns": 187141975,
+    "peak_rss_kib": 125396,
+    "oracle": "PASS"
+  },
+  {
+    "hash_log": 21,
+    "seed": 980101,
+    "encoded_bytes": 131457,
+    "encode_cpu_ns": 106306685,
+    "peak_rss_kib": 64216,
+    "oracle": "PASS"
+  },
+  {
+    "hash_log": 22,
+    "seed": 980101,
+    "encoded_bytes": 16782,
+    "encode_cpu_ns": 243567993,
+    "peak_rss_kib": 84308,
+    "oracle": "PASS"
+  },
+  {
+    "hash_log": 23,
+    "seed": 980101,
+    "encoded_bytes": 16782,
+    "encode_cpu_ns": 174962429,
+    "peak_rss_kib": 125396,
+    "oracle": "PASS"
+  }
+]

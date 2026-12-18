@@ -1,0 +1,2 @@
+# Tested Python library; C compiler and system liblz4 are also necessary.
+zstandard==0.25.0

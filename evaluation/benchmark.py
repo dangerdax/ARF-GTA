@@ -5,6 +5,7 @@ Outputs actual successful application frame counts, process CPU and latency.
 No ARF implementation imports. No dollars, power, or internet-scale claims.
 """
 import argparse
+from contextlib import ExitStack
 import hashlib
 import json
 import math
@@ -66,12 +67,19 @@ def delta(a,b):
 def combine(*arms):
     return {key:sum(x[key] for x in arms) for key in ("wire_bytes","total_cpu_ns")}
 
-def run_case(nodes,workload,repeats,seed,groups_override=None):
+def run_case(nodes,workload,repeats,seed,groups_override=None,include_lean=False,include_projection=False):
+    if include_projection: include_lean=True
     groups=list(fixtures(nodes,workload,seed) if groups_override is None else groups_override)
     rng=random.Random(seed+17)
     # Same request token LENGTH, independent tokens/authority.
     reports={"source_ingest":[],"arf_ingest":[],"source_full":[],"source_tuned":[],"arf_auto":[],"warmup":[]}
     logging={"source":[],"arf":[]}
+    if include_lean:
+        reports.update(lean_ingest=[],lean_auto=[])
+        logging["lean"]=[]
+    if include_projection:
+        reports.update(projection_ingest=[],projection_auto=[],projected_source_ingest=[],projected_source_auto=[],projected_fused_ingest=[],projected_fused_auto=[])
+        logging.update(projection=[],projected_source=[],projected_fused=[])
     oracle_build=0
     def track(worker,label,scope,op,target=None,**fields):
         s=worker.call(scope,op,**fields)
@@ -88,12 +96,21 @@ def run_case(nodes,workload,repeats,seed,groups_override=None):
         reports[label].append(row); logging[worker.backend].append(row)
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
-        with Worker("source",tmp/"source.db",tmp/"source.log") as src,Worker("arf",tmp/"arf.db",tmp/"arf.log") as arf:
+        with ExitStack() as stack:
+            src=stack.enter_context(Worker("source",tmp/"source.db",tmp/"source.log"))
+            arf=stack.enter_context(Worker("arf",tmp/"arf.db",tmp/"arf.log"))
+            lean=stack.enter_context(Worker("lean",tmp/"lean.db",tmp/"lean.log")) if include_lean else None
+            projection=stack.enter_context(Worker("projection",tmp/"projection.db",tmp/"projection.log")) if include_projection else None
+            projected_source=stack.enter_context(Worker("projected_source",tmp/"projected_source.db",tmp/"projected_source.log")) if include_projection else None
+            projected_fused=stack.enter_context(Worker("projected_fused",tmp/"projected_fused.db",tmp/"projected_fused.log")) if include_projection else None
             require(src.proc.pid!=arf.proc.pid and src.port!=arf.port and src.db!=arf.db,"not independent")
             # Ingest original source and ARF mirror separately.
             for scope,rows,ids in groups:
                 # Randomize ingestion ordering to reduce systematic cache bias.
-                arms=[(src,"source_ingest"),(arf,"arf_ingest")];rng.shuffle(arms)
+                arms=[(src,"source_ingest"),(arf,"arf_ingest")]
+                if lean: arms.append((lean,"lean_ingest"))
+                if projection: arms.extend([(projection,"projection_ingest"),(projected_source,"projected_source_ingest"),(projected_fused,"projected_fused_ingest")])
+                rng.shuffle(arms)
                 for w,label in arms: track(w,label,scope,"ingest",events=rows)
             # Compute oracle solely from complete fixture, never server results.
             targets=[]
@@ -103,17 +120,22 @@ def run_case(nodes,workload,repeats,seed,groups_override=None):
                 oracle_build+=time.process_time_ns()-start
             # One warm-up per arm total (separate from measured query samples).
             scope,ids,tuned,full=targets[0]
-            warm=[(src,"direct",full),(src,"auto",tuned),(arf,"auto",tuned)];rng.shuffle(warm)
+            warm=[(src,"direct",full),(src,"auto",tuned),(arf,"auto",tuned)]
+            if lean: warm.append((lean,"auto",tuned))
+            if projection: warm.extend([(projection,"auto",tuned),(projected_source,"auto",tuned),(projected_fused,"auto",tuned)])
+            rng.shuffle(warm)
             for w,mode,t in warm: track(w,"warmup",scope,"query",target=t,mode=mode,ids=ids)
             for repeat in range(repeats):
                 for scope,ids,tuned,full in targets:
                     arms=[(src,"source_full","direct",full),(src,"source_tuned","auto",tuned),(arf,"arf_auto","auto",tuned)]
+                    if lean: arms.append((lean,"lean_auto","auto",tuned))
+                    if projection: arms.extend([(projection,"projection_auto","auto",tuned),(projected_source,"projected_source_auto","auto",tuned),(projected_fused,"projected_fused_auto","auto",tuned)])
                     rng.shuffle(arms)
                     for w,label,mode,t in arms:
                         track(w,label,scope,"query",target=t,mode=mode,ids=ids)
                         reports[label][-1]["repeat"]=repeat
             # Handler samples are serial, in exactly the order of completed requests.
-            for w in (src,arf):
+            for w in (w for w in (src,arf,lean,projection,projected_source,projected_fused) if w is not None):
                 timing=w.times(expected=len(logging[w.backend]))
                 for rec,t in zip(logging[w.backend],timing): rec["server_cpu_ns"]=t
     arms={k:totals(v) for k,v in reports.items()}
@@ -122,14 +144,38 @@ def run_case(nodes,workload,repeats,seed,groups_override=None):
     direct_once=combine(arms["source_ingest"],tuned)
     arf_once=combine(arms["arf_ingest"],actual)
     shadow=combine(arms["source_ingest"],arms["arf_ingest"],actual)
+    comparison={
+        "arf_vs_full_query":delta(actual,full),
+        "arf_vs_tuned_query":delta(actual,tuned),
+        "arf_vs_tuned_replacement_ingest_query":delta(arf_once,direct_once),
+        "arf_vs_tuned_with_incremental_mirror":delta(shadow,direct_once),
+    }
+    measured=["source_full","source_tuned","arf_auto"]
+    if include_lean:
+        candidate=arms["lean_auto"]
+        comparison.update(lean_vs_arf_query=delta(candidate,actual),lean_vs_tuned_query=delta(candidate,tuned),
+            lean_vs_tuned_replacement_ingest_query=delta(combine(arms["lean_ingest"],candidate),direct_once),
+            lean_vs_tuned_with_incremental_mirror=delta(combine(arms["source_ingest"],arms["lean_ingest"],candidate),direct_once))
+        measured.append("lean_auto")
+    if include_projection:
+        proj=arms["projection_auto"]; sqlp=arms["projected_source_auto"]
+        proj_once=combine(arms["projection_ingest"],proj)
+        sqlp_once=combine(arms["projected_source_ingest"],sqlp)
+        comparison.update(projection_vs_lean_query=delta(proj,arms["lean_auto"]),
+            projection_vs_tuned_query=delta(proj,tuned),
+            projection_vs_projected_sql_query=delta(proj,sqlp),
+            projection_vs_projected_fused_query=delta(proj,arms["projected_fused_auto"]),
+            projected_sql_vs_tuned_query=delta(sqlp,tuned),
+            projection_vs_lean_replacement_ingest_query=delta(proj_once,combine(arms["lean_ingest"],arms["lean_auto"])),
+            projection_vs_tuned_replacement_ingest_query=delta(proj_once,direct_once),
+            projection_vs_projected_sql_replacement_ingest_query=delta(proj_once,sqlp_once),
+            projection_vs_projected_fused_replacement_ingest_query=delta(proj_once,combine(arms["projected_fused_ingest"],arms["projected_fused_auto"])),
+            projection_vs_projected_sql_with_incremental_mirror=delta(combine(arms["projected_source_ingest"],arms["projection_ingest"],proj),sqlp_once),
+            projection_vs_tuned_with_incremental_mirror=delta(combine(arms["source_ingest"],arms["projection_ingest"],proj),direct_once))
+        measured.extend(["projection_auto","projected_source_auto","projected_fused_auto"])
     return {"workload":workload,"nodes":nodes,"scopes":len(groups),"query_repeats":repeats,
-            "oracle_build_cpu_ns":oracle_build,"oracle_passed_measured_queries":sum(arms[k]["count"] for k in ("source_full","source_tuned","arf_auto")),
-            "arms":arms,"comparison":{
-                "arf_vs_full_query":delta(actual,full),
-                "arf_vs_tuned_query":delta(actual,tuned),
-                "arf_vs_tuned_replacement_ingest_query":delta(arf_once,direct_once),
-                "arf_vs_tuned_with_incremental_mirror":delta(shadow,direct_once),
-            },"samples":reports}
+            "oracle_build_cpu_ns":oracle_build,"oracle_passed_measured_queries":sum(arms[k]["count"] for k in measured),
+            "arms":arms,"comparison":comparison,"samples":reports}
 
 def main():
     p=argparse.ArgumentParser()
@@ -138,11 +184,13 @@ def main():
     p.add_argument("--seed",type=int,default=2026)
     p.add_argument("--workloads",nargs="+",choices=list(WORKLOADS),default=list(WORKLOADS))
     p.add_argument("--output",required=True)
+    p.add_argument("--include-lean",action="store_true",help="compare research-only lean candidate; product remains frozen")
+    p.add_argument("--include-projection",action="store_true",help="include projection and equivalent conventional projected source; implies lean")
     args=p.parse_args()
     if not 1<=args.nodes<=65536 or not 1<=args.repeats<=100: p.error("bounds")
     results={"experiment":"ARF v0.3 immutable code vs independent SQL direct baselines",
              "environment":{"python":sys.version,"platform":platform.platform(),"hostname_omitted":True},
-             "seed":args.seed,"boundary":{
+             "seed":args.seed,"lean_experiment":args.include_lean or args.include_projection,"projection_experiment":args.include_projection,"boundary":{
                  "network":"successful request and response application TCP frame bytes including 4-byte prefixes; no TCP/IP headers, retransmits or failure bytes",
                  "cpu":"client serialization/transport/decompression/parse process CPU plus server request handler process CPU; excludes processes startup, accept-loop CPU, instrumentation, oracle (measured separately), and OS/kernel overhead",
                  "latency":"client elapsed time per request through decoded response; serial loopback, nearest-rank percentiles",
@@ -151,8 +199,8 @@ def main():
                  "limits":"synthetic fixtures, isolated loopback, SQLite FULL/WAL; no production data, concurrency, energy, model calls, or monetary claims"
              },"rows":[]}
     for w in args.workloads:
-        row=run_case(args.nodes,w,args.repeats,args.seed)
+        row=run_case(args.nodes,w,args.repeats,args.seed,include_lean=args.include_lean,include_projection=args.include_projection)
         results["rows"].append(row)
-        print(w,row["comparison"]["arf_vs_tuned_query"],flush=True)
+        print(w,row["comparison"]["arf_vs_tuned_query"],row["comparison"].get("lean_vs_tuned_query"),row["comparison"].get("projection_vs_lean_query"),row["comparison"].get("projection_vs_projected_sql_query"),flush=True)
     with open(args.output,"w",encoding="utf-8") as file: json.dump(results,file,indent=2);file.write("\n")
 if __name__=="__main__": main()

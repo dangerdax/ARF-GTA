@@ -1,0 +1,866 @@
+{
+  "arf": {
+    "telemetry": {
+      "cold": {
+        "reference": {
+          "cpu_ns": 1172359.40625,
+          "bytes": 1224.3125
+        },
+        "retransmit": {
+          "cpu_ns": 2128612.0625,
+          "bytes": 1255.03125
+        },
+        "direct": {
+          "cpu_ns": 1000671.09375,
+          "bytes": 1015.5
+        }
+      },
+      "warm1": {
+        "reference": {
+          "cpu_ns": 1205891.53125,
+          "bytes": 1207.0
+        },
+        "retransmit": {
+          "cpu_ns": 1279587.6875,
+          "bytes": 1319.625
+        },
+        "direct": {
+          "cpu_ns": 1015938.125,
+          "bytes": 1015.5
+        }
+      },
+      "warm2": {
+        "reference": {
+          "cpu_ns": 1255499.34375,
+          "bytes": 1202.0625
+        },
+        "retransmit": {
+          "cpu_ns": 1204072.59375,
+          "bytes": 1255.1875
+        },
+        "direct": {
+          "cpu_ns": 1036290.53125,
+          "bytes": 1015.5
+        }
+      },
+      "post_append": {
+        "reference": {
+          "cpu_ns": 1269865.15625,
+          "bytes": 2459.8125
+        },
+        "retransmit": {
+          "cpu_ns": 1294522.0625,
+          "bytes": 2517.6875
+        },
+        "direct": {
+          "cpu_ns": 1216810.0,
+          "bytes": 1651.0
+        }
+      },
+      "postwarm1": {
+        "reference": {
+          "cpu_ns": 1127938.09375,
+          "bytes": 1953.75
+        },
+        "retransmit": {
+          "cpu_ns": 1351504.75,
+          "bytes": 2517.5
+        },
+        "direct": {
+          "cpu_ns": 1058496.90625,
+          "bytes": 1651.0
+        }
+      },
+      "postwarm2": {
+        "reference": {
+          "cpu_ns": 1161809.21875,
+          "bytes": 1955.1875
+        },
+        "retransmit": {
+          "cpu_ns": 1140934.125,
+          "bytes": 2517.96875
+        },
+        "direct": {
+          "cpu_ns": 1200594.625,
+          "bytes": 1651.0
+        }
+      }
+    },
+    "compressible": {
+      "cold": {
+        "reference": {
+          "cpu_ns": 1191395.71875,
+          "bytes": 636.875
+        },
+        "retransmit": {
+          "cpu_ns": 1102704.90625,
+          "bytes": 599.3125
+        },
+        "direct": {
+          "cpu_ns": 1013863.875,
+          "bytes": 433.0
+        }
+      },
+      "warm1": {
+        "reference": {
+          "cpu_ns": 1245212.84375,
+          "bytes": 619.71875
+        },
+        "retransmit": {
+          "cpu_ns": 1129334.5,
+          "bytes": 599.40625
+        },
+        "direct": {
+          "cpu_ns": 1028185.90625,
+          "bytes": 433.0
+        }
+      },
+      "warm2": {
+        "reference": {
+          "cpu_ns": 1094858.25,
+          "bytes": 606.46875
+        },
+        "retransmit": {
+          "cpu_ns": 1117300.21875,
+          "bytes": 599.21875
+        },
+        "direct": {
+          "cpu_ns": 920165.9375,
+          "bytes": 433.0
+        }
+      },
+      "post_append": {
+        "reference": {
+          "cpu_ns": 1310309.1875,
+          "bytes": 731.96875
+        },
+        "retransmit": {
+          "cpu_ns": 1214581.09375,
+          "bytes": 677.28125
+        },
+        "direct": {
+          "cpu_ns": 1249621.40625,
+          "bytes": 482.6875
+        }
+      },
+      "postwarm1": {
+        "reference": {
+          "cpu_ns": 1258311.25,
+          "bytes": 786.78125
+        },
+        "retransmit": {
+          "cpu_ns": 1369315.28125,
+          "bytes": 706.1875
+        },
+        "direct": {
+          "cpu_ns": 1048837.53125,
+          "bytes": 482.6875
+        }
+      },
+      "postwarm2": {
+        "reference": {
+          "cpu_ns": 1250943.84375,
+          "bytes": 864.6875
+        },
+        "retransmit": {
+          "cpu_ns": 1102303.90625,
+          "bytes": 677.8125
+        },
+        "direct": {
+          "cpu_ns": 1028297.15625,
+          "bytes": 482.6875
+        }
+      }
+    },
+    "high_alert": {
+      "cold": {
+        "reference": {
+          "cpu_ns": 3733392.25,
+          "bytes": 24683.65625
+        },
+        "retransmit": {
+          "cpu_ns": 4097132.1875,
+          "bytes": 26341.1875
+        },
+        "direct": {
+          "cpu_ns": 2797337.40625,
+          "bytes": 20565.34375
+        }
+      },
+      "warm1": {
+        "reference": {
+          "cpu_ns": 2785459.5625,
+          "bytes": 21662.5
+        },
+        "retransmit": {
+          "cpu_ns": 2910620.6875,
+          "bytes": 26125.28125
+        },
+        "direct": {
+          "cpu_ns": 2365304.65625,
+          "bytes": 20565.34375
+        }
+      },
+      "warm2": {
+        "reference": {
+          "cpu_ns": 2607809.6875,
+          "bytes": 21648.46875
+        },
+        "retransmit": {
+          "cpu_ns": 3140943.03125,
+          "bytes": 26126.5
+        },
+        "direct": {
+          "cpu_ns": 2454650.90625,
+          "bytes": 20565.34375
+        }
+      },
+      "post_append": {
+        "reference": {
+          "cpu_ns": 3164303.84375,
+          "bytes": 24529.84375
+        },
+        "retransmit": {
+          "cpu_ns": 3298064.84375,
+          "bytes": 28594.8125
+        },
+        "direct": {
+          "cpu_ns": 2749860.125,
+          "bytes": 22234.53125
+        }
+      },
+      "postwarm1": {
+        "reference": {
+          "cpu_ns": 3070352.875,
+          "bytes": 23548.03125
+        },
+        "retransmit": {
+          "cpu_ns": 3123301.21875,
+          "bytes": 28520.375
+        },
+        "direct": {
+          "cpu_ns": 2490605.75,
+          "bytes": 22234.53125
+        }
+      },
+      "postwarm2": {
+        "reference": {
+          "cpu_ns": 2871761.96875,
+          "bytes": 23542.875
+        },
+        "retransmit": {
+          "cpu_ns": 3574310.125,
+          "bytes": 28447.34375
+        },
+        "direct": {
+          "cpu_ns": 2917636.8125,
+          "bytes": 22234.53125
+        }
+      }
+    },
+    "full_retrieval": {
+      "cold": {
+        "reference": {
+          "cpu_ns": 8076185.09375,
+          "bytes": 75815.6875
+        },
+        "retransmit": {
+          "cpu_ns": 8810906.5625,
+          "bytes": 79374.03125
+        },
+        "direct": {
+          "cpu_ns": 6830155.0,
+          "bytes": 69148.0
+        }
+      },
+      "warm1": {
+        "reference": {
+          "cpu_ns": 7539079.75,
+          "bytes": 71959.0625
+        },
+        "retransmit": {
+          "cpu_ns": 7999976.59375,
+          "bytes": 79374.21875
+        },
+        "direct": {
+          "cpu_ns": 7206456.96875,
+          "bytes": 69148.0
+        }
+      },
+      "warm2": {
+        "reference": {
+          "cpu_ns": 7300103.46875,
+          "bytes": 71958.9375
+        },
+        "retransmit": {
+          "cpu_ns": 9987002.84375,
+          "bytes": 79374.25
+        },
+        "direct": {
+          "cpu_ns": 7226020.21875,
+          "bytes": 69148.0
+        }
+      },
+      "post_append": {
+        "reference": {
+          "cpu_ns": 8508574.09375,
+          "bytes": 82610.90625
+        },
+        "retransmit": {
+          "cpu_ns": 10905415.15625,
+          "bytes": 90492.90625
+        },
+        "direct": {
+          "cpu_ns": 8208857.21875,
+          "bytes": 78855.5
+        }
+      },
+      "postwarm1": {
+        "reference": {
+          "cpu_ns": 8907251.625,
+          "bytes": 82044.90625
+        },
+        "retransmit": {
+          "cpu_ns": 9733154.34375,
+          "bytes": 90493.0
+        },
+        "direct": {
+          "cpu_ns": 7729040.5625,
+          "bytes": 78855.5
+        }
+      },
+      "postwarm2": {
+        "reference": {
+          "cpu_ns": 8699690.40625,
+          "bytes": 82645.0625
+        },
+        "retransmit": {
+          "cpu_ns": 9477175.0,
+          "bytes": 90493.625
+        },
+        "direct": {
+          "cpu_ns": 7939201.3125,
+          "bytes": 78855.5
+        }
+      }
+    },
+    "small_records": {
+      "cold": {
+        "reference": {
+          "cpu_ns": 1076697.28125,
+          "bytes": 605.25
+        },
+        "retransmit": {
+          "cpu_ns": 1067271.75,
+          "bytes": 599.3125
+        },
+        "direct": {
+          "cpu_ns": 888580.96875,
+          "bytes": 433.0
+        }
+      },
+      "warm1": {
+        "reference": {
+          "cpu_ns": 1326177.625,
+          "bytes": 606.28125
+        },
+        "retransmit": {
+          "cpu_ns": 1215764.875,
+          "bytes": 599.5
+        },
+        "direct": {
+          "cpu_ns": 1018000.59375,
+          "bytes": 433.0
+        }
+      },
+      "warm2": {
+        "reference": {
+          "cpu_ns": 1429238.90625,
+          "bytes": 606.25
+        },
+        "retransmit": {
+          "cpu_ns": 1140341.78125,
+          "bytes": 599.28125
+        },
+        "direct": {
+          "cpu_ns": 875037.34375,
+          "bytes": 433.0
+        }
+      },
+      "post_append": {
+        "reference": {
+          "cpu_ns": 1130024.78125,
+          "bytes": 736.75
+        },
+        "retransmit": {
+          "cpu_ns": 1119386.375,
+          "bytes": 683.21875
+        },
+        "direct": {
+          "cpu_ns": 943409.21875,
+          "bytes": 483.09375
+        }
+      },
+      "postwarm1": {
+        "reference": {
+          "cpu_ns": 1234610.59375,
+          "bytes": 785.84375
+        },
+        "retransmit": {
+          "cpu_ns": 1207431.375,
+          "bytes": 683.96875
+        },
+        "direct": {
+          "cpu_ns": 960878.46875,
+          "bytes": 483.09375
+        }
+      },
+      "postwarm2": {
+        "reference": {
+          "cpu_ns": 1229614.46875,
+          "bytes": 847.09375
+        },
+        "retransmit": {
+          "cpu_ns": 1053928.0,
+          "bytes": 684.03125
+        },
+        "direct": {
+          "cpu_ns": 875011.625,
+          "bytes": 483.09375
+        }
+      }
+    }
+  },
+  "conventional": {
+    "telemetry": {
+      "cold": {
+        "reference": {
+          "cpu_ns": 1160394.59375,
+          "bytes": 1224.28125
+        },
+        "retransmit": {
+          "cpu_ns": 1344226.0625,
+          "bytes": 1268.0625
+        },
+        "direct": {
+          "cpu_ns": 1349198.1875,
+          "bytes": 1015.5
+        }
+      },
+      "warm1": {
+        "reference": {
+          "cpu_ns": 1153825.59375,
+          "bytes": 1188.875
+        },
+        "retransmit": {
+          "cpu_ns": 1091961.59375,
+          "bytes": 1255.28125
+        },
+        "direct": {
+          "cpu_ns": 985443.15625,
+          "bytes": 1015.5
+        }
+      },
+      "warm2": {
+        "reference": {
+          "cpu_ns": 1204567.96875,
+          "bytes": 1207.0
+        },
+        "retransmit": {
+          "cpu_ns": 1158483.65625,
+          "bytes": 1255.0
+        },
+        "direct": {
+          "cpu_ns": 991243.125,
+          "bytes": 1015.5
+        }
+      },
+      "post_append": {
+        "reference": {
+          "cpu_ns": 1372656.21875,
+          "bytes": 2457.78125
+        },
+        "retransmit": {
+          "cpu_ns": 1384508.21875,
+          "bytes": 2517.59375
+        },
+        "direct": {
+          "cpu_ns": 1144864.3125,
+          "bytes": 1651.0
+        }
+      },
+      "postwarm1": {
+        "reference": {
+          "cpu_ns": 1116502.6875,
+          "bytes": 1953.9375
+        },
+        "retransmit": {
+          "cpu_ns": 1236157.875,
+          "bytes": 2517.34375
+        },
+        "direct": {
+          "cpu_ns": 1014305.3125,
+          "bytes": 1651.0
+        }
+      },
+      "postwarm2": {
+        "reference": {
+          "cpu_ns": 1356599.8125,
+          "bytes": 1953.5625
+        },
+        "retransmit": {
+          "cpu_ns": 1234114.0625,
+          "bytes": 2479.125
+        },
+        "direct": {
+          "cpu_ns": 1054060.71875,
+          "bytes": 1651.0
+        }
+      }
+    },
+    "compressible": {
+      "cold": {
+        "reference": {
+          "cpu_ns": 1116051.75,
+          "bytes": 623.59375
+        },
+        "retransmit": {
+          "cpu_ns": 1100017.59375,
+          "bytes": 599.3125
+        },
+        "direct": {
+          "cpu_ns": 1009651.0,
+          "bytes": 433.0
+        }
+      },
+      "warm1": {
+        "reference": {
+          "cpu_ns": 1229066.28125,
+          "bytes": 606.46875
+        },
+        "retransmit": {
+          "cpu_ns": 1453731.5,
+          "bytes": 599.46875
+        },
+        "direct": {
+          "cpu_ns": 1081340.8125,
+          "bytes": 433.0
+        }
+      },
+      "warm2": {
+        "reference": {
+          "cpu_ns": 1092204.625,
+          "bytes": 606.53125
+        },
+        "retransmit": {
+          "cpu_ns": 1069452.40625,
+          "bytes": 599.3125
+        },
+        "direct": {
+          "cpu_ns": 963678.15625,
+          "bytes": 433.0
+        }
+      },
+      "post_append": {
+        "reference": {
+          "cpu_ns": 1233384.0,
+          "bytes": 739.59375
+        },
+        "retransmit": {
+          "cpu_ns": 1218176.65625,
+          "bytes": 692.90625
+        },
+        "direct": {
+          "cpu_ns": 1183957.65625,
+          "bytes": 482.6875
+        }
+      },
+      "postwarm1": {
+        "reference": {
+          "cpu_ns": 1104457.84375,
+          "bytes": 786.46875
+        },
+        "retransmit": {
+          "cpu_ns": 1538397.65625,
+          "bytes": 677.6875
+        },
+        "direct": {
+          "cpu_ns": 969723.96875,
+          "bytes": 482.6875
+        }
+      },
+      "postwarm2": {
+        "reference": {
+          "cpu_ns": 1221870.03125,
+          "bytes": 786.65625
+        },
+        "retransmit": {
+          "cpu_ns": 1222392.25,
+          "bytes": 677.625
+        },
+        "direct": {
+          "cpu_ns": 1020859.875,
+          "bytes": 482.6875
+        }
+      }
+    },
+    "high_alert": {
+      "cold": {
+        "reference": {
+          "cpu_ns": 4410952.71875,
+          "bytes": 24684.3125
+        },
+        "retransmit": {
+          "cpu_ns": 3311784.75,
+          "bytes": 26462.625
+        },
+        "direct": {
+          "cpu_ns": 2588579.125,
+          "bytes": 20565.34375
+        }
+      },
+      "warm1": {
+        "reference": {
+          "cpu_ns": 2600626.4375,
+          "bytes": 21657.3125
+        },
+        "retransmit": {
+          "cpu_ns": 3129073.0,
+          "bytes": 26053.84375
+        },
+        "direct": {
+          "cpu_ns": 2359836.3125,
+          "bytes": 20565.34375
+        }
+      },
+      "warm2": {
+        "reference": {
+          "cpu_ns": 2672792.75,
+          "bytes": 21657.0625
+        },
+        "retransmit": {
+          "cpu_ns": 2970777.0,
+          "bytes": 26125.625
+        },
+        "direct": {
+          "cpu_ns": 2518031.6875,
+          "bytes": 20565.34375
+        }
+      },
+      "post_append": {
+        "reference": {
+          "cpu_ns": 3109760.59375,
+          "bytes": 24543.375
+        },
+        "retransmit": {
+          "cpu_ns": 3498362.8125,
+          "bytes": 28483.375
+        },
+        "direct": {
+          "cpu_ns": 2757315.21875,
+          "bytes": 22234.53125
+        }
+      },
+      "postwarm1": {
+        "reference": {
+          "cpu_ns": 2808544.28125,
+          "bytes": 23747.90625
+        },
+        "retransmit": {
+          "cpu_ns": 3440721.15625,
+          "bytes": 28668.34375
+        },
+        "direct": {
+          "cpu_ns": 2604897.21875,
+          "bytes": 22234.53125
+        }
+      },
+      "postwarm2": {
+        "reference": {
+          "cpu_ns": 2944858.125,
+          "bytes": 23548.625
+        },
+        "retransmit": {
+          "cpu_ns": 3569109.65625,
+          "bytes": 28370.0
+        },
+        "direct": {
+          "cpu_ns": 3225958.8125,
+          "bytes": 22234.53125
+        }
+      }
+    },
+    "full_retrieval": {
+      "cold": {
+        "reference": {
+          "cpu_ns": 7977612.5625,
+          "bytes": 75815.1875
+        },
+        "retransmit": {
+          "cpu_ns": 7323489.375,
+          "bytes": 79374.34375
+        },
+        "direct": {
+          "cpu_ns": 8182295.15625,
+          "bytes": 69148.0
+        }
+      },
+      "warm1": {
+        "reference": {
+          "cpu_ns": 7458534.4375,
+          "bytes": 72223.46875
+        },
+        "retransmit": {
+          "cpu_ns": 7751320.71875,
+          "bytes": 79374.15625
+        },
+        "direct": {
+          "cpu_ns": 7138380.4375,
+          "bytes": 69148.0
+        }
+      },
+      "warm2": {
+        "reference": {
+          "cpu_ns": 6594984.90625,
+          "bytes": 71959.15625
+        },
+        "retransmit": {
+          "cpu_ns": 7759459.65625,
+          "bytes": 79374.34375
+        },
+        "direct": {
+          "cpu_ns": 6716061.3125,
+          "bytes": 69148.0
+        }
+      },
+      "post_append": {
+        "reference": {
+          "cpu_ns": 8497984.78125,
+          "bytes": 82611.0625
+        },
+        "retransmit": {
+          "cpu_ns": 9613609.4375,
+          "bytes": 90492.65625
+        },
+        "direct": {
+          "cpu_ns": 7839234.3125,
+          "bytes": 78855.5
+        }
+      },
+      "postwarm1": {
+        "reference": {
+          "cpu_ns": 7471949.15625,
+          "bytes": 82344.65625
+        },
+        "retransmit": {
+          "cpu_ns": 9120081.75,
+          "bytes": 90492.65625
+        },
+        "direct": {
+          "cpu_ns": 8873308.46875,
+          "bytes": 78855.5
+        }
+      },
+      "postwarm2": {
+        "reference": {
+          "cpu_ns": 7923590.78125,
+          "bytes": 82044.46875
+        },
+        "retransmit": {
+          "cpu_ns": 9035399.71875,
+          "bytes": 90493.5625
+        },
+        "direct": {
+          "cpu_ns": 8075349.15625,
+          "bytes": 78855.5
+        }
+      }
+    },
+    "small_records": {
+      "cold": {
+        "reference": {
+          "cpu_ns": 1227410.34375,
+          "bytes": 605.34375
+        },
+        "retransmit": {
+          "cpu_ns": 1103392.65625,
+          "bytes": 599.40625
+        },
+        "direct": {
+          "cpu_ns": 965014.46875,
+          "bytes": 433.0
+        }
+      },
+      "warm1": {
+        "reference": {
+          "cpu_ns": 1187060.3125,
+          "bytes": 606.28125
+        },
+        "retransmit": {
+          "cpu_ns": 1043630.8125,
+          "bytes": 599.3125
+        },
+        "direct": {
+          "cpu_ns": 905647.8125,
+          "bytes": 433.0
+        }
+      },
+      "warm2": {
+        "reference": {
+          "cpu_ns": 1196870.96875,
+          "bytes": 624.59375
+        },
+        "retransmit": {
+          "cpu_ns": 1430111.375,
+          "bytes": 599.34375
+        },
+        "direct": {
+          "cpu_ns": 943198.125,
+          "bytes": 433.0
+        }
+      },
+      "post_append": {
+        "reference": {
+          "cpu_ns": 1151032.3125,
+          "bytes": 764.3125
+        },
+        "retransmit": {
+          "cpu_ns": 1075228.3125,
+          "bytes": 684.0625
+        },
+        "direct": {
+          "cpu_ns": 942362.65625,
+          "bytes": 483.09375
+        }
+      },
+      "postwarm1": {
+        "reference": {
+          "cpu_ns": 1185753.125,
+          "bytes": 805.125
+        },
+        "retransmit": {
+          "cpu_ns": 1119867.28125,
+          "bytes": 684.15625
+        },
+        "direct": {
+          "cpu_ns": 1071406.65625,
+          "bytes": 483.09375
+        }
+      },
+      "postwarm2": {
+        "reference": {
+          "cpu_ns": 1085593.875,
+          "bytes": 865.28125
+        },
+        "retransmit": {
+          "cpu_ns": 968769.8125,
+          "bytes": 698.125
+        },
+        "direct": {
+          "cpu_ns": 954746.53125,
+          "bytes": 483.09375
+        }
+      }
+    }
+  }
+}

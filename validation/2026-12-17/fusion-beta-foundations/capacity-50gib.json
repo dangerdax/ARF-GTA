@@ -1,0 +1,40 @@
+{
+  "boundary": "separate Linux processes; real HTTPS loopback; sparse zero-rich generated artifact, full uncompressed transfer; body bytes not wire bytes",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "result": {
+    "logical_bytes": 53687091200,
+    "nonzero_blocks": 64,
+    "seed": 8172,
+    "source_allocated_bytes": 67366912,
+    "published_allocated_bytes": 132124672,
+    "output_allocated_bytes": 132124672,
+    "manifest_bytes": 5686545,
+    "publication": {
+      "release_id": "40630c2961e3266c099dbb588e895191dcc7c5e29894f590aef52126b3f7723e",
+      "sha256": "78142a0e5c0f243236d8132ecf038052e2974f395d7d836a2cb38c1ce1535d59",
+      "size": 53687091200,
+      "project": "capacity-test",
+      "version": 1,
+      "cpu_ns": 92959596347,
+      "wall_ns": 102371913927,
+      "peak_rss_kib": 78452
+    },
+    "client": {
+      "layout": "whole",
+      "artifact_bytes": 53687091200,
+      "http_body_bytes": 53692777745,
+      "requests": 2,
+      "reused_bytes": 0,
+      "downloaded_bytes": 53687091200,
+      "cpu_ns": 81054067515,
+      "wall_ns": 92280953280,
+      "peak_rss_kib": 87228
+    },
+    "server": {
+      "peak_rss_kib": 57848,
+      "cpu_ns": 40358319380
+    },
+    "oracle": "independent cmp byte equality PASS"
+  }
+}

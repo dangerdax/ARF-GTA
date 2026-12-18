@@ -11,3 +11,13 @@ __pycache__/
 *.sqlite-shm
 results/recheck.json
 .DS_Store
+
+# native research build
+evaluation/download_fusion/_gear.so
+.arf-download-cache/
+
+# Linux engineering packaging outputs
+build/
+dist/
+*.egg-info/
+fusion_release/_gear*.so

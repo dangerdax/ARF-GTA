@@ -1,0 +1,85 @@
+{
+  "boundary": "OFFLINE_PUBLISHER_CODEC: separate processes, same artifact, Zstd compression only timed; exact roundtrip; peak RSS includes fixture and Python",
+  "seed": 73991,
+  "mib": 6,
+  "trials": [
+    {
+      "trial": 0,
+      "tuned": false,
+      "hash_log": 21,
+      "chain_log": 20,
+      "patch_bytes": 1999323,
+      "base_sha256": "4204aa3e01b867a3d7dbe4f0a14672598ec1efb88d2aaa4fefdc4c800fee9454",
+      "target_sha256": "dcd5b6096f420312fcbec3e359a8fe749e8451edfe2f1b34fc62cb22cca41422",
+      "cpu_ns": 82894358,
+      "wall_ns": 82906699,
+      "process_peak_rss_kib": 68060,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 0,
+      "tuned": true,
+      "hash_log": 23,
+      "chain_log": 20,
+      "patch_bytes": 49774,
+      "base_sha256": "4204aa3e01b867a3d7dbe4f0a14672598ec1efb88d2aaa4fefdc4c800fee9454",
+      "target_sha256": "dcd5b6096f420312fcbec3e359a8fe749e8451edfe2f1b34fc62cb22cca41422",
+      "cpu_ns": 406254507,
+      "wall_ns": 409346765,
+      "process_peak_rss_kib": 127328,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 1,
+      "tuned": false,
+      "hash_log": 21,
+      "chain_log": 20,
+      "patch_bytes": 1999323,
+      "base_sha256": "4204aa3e01b867a3d7dbe4f0a14672598ec1efb88d2aaa4fefdc4c800fee9454",
+      "target_sha256": "dcd5b6096f420312fcbec3e359a8fe749e8451edfe2f1b34fc62cb22cca41422",
+      "cpu_ns": 79667696,
+      "wall_ns": 79672228,
+      "process_peak_rss_kib": 68056,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 1,
+      "tuned": true,
+      "hash_log": 23,
+      "chain_log": 20,
+      "patch_bytes": 49774,
+      "base_sha256": "4204aa3e01b867a3d7dbe4f0a14672598ec1efb88d2aaa4fefdc4c800fee9454",
+      "target_sha256": "dcd5b6096f420312fcbec3e359a8fe749e8451edfe2f1b34fc62cb22cca41422",
+      "cpu_ns": 281215739,
+      "wall_ns": 281250738,
+      "process_peak_rss_kib": 127452,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 2,
+      "tuned": true,
+      "hash_log": 23,
+      "chain_log": 20,
+      "patch_bytes": 49774,
+      "base_sha256": "4204aa3e01b867a3d7dbe4f0a14672598ec1efb88d2aaa4fefdc4c800fee9454",
+      "target_sha256": "dcd5b6096f420312fcbec3e359a8fe749e8451edfe2f1b34fc62cb22cca41422",
+      "cpu_ns": 305817349,
+      "wall_ns": 305844357,
+      "process_peak_rss_kib": 127568,
+      "oracle": "PASS"
+    },
+    {
+      "trial": 2,
+      "tuned": false,
+      "hash_log": 21,
+      "chain_log": 20,
+      "patch_bytes": 1999323,
+      "base_sha256": "4204aa3e01b867a3d7dbe4f0a14672598ec1efb88d2aaa4fefdc4c800fee9454",
+      "target_sha256": "dcd5b6096f420312fcbec3e359a8fe749e8451edfe2f1b34fc62cb22cca41422",
+      "cpu_ns": 85005583,
+      "wall_ns": 85009941,
+      "process_peak_rss_kib": 68056,
+      "oracle": "PASS"
+    }
+  ]
+}

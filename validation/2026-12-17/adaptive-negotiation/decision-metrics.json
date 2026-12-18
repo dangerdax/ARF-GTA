@@ -1,0 +1,59 @@
+{
+  "calibration_verified": 5760,
+  "heldout_verified": 9600,
+  "adaptive_consumer_responses": 1920,
+  "paired_waves": 120,
+  "within_8_pct": 0.6916666666666667,
+  "beyond_15_pct": 0.20833333333333334,
+  "overall_J_ratio": 0.9753944905616001,
+  "lifecycle_J_ratio": 0.9789294390445696,
+  "workload_ratios": {
+    "telemetry": 0.9960027168755686,
+    "compressible": 0.9717825923848719,
+    "high_alert": 0.9932564136134527,
+    "full_retrieval": 0.9585125085529822,
+    "small_records": 1.0530732049721365
+  },
+  "workloads_le_095": 0,
+  "regression_control": {
+    "compressible": {
+      "reference_worst": 1.0243274651426644,
+      "adaptive_worst": 1.0215525023168153,
+      "improvement": 0.0027749628258491033
+    },
+    "small_records": {
+      "reference_worst": 1.2293126506260839,
+      "adaptive_worst": 1.1454605074563553,
+      "improvement": 0.08385214316972855
+    }
+  },
+  "steady_flips": 4,
+  "steady_denominator": 1280,
+  "steady_flips_per_1000": 3.125,
+  "all_flips": 28,
+  "all_flips_per_1000": 14.583333333333334,
+  "strategies_arf": {
+    "direct": 1664,
+    "reference": 192,
+    "retransmit": 64
+  },
+  "strategies_conventional": {
+    "reference": 320,
+    "direct": 1536,
+    "retransmit": 64
+  },
+  "prediction_median_signed_pct": 3.3675520730403807,
+  "prediction_median_abs_pct": 7.765897199666311,
+  "workload_within_8pct": {
+    "telemetry": 0.625,
+    "compressible": 0.7083333333333334,
+    "high_alert": 0.75,
+    "full_retrieval": 0.7916666666666666,
+    "small_records": 0.5833333333333334
+  },
+  "gate_A": false,
+  "gate_B": false,
+  "gate_C": false,
+  "gate_D": true,
+  "gate_E": true
+}

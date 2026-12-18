@@ -1,0 +1,13 @@
+======================================================================
+FAIL: test_live_header_change_selects_configured_fallback_after_verified_seed (test_fusion_adaptive_codecs.AdaptiveCodecsTest.test_live_header_change_selects_configured_fallback_after_verified_seed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/d2ed45b6071b/arf/tests/test_fusion_adaptive_codecs.py", line 217, in test_live_header_change_selects_configured_fallback_after_verified_seed
+    guard=result['decision']['profile_guard'];self.assertTrue(guard['manifest_change'])
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 121 tests in 50.761s
+
+FAILED (failures=1)
