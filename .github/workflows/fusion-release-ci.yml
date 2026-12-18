@@ -79,6 +79,22 @@ jobs:
           "$RUNNER_TEMP/pilot-build/bin/python" packaging/reproducible_build.py --wheelhouse "$RUNNER_TEMP/pilot-wheelhouse" --output "$RUNNER_TEMP/pilot-release" --source-ref "$(git rev-parse HEAD)"
           "$RUNNER_TEMP/pilot-build/bin/python" packaging/container_gate.py --wheelhouse "$RUNNER_TEMP/pilot-wheelhouse" --release "$RUNNER_TEMP/pilot-release" --context "$RUNNER_TEMP/pilot-context" --evidence container-evidence/context.json
           cp "$RUNNER_TEMP/pilot-release/build-evidence.json" container-evidence/
+      - name: Acquire authenticated Debian patch bundle for offline qualification
+        run: |
+          set -euo pipefail
+          context="$RUNNER_TEMP/pilot-context"
+          mkdir "$context/os-patches"
+          base=$(python -c 'import json; b=json.load(open("packaging/container-input-lock.json"))["base"]; print(b["repository"]+"@"+b["manifest_digest"])')
+          docker run --rm --platform linux/amd64 --mount "type=bind,source=$context/os-patches,target=/patches" "$base" sh -ec '
+            apt-get -o APT::Update::Error-Mode=any update
+            apt-get -y --download-only --no-install-recommends -o Dir::Cache::archives=/patches install libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 libssl3t64=3.5.10-1~deb13u1 openssl=3.5.10-1~deb13u1 libzstd1=1.5.7+dfsg-1+deb13u1 login.defs=1:4.17.5-0+deb13u1 passwd=1:4.17.5-0+deb13u1
+            cd /patches
+            rm -rf partial lock
+            sha256sum ./*.deb > SHA256SUMS
+          '
+          cp "$context/os-patches/SHA256SUMS" container-evidence/os-patches.sha256
+          # Record added inputs; acquisition hashes are evidence, not preapproved pins.
+          python -c 'import hashlib,json,pathlib,sys; p=pathlib.Path(sys.argv[1]); e=pathlib.Path("container-evidence/context.json"); d=json.loads(e.read_text()); d["files"].update({x.relative_to(p).as_posix():hashlib.sha256(x.read_bytes()).hexdigest() for x in (p/"os-patches").iterdir() if x.is_file()}); e.write_text(json.dumps(d,indent=2,sort_keys=True)+"\n")' "$context"
       - name: Build digest-pinned pilot image with offline RUN steps
         id: image
         run: |
