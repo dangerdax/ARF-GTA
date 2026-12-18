@@ -199,7 +199,7 @@ jobs:
           "$RUNNER_TEMP/arf-trivy/trivy" --version | tee container-evidence/scanner-version.txt
           # No ignore-unfixed, no ignore policy, no success on scan failure.
           set +e
-          "$RUNNER_TEMP/arf-trivy/trivy" --cache-dir "$RUNNER_TEMP/arf-trivy-cache" image --input "$RUNNER_TEMP/pilot-image.tar" --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --timeout 10m --format json --output container-evidence/vulnerability-scan.json
+          "$RUNNER_TEMP/arf-trivy/trivy" --cache-dir "$RUNNER_TEMP/arf-trivy-cache" image --input "$RUNNER_TEMP/pilot-image.tar" --scanners vuln --list-all-pkgs --severity HIGH,CRITICAL --exit-code 1 --timeout 10m --format json --output container-evidence/vulnerability-scan.json
           scan_status=$?
           set -e
           printf '%s\n' "$scan_status" > container-evidence/scanner-exit-code.txt
@@ -212,7 +212,7 @@ jobs:
             docker image inspect arf-pilot:minimal-experiment > container-evidence/minimal-image-inspect.json
             sha256sum "$RUNNER_TEMP/minimal-image.tar" > container-evidence/minimal-image-tar.sha256
             set +e
-            "$RUNNER_TEMP/arf-trivy/trivy" --cache-dir "$RUNNER_TEMP/arf-trivy-cache" image --input "$RUNNER_TEMP/minimal-image.tar" --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --timeout 10m --format json --output container-evidence/minimal-vulnerability-scan.json
+            "$RUNNER_TEMP/arf-trivy/trivy" --cache-dir "$RUNNER_TEMP/arf-trivy-cache" image --input "$RUNNER_TEMP/minimal-image.tar" --scanners vuln --list-all-pkgs --severity HIGH,CRITICAL --exit-code 1 --timeout 10m --format json --output container-evidence/minimal-vulnerability-scan.json
             minimal_status=$?
             set -e
             printf '%s\n' "$minimal_status" > container-evidence/minimal-scanner-exit-code.txt
@@ -224,6 +224,10 @@ jobs:
             fi
           else
             echo "Experimental image unavailable" >&2
+            scan_status=1
+          fi
+          if ! python -c 'import json; d=json.load(open("container-evidence/vulnerability-scan.json")); assert d["Metadata"]["OS"]["Family"] == "debian"; assert any(r.get("Class") == "os-pkgs" and r.get("Packages") for r in d.get("Results", []))'; then
+            echo "Incomplete baseline OS scan coverage" >&2
             scan_status=1
           fi
           exit "$scan_status"
