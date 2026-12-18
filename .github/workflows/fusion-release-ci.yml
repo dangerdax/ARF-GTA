@@ -159,7 +159,7 @@ jobs:
           root, archive = sys.argv[1:]
           # Conservative prototype: retain complete library trees and package metadata.
           prefixes = ("usr/local/", "opt/arf/", "usr/lib/", "usr/lib64/", "lib/", "lib64/", "etc/ssl/", "etc/ld.so", "var/lib/dpkg/")
-          exact = {"usr/bin/dash", "usr/bin/sh", "bin", "lib", "lib64", "usr/lib64", "etc/passwd", "etc/group", "etc/nsswitch.conf", "etc/hosts", "etc/resolv.conf"}
+          exact = {"usr/bin/dash", "usr/bin/sh", "bin", "lib", "lib64", "usr/lib64", "etc/os-release", "usr/lib/os-release", "etc/debian_version", "etc/passwd", "etc/group", "etc/nsswitch.conf", "etc/hosts", "etc/resolv.conf"}
           with tarfile.open(archive) as t:
               members = [m for m in t if m.name.lstrip("./") in exact or m.name.lstrip("./").startswith(prefixes)]
               t.extractall(root, members=members, filter="fully_trusted")
@@ -217,6 +217,11 @@ jobs:
             set -e
             printf '%s\n' "$minimal_status" > container-evidence/minimal-scanner-exit-code.txt
             if [ "$minimal_status" -ne 0 ]; then scan_status=1; fi
+            # A missing OS classifier is not a clean vulnerability result.
+            if ! python -c 'import json; d=json.load(open("container-evidence/minimal-vulnerability-scan.json")); assert d["Metadata"]["OS"]["Family"] == "debian"; assert any(r.get("Class") == "os-pkgs" and r.get("Packages") for r in d.get("Results", []))'; then
+              echo "Incomplete OS scan coverage" >&2
+              scan_status=1
+            fi
           else
             echo "Experimental image unavailable" >&2
             scan_status=1
