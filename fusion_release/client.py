@@ -173,6 +173,12 @@ def _plan(m,partial,resuming,previous,state):
 
 def download(origin,token,ca,public,release_id,pin,project,version,output,state_dir,*,quota=128*1024**2,previous_path=None,whole=False,stop_after_batches=None,on_durable_batch=None,trust_policy=None,root_public=None,policy_generation=None,strategy="auto",link_mbps=100.0,rtt_ms=20.0,learn=False,guard_profile=True,allow_reference=True,window_optimization=True,trace_components=False):
     if type(trace_components) is not bool:raise ValueError('invalid trace option')
+    trace_start=time.perf_counter_ns() if trace_components else 0
+    trace_last=trace_start;trace_stages={}
+    def mark(stage):
+        nonlocal trace_last
+        if trace_components:
+            now=time.perf_counter_ns();trace_stages[stage]=now-trace_last;trace_last=now
     if strategy not in STRATEGIES or (whole and strategy not in ('auto','whole')) or (strategy in ('reference-zstd','segmented-reference','window-reference') and not allow_reference):
         raise ValueError('conflicting or invalid strategy')
     validate_hints(link_mbps,rtt_ms)
@@ -208,6 +214,7 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
         path='/v1/releases/'+release_id
         envelope=net.manifest(path);m=verify(envelope,public,release_id,pin,project,version)
         size=m['size']
+        mark('init_manifest')
         if learn:
             try:
                 profiles=Profiles(state.db);profile_key=scope(net.host,net.port,authority)
@@ -299,6 +306,7 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
             if segment_guard is not None:decision['segment_guard']=segment_guard
             if ref is not None:decision['reference']={'eligible':base is not None,'base_check_ns':reference_check_ns,
                 'base_bytes':ref['base_size'],'patch_bytes':ref['size'],'enabled':allow_reference}
+        mark('planning')
         if candidate is not None and candidate.name=='window-reference':
             from .segments import reconstruct_windows
             try:
@@ -400,15 +408,18 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
                 # Only the explicit unsupported-range signal may fall back.
                 # A corrupted representation or authorization error never does.
                 net.whole(path,part,size,pin);method='whole-fallback';received=size;reused=0
+        mark('execution')
         part.truncate(size);part.flush();os.fsync(part.fileno())
         if file_sha(partpath)!=pin:raise IntegrityError('final artifact digest mismatch')
         verify(envelope,public,release_id,pin,project,version) # expiry at commit
         # Commit monotonic acceptance before visibility: same release can be
         # retried after a crash; an older version cannot overwrite it.
         if trust is not None:trust.authorize(public)
+        mark('verification')
         state.accept_release(authority,version,pin,trust)
         part.close();part=None
         os.replace(partpath,output);fsync_dir(output.parent)
+        mark('installation')
         # Advisory only. Failure to persist a speed hint never changes the
         # result of an already verified committed artifact.
         saved=False
@@ -428,6 +439,11 @@ def download(origin,token,ca,public,release_id,pin,project,version,output,state_
             if decision is None:decision={'selected':method}
             decision['learning_profile']=describe(used,actual,measured)
             decision['learning_profile']['persisted']=saved
+        if trace_components and decision is not None:
+            mark('advisory')
+            decision['route_timing']={'schema':'arf-route-timing/1','stages_ns':trace_stages,
+                'total_ns':trace_last-trace_start,'observed':method,
+                'learning_eligible':candidate is not None and candidate.name==method and not net.retry_failures}
         return {'layout':method,'artifact_bytes':size,'http_body_bytes':net.bytes,'requests':net.requests,'reused_bytes':reused,'downloaded_bytes':received,**({'decision':decision} if decision is not None else {})}
     finally:
         if previous:previous.close()

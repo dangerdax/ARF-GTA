@@ -1,0 +1,2 @@
+PASS split retains all original trace values
+PASS identical split replay

@@ -1,0 +1,1155 @@
+{
+  "boundary": "Matched measured forced counterfactual; not actual adaptive execution. Real ZIP/TAR formats share a release pair; not independent families. Whole body and wall measurements include forced overhead.",
+  "calibration_rows": 198,
+  "exact": 486,
+  "warm_seeds": 15,
+  "twin_entries": 18,
+  "twin_drift_resets": 33,
+  "metrics": {
+    "a13-risk": {
+      "cases": 18,
+      "recommendations": 7,
+      "beneficial_over_5pct": 0,
+      "harm_over_10pct": 6,
+      "total_seconds": 1.548703015,
+      "total_http_body_bytes": 7504412,
+      "p95_regret": 2.25650848475705,
+      "median_regret": 0.20848018507322852,
+      "actual_extra_body_bytes": 3515649
+    },
+    "a14-twin": {
+      "cases": 18,
+      "recommendations": 0,
+      "beneficial_over_5pct": 0,
+      "harm_over_10pct": 0,
+      "total_seconds": 1.338644661,
+      "total_http_body_bytes": 4675182,
+      "p95_regret": 0.9150430355426085,
+      "median_regret": 0.014325764070810987,
+      "actual_extra_body_bytes": 0
+    },
+    "static": {
+      "cases": 18,
+      "recommendations": 0,
+      "beneficial_over_5pct": 0,
+      "harm_over_10pct": 0,
+      "total_seconds": 1.338644661,
+      "total_http_body_bytes": 4675182,
+      "p95_regret": 0.9150430355426085,
+      "median_regret": 0.014325764070810987,
+      "actual_extra_body_bytes": 0
+    }
+  },
+  "stage_summary": [
+    {
+      "case": "sparse-random-update",
+      "profile": "fast-loopback-known-nodelay",
+      "auto_routes": [
+        "window-reference",
+        "window-reference",
+        "window-reference"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 28.477836,
+        "planning": 0.509469,
+        "execution": 76.924059,
+        "verification": 11.090787,
+        "installation": 0.355988,
+        "advisory": 0.120151
+      },
+      "median_total_ms": 115.047701
+    },
+    {
+      "case": "sparse-random-update",
+      "profile": "fast-loopback-unknown-nodelay",
+      "auto_routes": [
+        "window-reference",
+        "window-reference",
+        "window-reference"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 16.710039,
+        "planning": 0.527086,
+        "execution": 48.26648,
+        "verification": 13.214834,
+        "installation": 0.27165,
+        "advisory": 0.225861
+      },
+      "median_total_ms": 79.743992
+    },
+    {
+      "case": "sparse-random-update",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "auto_routes": [
+        "window-reference",
+        "window-reference",
+        "window-reference"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 60.007992,
+        "planning": 0.946037,
+        "execution": 95.8011,
+        "verification": 11.432479,
+        "installation": 0.486083,
+        "advisory": 0.183076
+      },
+      "median_total_ms": 169.56707
+    },
+    {
+      "case": "shifted-mixed-update",
+      "profile": "fast-loopback-known-nodelay",
+      "auto_routes": [
+        "window-reference",
+        "window-reference",
+        "window-reference"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 16.321722,
+        "planning": 0.442298,
+        "execution": 45.586673,
+        "verification": 9.68288,
+        "installation": 0.329007,
+        "advisory": 0.120642
+      },
+      "median_total_ms": 74.603732
+    },
+    {
+      "case": "shifted-mixed-update",
+      "profile": "fast-loopback-unknown-nodelay",
+      "auto_routes": [
+        "window-reference",
+        "window-reference",
+        "window-reference"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 12.831316,
+        "planning": 0.472613,
+        "execution": 27.964526,
+        "verification": 8.498033,
+        "installation": 0.275646,
+        "advisory": 0.120232
+      },
+      "median_total_ms": 49.830224
+    },
+    {
+      "case": "shifted-mixed-update",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "auto_routes": [
+        "window-reference",
+        "window-reference",
+        "window-reference"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 59.147445,
+        "planning": 0.498773,
+        "execution": 76.783609,
+        "verification": 11.03957,
+        "installation": 0.50368,
+        "advisory": 0.188915
+      },
+      "median_total_ms": 147.318963
+    },
+    {
+      "case": "unrelated-compressible",
+      "profile": "fast-loopback-known-nodelay",
+      "auto_routes": [
+        "whole-zstd",
+        "whole-zstd",
+        "whole-zstd"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 15.022349,
+        "planning": 13.974958,
+        "execution": 30.880089,
+        "verification": 10.86761,
+        "installation": 0.33146,
+        "advisory": 0.235786
+      },
+      "median_total_ms": 71.541132
+    },
+    {
+      "case": "unrelated-compressible",
+      "profile": "fast-loopback-unknown-nodelay",
+      "auto_routes": [
+        "whole-zstd",
+        "whole-zstd",
+        "whole-zstd"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 14.086496,
+        "planning": 13.740325,
+        "execution": 12.477503,
+        "verification": 8.990688,
+        "installation": 0.242345,
+        "advisory": 0.109796
+      },
+      "median_total_ms": 51.026419
+    },
+    {
+      "case": "unrelated-compressible",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "auto_routes": [
+        "whole-zstd",
+        "whole-zstd",
+        "whole-zstd"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 74.454369,
+        "planning": 21.608458,
+        "execution": 66.191096,
+        "verification": 43.636013,
+        "installation": 3.968369,
+        "advisory": 0.474626
+      },
+      "median_total_ms": 241.462144
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-known-nodelay",
+      "auto_routes": [
+        "window-reference",
+        "window-reference",
+        "window-reference"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 14.848285,
+        "planning": 0.383869,
+        "execution": 4.629175,
+        "verification": 1.48477,
+        "installation": 0.19225,
+        "advisory": 0.102525
+      },
+      "median_total_ms": 22.269505
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-unknown-nodelay",
+      "auto_routes": [
+        "window-reference",
+        "window-reference",
+        "window-reference"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 13.805007,
+        "planning": 0.88148,
+        "execution": 4.215802,
+        "verification": 1.446232,
+        "installation": 0.196957,
+        "advisory": 0.097878
+      },
+      "median_total_ms": 22.937889
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "auto_routes": [
+        "window-reference",
+        "window-reference",
+        "window-reference"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 55.825939,
+        "planning": 0.513876,
+        "execution": 49.500625,
+        "verification": 1.930344,
+        "installation": 0.270107,
+        "advisory": 0.100221
+      },
+      "median_total_ms": 108.476671
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-known-nodelay",
+      "auto_routes": [
+        "whole-zstd",
+        "whole-zstd",
+        "whole-zstd"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 15.571701,
+        "planning": 0.681328,
+        "execution": 18.078859,
+        "verification": 6.845503,
+        "installation": 0.316378,
+        "advisory": 0.162826
+      },
+      "median_total_ms": 41.493529
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-unknown-nodelay",
+      "auto_routes": [
+        "whole-zstd",
+        "whole-zstd",
+        "whole-zstd"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 15.917607,
+        "planning": 0.679446,
+        "execution": 21.609659,
+        "verification": 7.961959,
+        "installation": 0.426353,
+        "advisory": 0.196577
+      },
+      "median_total_ms": 43.533914
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "auto_routes": [
+        "window-reference",
+        "window-reference",
+        "window-reference"
+      ],
+      "median_stage_ms": {
+        "init_manifest": 62.368696,
+        "planning": 1.303057,
+        "execution": 100.495853,
+        "verification": 9.22904,
+        "installation": 0.243617,
+        "advisory": 0.113522
+      },
+      "median_total_ms": 177.358165
+    }
+  ],
+  "skipped": [],
+  "rows": [
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 0,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.022750781,
+      "baseline_seconds": 0.022750781,
+      "regret": 0.1361775116788797,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 0,
+      "mode": "a13-risk",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.022750781,
+      "baseline_seconds": 0.022750781,
+      "regret": 0.1361775116788797,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 0,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.022750781,
+      "baseline_seconds": 0.022750781,
+      "regret": 0.1361775116788797,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 1,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.023764172,
+      "baseline_seconds": 0.023764172,
+      "regret": 0.06746645516334193,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 1,
+      "mode": "a13-risk",
+      "route": "whole",
+      "baseline": "window-reference",
+      "reason": "component-recovery",
+      "seconds": 0.024495113,
+      "baseline_seconds": 0.023764172,
+      "regret": 0.10029970507432351,
+      "wire": 777861,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 1,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.023764172,
+      "baseline_seconds": 0.023764172,
+      "regret": 0.06746645516334193,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 2,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.021382934,
+      "baseline_seconds": 0.021382934,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 2,
+      "mode": "a13-risk",
+      "route": "whole",
+      "baseline": "window-reference",
+      "reason": "component-recovery",
+      "seconds": 0.069633706,
+      "baseline_seconds": 0.021382934,
+      "regret": 2.25650848475705,
+      "wire": 777861,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 2,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.021382934,
+      "baseline_seconds": 0.021382934,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 0,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.029093513,
+      "baseline_seconds": 0.029093513,
+      "regret": 0.49182744947948476,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 0,
+      "mode": "a13-risk",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.029093513,
+      "baseline_seconds": 0.029093513,
+      "regret": 0.49182744947948476,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 0,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.029093513,
+      "baseline_seconds": 0.029093513,
+      "regret": 0.49182744947948476,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 1,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.019280766,
+      "baseline_seconds": 0.019280766,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 1,
+      "mode": "a13-risk",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.019280766,
+      "baseline_seconds": 0.019280766,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 1,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.019280766,
+      "baseline_seconds": 0.019280766,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 2,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.023434369,
+      "baseline_seconds": 0.023434369,
+      "regret": 0.34101794214154335,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 2,
+      "mode": "a13-risk",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.023434369,
+      "baseline_seconds": 0.023434369,
+      "regret": 0.34101794214154335,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 2,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.023434369,
+      "baseline_seconds": 0.023434369,
+      "regret": 0.34101794214154335,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 0,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.108858868,
+      "baseline_seconds": 0.108858868,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 0,
+      "mode": "a13-risk",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.108858868,
+      "baseline_seconds": 0.108858868,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 0,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.108858868,
+      "baseline_seconds": 0.108858868,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 1,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.124040513,
+      "baseline_seconds": 0.124040513,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 1,
+      "mode": "a13-risk",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.124040513,
+      "baseline_seconds": 0.124040513,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 1,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.124040513,
+      "baseline_seconds": 0.124040513,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 2,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.10783863,
+      "baseline_seconds": 0.10783863,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 2,
+      "mode": "a13-risk",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.10783863,
+      "baseline_seconds": 0.10783863,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-zip",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 2,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.10783863,
+      "baseline_seconds": 0.10783863,
+      "regret": 0.0,
+      "wire": 34563,
+      "baseline_wire": 34563,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 0,
+      "mode": "static",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "baseline",
+      "seconds": 0.071496931,
+      "baseline_seconds": 0.071496931,
+      "regret": 0.9150430355426085,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 0,
+      "mode": "a13-risk",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "baseline",
+      "seconds": 0.071496931,
+      "baseline_seconds": 0.071496931,
+      "regret": 0.9150430355426085,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 0,
+      "mode": "a14-twin",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.071496931,
+      "baseline_seconds": 0.071496931,
+      "regret": 0.9150430355426085,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 1,
+      "mode": "static",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "baseline",
+      "seconds": 0.04294417,
+      "baseline_seconds": 0.04294417,
+      "regret": 0.0,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 1,
+      "mode": "a13-risk",
+      "route": "fixed-zstd",
+      "baseline": "whole-zstd",
+      "reason": "component-recovery",
+      "seconds": 0.048922906,
+      "baseline_seconds": 0.04294417,
+      "regret": 0.13922113292677452,
+      "wire": 700284,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 1,
+      "mode": "a14-twin",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.04294417,
+      "baseline_seconds": 0.04294417,
+      "regret": 0.0,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 2,
+      "mode": "static",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "baseline",
+      "seconds": 0.042512536,
+      "baseline_seconds": 0.042512536,
+      "regret": 0.2671611628823154,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 2,
+      "mode": "a13-risk",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "baseline",
+      "seconds": 0.042512536,
+      "baseline_seconds": 0.042512536,
+      "regret": 0.2671611628823154,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-known-nodelay",
+      "trial": 2,
+      "mode": "a14-twin",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.042512536,
+      "baseline_seconds": 0.042512536,
+      "regret": 0.2671611628823154,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 0,
+      "mode": "static",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "baseline",
+      "seconds": 0.040653725,
+      "baseline_seconds": 0.040653725,
+      "regret": 0.20822531382002873,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 0,
+      "mode": "a13-risk",
+      "route": "window-reference",
+      "baseline": "whole-zstd",
+      "reason": "component-recovery",
+      "seconds": 0.079909734,
+      "baseline_seconds": 0.040653725,
+      "regret": 1.3749106247810015,
+      "wire": 34001,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 0,
+      "mode": "a14-twin",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "no-safe-advantage",
+      "seconds": 0.040653725,
+      "baseline_seconds": 0.040653725,
+      "regret": 0.20822531382002873,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": [
+        [
+          "whole-zstd",
+          [
+            0.03396254909674096,
+            0.0664063794640126,
+            0.1306967072037059
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 1,
+      "mode": "static",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "baseline",
+      "seconds": 0.044827212,
+      "baseline_seconds": 0.044827212,
+      "regret": 0.028651528141621974,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 1,
+      "mode": "a13-risk",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "baseline",
+      "seconds": 0.044827212,
+      "baseline_seconds": 0.044827212,
+      "regret": 0.028651528141621974,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 1,
+      "mode": "a14-twin",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.044827212,
+      "baseline_seconds": 0.044827212,
+      "regret": 0.028651528141621974,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 2,
+      "mode": "static",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "baseline",
+      "seconds": 0.093278965,
+      "baseline_seconds": 0.093278965,
+      "regret": 0.6694994002049242,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 2,
+      "mode": "a13-risk",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "baseline",
+      "seconds": 0.093278965,
+      "baseline_seconds": 0.093278965,
+      "regret": 0.6694994002049242,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "fast-loopback-unknown-nodelay",
+      "trial": 2,
+      "mode": "a14-twin",
+      "route": "whole-zstd",
+      "baseline": "whole-zstd",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.093278965,
+      "baseline_seconds": 0.093278965,
+      "regret": 0.6694994002049242,
+      "wire": 710352,
+      "baseline_wire": 710352,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 0,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.166002356,
+      "baseline_seconds": 0.166002356,
+      "regret": 0.0,
+      "wire": 34001,
+      "baseline_wire": 34001,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 0,
+      "mode": "a13-risk",
+      "route": "whole-zstd",
+      "baseline": "window-reference",
+      "reason": "component-recovery",
+      "seconds": 0.206126257,
+      "baseline_seconds": 0.166002356,
+      "regret": 0.24170681649843595,
+      "wire": 710352,
+      "baseline_wire": 34001,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 0,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.166002356,
+      "baseline_seconds": 0.166002356,
+      "regret": 0.0,
+      "wire": 34001,
+      "baseline_wire": 34001,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 1,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.178293528,
+      "baseline_seconds": 0.178293528,
+      "regret": 0.0,
+      "wire": 34001,
+      "baseline_wire": 34001,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 1,
+      "mode": "a13-risk",
+      "route": "whole-zstd",
+      "baseline": "window-reference",
+      "reason": "component-recovery",
+      "seconds": 0.222782971,
+      "baseline_seconds": 0.178293528,
+      "regret": 0.24952920893460573,
+      "wire": 710352,
+      "baseline_wire": 34001,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 1,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.178293528,
+      "baseline_seconds": 0.178293528,
+      "regret": 0.0,
+      "wire": 34001,
+      "baseline_wire": 34001,
+      "forecasts": [
+        [
+          "whole-zstd",
+          [
+            0.12851597965294528,
+            0.24768048319280012,
+            0.49251850973717726
+          ]
+        ]
+      ]
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 2,
+      "mode": "static",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "baseline",
+      "seconds": 0.178190692,
+      "baseline_seconds": 0.178190692,
+      "regret": 0.0,
+      "wire": 34001,
+      "baseline_wire": 34001,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 2,
+      "mode": "a13-risk",
+      "route": "whole-zstd",
+      "baseline": "window-reference",
+      "reason": "component-recovery",
+      "seconds": 0.209419244,
+      "baseline_seconds": 0.178190692,
+      "regret": 0.1752535536480211,
+      "wire": 710352,
+      "baseline_wire": 34001,
+      "forecasts": []
+    },
+    {
+      "case": "real-arf-tar",
+      "profile": "paced-80Mbps-40ms-nodelay",
+      "trial": 2,
+      "mode": "a14-twin",
+      "route": "window-reference",
+      "baseline": "window-reference",
+      "reason": "insufficient-fresh-evidence",
+      "seconds": 0.178190692,
+      "baseline_seconds": 0.178190692,
+      "regret": 0.0,
+      "wire": 34001,
+      "baseline_wire": 34001,
+      "forecasts": [
+        [
+          "whole-zstd",
+          [
+            0.12574087297356354,
+            0.23964299914696774,
+            0.46935034527271635
+          ]
+        ]
+      ]
+    }
+  ]
+}

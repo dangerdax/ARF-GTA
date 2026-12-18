@@ -1,0 +1,32 @@
+{
+  "boundary": "synthetic stress, deterministic design, forced initial calibration; shadow baseline feedback only",
+  "cases": 12000,
+  "seeds": 100,
+  "drift_resets": 200,
+  "per_phase": {
+    "0": {
+      "cases": 4000,
+      "recommendations": 4000,
+      "harmful": 0,
+      "total_seconds": 479.7806136851695,
+      "baseline_seconds": 3279.140180805975,
+      "wire_fraction": 0.5
+    },
+    "1": {
+      "cases": 4000,
+      "recommendations": 100,
+      "harmful": 100,
+      "total_seconds": 336.5206302222788,
+      "baseline_seconds": 239.85708768316778,
+      "wire_fraction": 0.9875
+    },
+    "2": {
+      "cases": 4000,
+      "recommendations": 0,
+      "harmful": 0,
+      "total_seconds": 3280.3448987439083,
+      "baseline_seconds": 3280.3448987439083,
+      "wire_fraction": 1.0
+    }
+  }
+}
