@@ -1,0 +1,31 @@
+snapshots 11232 Q5 936
+auto_flat 0.4547 24889920 225236 6 2
+dense128 0.82987 17697600 0 0 0
+dense_compact 0.50852 25561920 0 0 0
+flat32_compact 0.5247 31490880 0 0 0
+flat4_compact 0.49013 86756160 0 0 0
+flat_tight 0.58366 18461760 225236 6 2
+full 0.62908 268372800 0 0 0
+q5_auto 0.45023 24889920 225236 6 2
+q5_memo4 0.49182 24907840 1793700 6 2
+q5_noescape 0.47563 25586240 225236 6 2
+q5_tight 0.5895 18461760 225236 6 2
+v5_hybrid 0.35554 39418944 1793700 6 2
+best_conventional 0.23809 17697600 None None None
+best_budgeted_conventional 0.31008 None None None None
+0:dense vs auto_flat 3.94 vs memo4 -8.66 vs strongest 3.94 memo hits 0
+0:mixed vs auto_flat 5.18 vs memo4 4.67 vs strongest 5.18 memo hits 0
+0:regime vs auto_flat -5.23 vs memo4 -0.66 vs strongest 0.23 memo hits 0
+0:repeated vs auto_flat 7.27 vs memo4 7.02 vs strongest 7.27 memo hits 0
+0:scatter vs auto_flat 1.25 vs memo4 -7.44 vs strongest 6.5 memo hits 0
+0:sparse vs auto_flat 41.1 vs memo4 30.3 vs strongest 53.57 memo hits 0
+1:dense vs auto_flat -1.05 vs memo4 2.17 vs strongest 74.96 memo hits 0
+1:mixed vs auto_flat -0.12 vs memo4 -2.48 vs strongest 150.56 memo hits 0
+1:regime vs auto_flat -1.8 vs memo4 -22.18 vs strongest -0.42 memo hits 92142
+1:repeated vs auto_flat -2.88 vs memo4 -73.63 vs strongest -2.88 memo hits 133094
+1:scatter vs auto_flat -1.4 vs memo4 -0.03 vs strongest 544.85 memo hits 0
+1:sparse vs auto_flat -6.81 vs memo4 -0.03 vs strongest 70.85 memo hits 0
+gates {'exact': True, 'cpu15': False, 'heap15': False, 'class_nonregression': False, 'tradeoff': True}
+host snapshots 468 host median {'auto_flat': {'median_cpu_ns': 113358, 'peak_heap_bytes': 869}, 'dense128': {'median_cpu_ns': 108010, 'peak_heap_bytes': 696}, 'dense_compact': {'median_cpu_ns': 132136, 'peak_heap_bytes': 696}, 'flat32_compact': {'median_cpu_ns': 110234, 'peak_heap_bytes': 896}, 'flat4_compact': {'median_cpu_ns': 111966, 'peak_heap_bytes': 2688}, 'flat_tight': {'median_cpu_ns': 116563, 'peak_heap_bytes': 869}, 'full': {'median_cpu_ns': 123603, 'peak_heap_bytes': 8856}, 'q5_auto': {'median_cpu_ns': 111265, 'peak_heap_bytes': 869}, 'q5_memo4': {'median_cpu_ns': 109743, 'peak_heap_bytes': 869}, 'q5_noescape': {'median_cpu_ns': 111285, 'peak_heap_bytes': 869}, 'q5_tight': {'median_cpu_ns': 110173, 'peak_heap_bytes': 869}, 'v5_hybrid': {'median_cpu_ns': 110444, 'peak_heap_bytes': 1288}}
+vs previous 26.631406792168665 -36.857973668701014 vs flat -0.984537742478786 vs budgeted 45.19633404570178
+overall vs strongest 89.10140922014627 40.64008679142934 vs full heap -90.72561749923986 sparse vs dense -90.57893522824578

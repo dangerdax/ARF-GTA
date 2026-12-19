@@ -1,0 +1,30 @@
+{
+  "q5": {
+    "rss_kib": 17408,
+    "peak_native_heap_bytes": 12919000,
+    "leaf_transforms": 1300228,
+    "output_sha256": "fcb6f6de2bb0938202424bf210b751aa0ac13602a97f2031b34ad163d1cf631a",
+    "query_words": 2496
+  },
+  "flat": {
+    "rss_kib": 17408,
+    "peak_native_heap_bytes": 12919000,
+    "leaf_transforms": 1300228,
+    "output_sha256": "fcb6f6de2bb0938202424bf210b751aa0ac13602a97f2031b34ad163d1cf631a",
+    "query_words": 2496
+  },
+  "full": {
+    "rss_kib": 74752,
+    "peak_native_heap_bytes": 71565432,
+    "leaf_transforms": 1297700,
+    "output_sha256": "fcb6f6de2bb0938202424bf210b751aa0ac13602a97f2031b34ad163d1cf631a",
+    "query_words": 2496
+  },
+  "dense": {
+    "rss_kib": 13568,
+    "peak_native_heap_bytes": 8913016,
+    "leaf_transforms": 1300228,
+    "output_sha256": "fcb6f6de2bb0938202424bf210b751aa0ac13602a97f2031b34ad163d1cf631a",
+    "query_words": 2496
+  }
+}
