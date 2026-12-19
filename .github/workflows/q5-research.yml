@@ -1,0 +1,52 @@
+name: Q5 research verification
+on:
+  pull_request:
+    branches: [main]
+    paths: ['research/q5/**', '.github/workflows/q5-research.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    env:
+      CC: ${{ matrix.cc }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify source and evidence archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/q5/v0.0.5
+          tmp=$(mktemp -d)
+          unzip -q "$dir/Q5_Runtime_v0.0.5_Software_and_Evidence.zip" -d "$tmp"
+          (cd "$tmp"; sha256sum -c SHA256SUMS; sha256sum -c PROTOCOL.sha256; cd hybrid; sha256sum -c PROTOCOL.sha256)
+          for f in "$dir" "$dir/hybrid" "$dir/baseline_v4"; do
+            for p in "$f"/*.c "$f"/*.py; do
+              cmp "$p" "$tmp/${p#"$dir/"}"
+            done
+          done
+          rm -rf "$tmp"
+      - name: Build and verify on Linux
+        working-directory: research/q5/v0.0.5
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$CC" --version
+          for variant in . hybrid; do
+            (
+              cd "$variant"
+              python3 q5.py build
+              python3 test.py
+              python3 q5.py run host_trace.csv --verify >/dev/null
+              "$CC" -O1 -g -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer engine.c smoke.c -o smoke
+              ASAN_OPTIONS=detect_leaks=0:abort_on_error=1 UBSAN_OPTIONS=halt_on_error=1 ./smoke
+            )
+          done
