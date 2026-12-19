@@ -1,0 +1,197 @@
+{
+  "version": "0.0.4",
+  "engine": "q5_auto",
+  "task": "telemetry",
+  "size": 256,
+  "threshold": 70,
+  "verified_scalar": true,
+  "cpu_ns": 122271,
+  "wall_ns": 121594,
+  "process_peak_rss_kib_linux": 13056,
+  "energy_joules": null,
+  "stats": {
+    "current_native_heap_bytes": 2336,
+    "leaf_evaluations": 388,
+    "joins": 402,
+    "dense_rebuilds": 1,
+    "epoch": 4,
+    "promotions": 1,
+    "evictions": 0,
+    "checkpoint_hits": 1,
+    "peak_resident_cells": 1,
+    "capacity": 2,
+    "peak_native_heap_bytes": 2336,
+    "memo_lookups": 0,
+    "memo_hits": 0,
+    "memo_activations": 0,
+    "memo_deactivations": 0,
+    "memo_on": 0
+  },
+  "snapshots": [
+    {
+      "epoch": 0,
+      "receipt_sha256": "97af2f9c69e72c570677f86dd829483d1b6d8e3a6e724df4b2b04efec31ebedb",
+      "queries": [
+        {
+          "node": 1,
+          "sum": 11008,
+          "min": 20,
+          "max": 90,
+          "count_ge_threshold": 32,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        },
+        {
+          "node": 2,
+          "sum": 5504,
+          "min": 20,
+          "max": 90,
+          "count_ge_threshold": 16,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        },
+        {
+          "node": 3,
+          "sum": 5504,
+          "min": 20,
+          "max": 90,
+          "count_ge_threshold": 16,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        }
+      ]
+    },
+    {
+      "epoch": 1,
+      "receipt_sha256": "1cf4bac94b86d2d5d59efe236641b9cc2381e368d724ba1eed907259f96f8caa",
+      "queries": [
+        {
+          "node": 1,
+          "sum": 11121,
+          "min": 20,
+          "max": 99,
+          "count_ge_threshold": 34,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        },
+        {
+          "node": 2,
+          "sum": 5566,
+          "min": 20,
+          "max": 99,
+          "count_ge_threshold": 17,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        },
+        {
+          "node": 3,
+          "sum": 5555,
+          "min": 20,
+          "max": 90,
+          "count_ge_threshold": 17,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        }
+      ]
+    },
+    {
+      "epoch": 2,
+      "receipt_sha256": "2710ab429f6d33eb366da973467698229a9211e0f74b43df1c09ed39f081c496",
+      "queries": [
+        {
+          "node": 1,
+          "sum": 11125,
+          "min": 0,
+          "max": 100,
+          "count_ge_threshold": 34,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        },
+        {
+          "node": 2,
+          "sum": 5646,
+          "min": 20,
+          "max": 100,
+          "count_ge_threshold": 18,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        },
+        {
+          "node": 3,
+          "sum": 5479,
+          "min": 0,
+          "max": 90,
+          "count_ge_threshold": 16,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        }
+      ]
+    },
+    {
+      "epoch": 3,
+      "receipt_sha256": "2710ab429f6d33eb366da973467698229a9211e0f74b43df1c09ed39f081c496",
+      "queries": [
+        {
+          "node": 1,
+          "sum": 11125,
+          "min": 0,
+          "max": 100,
+          "count_ge_threshold": 34,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        },
+        {
+          "node": 2,
+          "sum": 5646,
+          "min": 20,
+          "max": 100,
+          "count_ge_threshold": 18,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        },
+        {
+          "node": 3,
+          "sum": 5479,
+          "min": 0,
+          "max": 90,
+          "count_ge_threshold": 16,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        }
+      ]
+    },
+    {
+      "epoch": 4,
+      "receipt_sha256": "dc7e5ea71e1e3800f5e5cb5af2cbe107c2797246441e40499c21f9e3de144418",
+      "queries": [
+        {
+          "node": 1,
+          "sum": 11063,
+          "min": 0,
+          "max": 100,
+          "count_ge_threshold": 33,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        },
+        {
+          "node": 2,
+          "sum": 5584,
+          "min": 20,
+          "max": 100,
+          "count_ge_threshold": 17,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        },
+        {
+          "node": 3,
+          "sum": 5479,
+          "min": 0,
+          "max": 90,
+          "count_ge_threshold": 16,
+          "fingerprint_p": 0,
+          "fingerprint_q": 0
+        }
+      ]
+    }
+  ]
+}

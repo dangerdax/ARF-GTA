@@ -1,0 +1,1 @@
+Q5 is independent research, not an ARF release change. Full raw benchmark observations and SHA256SUMS are preserved in the accompanying archive. Unpack and verify the archive for exact reproducibility; the nearby source files are provided for code review. 3/6 gates passed; overall performance superiority not demonstrated. No main merge or production release requested.
