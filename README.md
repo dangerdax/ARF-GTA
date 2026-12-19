@@ -1,3 +1,19 @@
+# QUASAR Q⁵ — Operation: 5D Computation
+
+**Principal researcher: Greg Thomas Allen (GTA)**
+
+Q5 is a standalone experimental computation runtime investigating dependency-aware activation, exact incremental computation, checkpoint retention and adaptive execution. It is distinct from ARF and QuasarOS.
+
+## Q5 research status
+
+The latest local research milestone is E09-B, a demand-driven native prototype. The pilot reported 2,304 exact query-batch checks across 144 executions, with no numerical mismatches. Localized workloads showed substantially fewer leaf computations, but aggregate fingerprint CPU regressed despite a lower median. These are preliminary local observations, not independent qualification or evidence of general superiority.
+
+Next: compare eager and deferred activation across root queries, broad demand, changing workloads and equal memory budgets; qualify with sanitizers and independent conventional lazy-tree baselines.
+
+The confidential master blueprint is excluded from this public documentation. Q5 is not a claim of physical extra-dimensional computation or production readiness.
+
+---
+
 # ARF-GTA | Allen Relay Fabric
 
 **Principal researcher: Greg Thomas Allen (GTA)**  
