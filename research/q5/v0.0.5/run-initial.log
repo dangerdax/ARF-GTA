@@ -1,0 +1,35 @@
+32768 0 sparse passed
+32768 0 scatter passed
+32768 0 dense passed
+32768 0 mixed passed
+32768 0 repeated passed
+32768 0 regime passed
+32768 1 sparse passed
+32768 1 scatter passed
+32768 1 dense passed
+32768 1 mixed passed
+32768 1 repeated passed
+32768 1 regime passed
+131072 0 sparse passed
+131072 0 scatter passed
+131072 0 dense passed
+131072 0 mixed passed
+131072 0 repeated passed
+131072 0 regime passed
+131072 1 sparse passed
+131072 1 scatter passed
+131072 1 dense passed
+131072 1 mixed passed
+131072 1 repeated passed
+131072 1 regime passed
+Traceback (most recent call last):
+  File "/workspace/scratch/7b2af04642eb/q5_runtime_v5/benchmark.py", line 85, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/scratch/7b2af04642eb/q5_runtime_v5/benchmark.py", line 77, in main
+    data=ingest_csv(BASE/"host_trace.csv",threshold=100,nodes=[1,2,3]);raw=arr(data["values"]);nodes=arr(data["nodes"]);v=raw.copy();updates=[];expected=[oracle(v,nodes,0,100)]
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/7b2af04642eb/q5_runtime_v5/q5.py", line 111, in ingest_csv
+    if not initial:raise ValueError('CSV has no initial values')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: CSV has no initial values

@@ -1,0 +1,159 @@
+{
+  "source": "/proc/stat per-CPU first 8 cumulative tick-counter deltas relative to first read; /proc/meminfo selected physical memory/swap counters KiB absolute; VmallocTotal out of uint32 range excluded explicitly, heterogeneous counters; zero padding",
+  "labels": [
+    "cpu0:tick0",
+    "cpu0:tick1",
+    "cpu0:tick2",
+    "cpu0:tick3",
+    "cpu0:tick4",
+    "cpu0:tick5",
+    "cpu0:tick6",
+    "cpu0:tick7",
+    "cpu1:tick0",
+    "cpu1:tick1",
+    "cpu1:tick2",
+    "cpu1:tick3",
+    "cpu1:tick4",
+    "cpu1:tick5",
+    "cpu1:tick6",
+    "cpu1:tick7",
+    "cpu2:tick0",
+    "cpu2:tick1",
+    "cpu2:tick2",
+    "cpu2:tick3",
+    "cpu2:tick4",
+    "cpu2:tick5",
+    "cpu2:tick6",
+    "cpu2:tick7",
+    "cpu3:tick0",
+    "cpu3:tick1",
+    "cpu3:tick2",
+    "cpu3:tick3",
+    "cpu3:tick4",
+    "cpu3:tick5",
+    "cpu3:tick6",
+    "cpu3:tick7",
+    "cpu4:tick0",
+    "cpu4:tick1",
+    "cpu4:tick2",
+    "cpu4:tick3",
+    "cpu4:tick4",
+    "cpu4:tick5",
+    "cpu4:tick6",
+    "cpu4:tick7",
+    "cpu5:tick0",
+    "cpu5:tick1",
+    "cpu5:tick2",
+    "cpu5:tick3",
+    "cpu5:tick4",
+    "cpu5:tick5",
+    "cpu5:tick6",
+    "cpu5:tick7",
+    "cpu6:tick0",
+    "cpu6:tick1",
+    "cpu6:tick2",
+    "cpu6:tick3",
+    "cpu6:tick4",
+    "cpu6:tick5",
+    "cpu6:tick6",
+    "cpu6:tick7",
+    "cpu7:tick0",
+    "cpu7:tick1",
+    "cpu7:tick2",
+    "cpu7:tick3",
+    "cpu7:tick4",
+    "cpu7:tick5",
+    "cpu7:tick6",
+    "cpu7:tick7",
+    "cpu8:tick0",
+    "cpu8:tick1",
+    "cpu8:tick2",
+    "cpu8:tick3",
+    "cpu8:tick4",
+    "cpu8:tick5",
+    "cpu8:tick6",
+    "cpu8:tick7",
+    "mem:AnonPages",
+    "mem:Buffers",
+    "mem:Cached",
+    "mem:Dirty",
+    "mem:MemAvailable",
+    "mem:MemFree",
+    "mem:MemTotal",
+    "mem:Slab",
+    "mem:SwapCached",
+    "mem:SwapFree",
+    "mem:SwapTotal",
+    "mem:Writeback"
+  ],
+  "padded_length": 128,
+  "samples": [
+    {
+      "epoch": 0,
+      "elapsed_ns": 221352,
+      "updates": 128
+    },
+    {
+      "epoch": 1,
+      "elapsed_ns": 35708785,
+      "updates": 14
+    },
+    {
+      "epoch": 2,
+      "elapsed_ns": 71755256,
+      "updates": 10
+    },
+    {
+      "epoch": 3,
+      "elapsed_ns": 107077432,
+      "updates": 9
+    },
+    {
+      "epoch": 4,
+      "elapsed_ns": 142391315,
+      "updates": 10
+    },
+    {
+      "epoch": 5,
+      "elapsed_ns": 177746685,
+      "updates": 10
+    },
+    {
+      "epoch": 6,
+      "elapsed_ns": 213123693,
+      "updates": 9
+    },
+    {
+      "epoch": 7,
+      "elapsed_ns": 248440721,
+      "updates": 10
+    },
+    {
+      "epoch": 8,
+      "elapsed_ns": 283794163,
+      "updates": 9
+    },
+    {
+      "epoch": 9,
+      "elapsed_ns": 319100735,
+      "updates": 9
+    },
+    {
+      "epoch": 10,
+      "elapsed_ns": 354397933,
+      "updates": 10
+    },
+    {
+      "epoch": 11,
+      "elapsed_ns": 389710433,
+      "updates": 9
+    },
+    {
+      "epoch": 12,
+      "elapsed_ns": 425016845,
+      "updates": 9
+    }
+  ],
+  "sha256": "69c86a8dffa5a8fdd3f4c1451d2999e45234a005b5d0e2fa4d3838e8c25eb9e8",
+  "scope": "local sandbox host counters, benchmark replay only; not field telemetry; mixed-unit sum is a mathematical verification checksum, not meaningful physical quantity"
+}

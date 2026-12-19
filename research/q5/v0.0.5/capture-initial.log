@@ -1,0 +1,1 @@
+Initial capture rejected /proc/meminfo VmallocTotal (34359738367 KiB, outside uint32). Restricted to explicit physical memory/swap counters; benchmark engine unchanged. No silent truncation.
